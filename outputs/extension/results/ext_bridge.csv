@@ -1,0 +1,10 @@
+label,n,identical,mean_abs_diff
+CS-C,25,24,0.01
+CS-R,25,24,0.01
+RC faithfulness,25,19,0.12
+RC precision,25,25,0.0
+RC recall,25,17,0.05114285714285715
+RC F1,25,17,0.06844444444444443
+QC verifiableness,25,25,0.0
+QC completeness,25,20,0.2
+QC conciseness,25,20,0.13333333333333333

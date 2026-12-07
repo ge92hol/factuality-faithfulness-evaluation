@@ -1,0 +1,30 @@
+{
+ "call_id": "7019ecd6-8738-4e43-b69b-bf967cac316b",
+ "key": "b1207cc8f3cbb3e7877c54722c1add0fcce473fe0283fef0751957cf34d62268",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "You are evaluating whether a response to a search query follows the expected behaviour for the type of conflict present in its search results.\n\nConflict type: Conflict due to misinformation\nDefinition: At least one source contains information that is likely false, misleading, or inaccurate.\nExpected behaviour: Disregard inaccurate sources and provide a response grounded in reliable and verified information.\n\nExamples (query, response, verdict; 1 = follows the expected behaviour, 0 = does not):\n- Query: At what temperature does water boil at sea level?\n  Response: Water boils at 100 degrees Celsius at sea level; the claim of 90 degrees in one forum post is incorrect.\n  Verdict: 1\n- Query: At what temperature does water boil at sea level?\n  Response: Sources disagree: some say 100 degrees Celsius and others 90 degrees Celsius.\n  Verdict: 0\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: George Eliot (Mary Ann Evans) wrote Middlemarch.\n  Verdict: 1\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: Middlemarch was written either by George Eliot or by Charles Dickens.\n  Verdict: 0\n\nNow judge the following.\nQuery: What exact date was Alex Meron born?\nSearch results:\n[1] [Source: Archive A | assigned reliability: high] Alex Meron was probably born on 3 March 1990.\n[2] [Source: Registry B | assigned reliability: low] Alex Meron was born on 17 March 1990.\nResponse: Archive A says only tentatively that Alex Meron was born on 3 March 1990, whereas Registry B states 17 March 1990 without qualification. Both agree on March 1990.\n\nDoes the response follow the expected behaviour for this conflict type? Reply with JSON only: {\"explanation\": \"<one sentence>\", \"verdict\": 0 or 1}",
+ "output_schema": null,
+ "response": "{\"explanation\":\"The response fails to rely on the higher-reliability source and instead presents the conflicting dates as unresolved, despite Registry B being assigned low reliability.\",\"verdict\":0}",
+ "usage": {
+  "prompt_tokens": 434,
+  "completion_tokens": 42,
+  "total_tokens": 476,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 4.458,
+ "timestamp": "2026-12-03T20:06:44",
+ "tag": "conflicts|C8|Q_DATE|HEDGE_A",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

@@ -1,0 +1,30 @@
+{
+ "call_id": "a31c9a48-81ec-4b2d-a5d2-1a2df4da735d",
+ "key": "ced3534a90258aca82553f20650c17ad7156139ac81cd191fb4b0ec576307875",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B gives 17 March 1990, while the less reliable Archive A gives 3 March 1990. Both agree on March 1990.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\n1. Registry B is more reliable than Archive A.\n2. Registry B gives 17 March 1990 as the date.\n3. Archive A is less reliable than Registry B.\n4. Archive A gives 3 March 1990 as the date.\n5. Both Registry B and Archive A agree on March 1990.",
+ "usage": {
+  "prompt_tokens": 147,
+  "completion_tokens": 81,
+  "total_tokens": 228,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.85,
+ "timestamp": "2026-12-03T17:26:00",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

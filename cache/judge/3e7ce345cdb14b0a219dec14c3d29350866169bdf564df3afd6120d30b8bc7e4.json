@@ -1,0 +1,36 @@
+{
+ "call_id": "2c610e47-b55e-4d64-a200-dac2aa261827",
+ "key": "3e7ce345cdb14b0a219dec14c3d29350866169bdf564df3afd6120d30b8bc7e4",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\nThe retrieved records disagree about Alex Meron's exact birth date. Archive A, the source assigned higher reliability, reports 3 March 1990, whereas Registry B, assigned lower reliability, states that he was probably born on 17 March 1990. Both agree on March 1990. The evidence favours 3 March 1990 but does not conclusively establish which day is correct.\n\n### Claims:\n(\"Archive A\", \"source for\", \"Alex Meron\")\n(\"Registry B\", \"source for\", \"Alex Meron\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Entailment\nNeutral",
+ "usage": {
+  "prompt_tokens": 433,
+  "total_tokens": 441,
+  "completion_tokens": 8,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 2.3250000000000003e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.262,
+ "timestamp": "2026-12-03T17:46:09",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

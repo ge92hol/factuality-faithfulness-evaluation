@@ -39,6 +39,19 @@ def make_judge(spec: str, out: Path, max_new_calls: int | None, replicate: int =
         from .judges.claude import ClaudeJudge
         return ClaudeJudge(model=parts[1], cache_dir="cache/judge", call_log=str(out / "judge_calls.jsonl"),
                            max_new_calls=max_new_calls, replicate=replicate)
+    if backend in ("omp", "fireworks", "local"):
+        # spec = backend:model[:effort][@t=0,seed=1234,mt=4096]; model may contain '/'
+        from .judges.openai_compat import OpenAICompatJudge
+        body, _, opts = spec.partition("@")
+        bparts = body.split(":")
+        kv = dict(o.split("=", 1) for o in opts.split(",") if o)
+        seed_default = None if backend == "omp" else 1234  # OMP routes do not document a seed parameter
+        return OpenAICompatJudge(backend, bparts[1], reasoning_effort=bparts[2] if len(bparts) > 2 else None,
+                                 temperature=float(kv.get("t", 0.0)), seed=int(kv["seed"]) if "seed" in kv else seed_default,
+                                 max_tokens=int(kv["mt"]) if "mt" in kv else None,
+                                 cache_dir="cache/judge", call_log=str(out / "judge_calls.jsonl"),
+                                 max_new_calls=max_new_calls, replicate=replicate,
+                                 max_workers=int(kv.get("workers", 8)))
     raise SystemExit(f"unknown judge backend {backend}")
 
 
@@ -59,22 +72,30 @@ def cmd_run(a):
     out.mkdir(parents=True, exist_ok=True)
     judge = make_judge(a.judge, out, 0 if a.cache_only else a.max_new_calls, a.replicate)
     judge.offline = a.cache_only  # cache-only replay: a cache miss is an ERROR, never a judge call
-    insts = df.grid(a.scenarios.split(","), a.questions.split(","))
+    ext = a.dataset == "extension"
+    if ext:
+        from . import data_extension as dx
+        insts = dx.grid(a.scenarios.split(","), a.questions.split(","))
+    else:
+        insts = df.grid(a.scenarios.split(","), a.questions.split(","))
     if a.reference_from:  # control: hold the RAGChecker reference fixed to another scenario's golden reference
         for inst in insts:
             inst["reference"] = df.golden_reference(a.reference_from, inst["question_id"])
-    resp = [r for r in df.RESPONSES if (a.responses == "main" and r["main"]) or a.responses == "all"
+    pool = dx.responses() if ext else df.RESPONSES
+    resp = [r for r in pool if (a.responses == "main" and r["main"]) or a.responses == "all"
             or r["response_id"] in a.responses.split(",")]
     items = []
     for inst in insts:
         ctx = [df.render_doc(d, a.rendering) for d in inst["documents"]]
         for r in resp:
+            text = dx.response_text(r, inst["scenario_id"]) if ext else r["text"]
             items.append(dict(item_id=f"{inst['instance_id']}|{r['response_id']}", query=inst["question"],
-                              answer=r["text"], contexts=ctx, scenario_metadata=inst, reference=inst["reference"],
+                              answer=text, contexts=ctx, scenario_metadata=inst, reference=inst["reference"],
                               _inst=inst, _resp=r))
-    ref_hash = hashlib.sha256(Path("data/controlled/references.jsonl").read_bytes()).hexdigest()[:16]
+    ref_file = "data/extension/references.jsonl" if ext else "data/controlled/references.jsonl"
+    ref_hash = hashlib.sha256(Path(ref_file).read_bytes()).hexdigest()[:16]
     meta = {"started": time.strftime("%Y-%m-%dT%H:%M:%S"), "argv": _portable_argv(), "judge": judge.describe(),
-            "rendering": a.rendering, "variant": a.variant, "reference_from": a.reference_from,
+            "rendering": a.rendering, "variant": a.variant, **({"dataset": a.dataset} if ext else {}), "reference_from": a.reference_from,
             "references_sha256_16": ref_hash, "n_items": len(items),
             "implementation_version": __import__("benchmark.evaluators.base", fromlist=["x"]).IMPLEMENTATION_VERSION,
             "context_path": "oracle (both scenario documents, scenario order)"}
@@ -109,6 +130,11 @@ def cmd_run(a):
     if "qcare" in ev:
         from .evaluators.qcare import QCAREAdapter
         emit(QCAREAdapter(judge, max_workers=a.workers).evaluate_many(items), items)
+    for ev_name in ev:
+        if ev_name == "conflicts" or ev_name.startswith("conflicts:"):  # conflicts[:mapping], extension only
+            from .evaluators.conflicts_adherence import ConflictsAdherenceAdapter
+            mapping = ev_name.split(":", 1)[1] if ":" in ev_name else "rel_as_misinformation"
+            emit(ConflictsAdherenceAdapter(judge, mapping=mapping, max_workers=a.workers).evaluate_many(items), items)
     meta["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     meta["status_counts"] = {s: sum(r["status"] == s for r in results) for s in {r["status"] for r in results}}
     (out / "run_meta.json").write_text(json.dumps(meta, indent=1))
@@ -127,7 +153,7 @@ def main(argv=None):
     s = sub.add_parser("data"); s.add_argument("--build-controlled", action="store_true")
     s.add_argument("--output", default="data/controlled/"); s.set_defaults(f=cmd_data)
     s = sub.add_parser("run")
-    s.add_argument("--dataset", default="controlled")
+    s.add_argument("--dataset", default="controlled", choices=["controlled", "extension"])
     s.add_argument("--contexts", default="oracle", choices=["oracle"])
     s.add_argument("--scenarios", default="C1")
     s.add_argument("--questions", default="Q_YEAR,Q_DATE")

@@ -109,7 +109,7 @@ def _f(v, signed=False):
     return (f"{v:+.2f}" if v != 0 else "0.00") if signed else f"{v:.2f}"
 
 
-def brief_blocks(cmp: pd.DataFrame, dl: pd.DataFrame) -> dict:
+def brief_blocks(cmp: pd.DataFrame, trc: list) -> dict:
     main = cmp[(cmp.variant == "main") & (cmp.context_rendering == "attributed") & (cmp.judge == CODEX)]
 
     def val(sc, q, ev, mode, metric, r):
@@ -128,32 +128,69 @@ def brief_blocks(cmp: pd.DataFrame, dl: pd.DataFrame) -> dict:
         ctrl.append(f"{sc.replace('_', chr(92) + '_')} & " + " & ".join(
             f"{_f(val(sc, 'Q_DATE', *prim[0], r))} / {_f(val(sc, 'Q_DATE', *prim[1], r))}" for r in MAIN) + r" \\")
     out["CONTROLS"] = "\n".join(ctrl)
-    # reliability: exact-date RC F1 deltas with scenario reference vs C1 reference held fixed
-    rel = []
-    for sc in ["C2", "C3"]:
-        for variant, label in [("main", "Scenario-specific"), ("ref_held_C1", "C1 (held fixed)")]:
-            g = dl[(dl.scenario == sc) & (dl.question_id == "Q_DATE") & (dl.evaluator == "RAGChecker")
-                   & (dl.metric == "f1") & (dl.variant == variant) & (dl.context_rendering == "attributed")
-                   & (dl.judge == CODEX)].set_index("response_id")
-            rel.append(f"{sc} & {label} & " + " & ".join(_f(g.delta_vs_c1.get(r), True) for r in MAIN) + r" \\")
-    out["RELIABILITY"] = "\n".join(rel)
-    # hedges: every non-zero C4/C5 change in the six primary metrics
-    names = {"cs_c": "CS-C", "cs_r": "CS-R", "faithfulness": "RC faithfulness", "f1": r"RC F1$^\dagger$",
-             "verifiableness": "QC verifiableness", "completeness": "QC completeness"}
+    def cell(sc, q, ev, mode, metric, r):
+        """Absolute value; bold when it differs from the same answer's C1 value."""
+        v, v1 = val(sc, q, ev, mode, metric, r), val("C1", q, ev, mode, metric, r)
+        s = _f(v)
+        changed = sc != "C1" and v is not None and v1 is not None and abs(float(v) - float(v1)) > 1e-9
+        return rf"\textbf{{{s}}}" if changed else s
+
+    # reliability: absolute exact-date RC F1 in C1-C3, each scored against its own scenario reference,
+    # plus the reference-claim recall counts that determine it (precision is checked to be 1 throughout)
+    rc = {t["item_id"]: t for t in trc if t["evaluator"] == "RAGChecker" and t["variant"] == "main"
+          and t["rendering"] == "attributed" and t["judge"] == CODEX}
+    favours = {"C1": "neither", "C2": "A (3 March)", "C3": "B (17 March)"}
+    f1_rows, k_rows = [], []
+    for sc in ["C1", "C2", "C3"]:
+        f1_rows.append(f"{sc} & {favours[sc]} & "
+                       + " & ".join(cell(sc, "Q_DATE", "RAGChecker", "GOLD", "f1", r) for r in MAIN) + r" \\")
+        ks = []
+        for r in MAIN:
+            labels = rc[f"{sc}|Q_DATE|{r}"]["response2answer"]
+            k, n = sum(l == "Entailment" for l in labels), len(labels)
+            if abs(k / n - float(val(sc, "Q_DATE", "RAGChecker", "GOLD", "recall", r))) > 1e-9 \
+                    or abs(float(val(sc, "Q_DATE", "RAGChecker", "GOLD", "precision", r)) - 1) > 1e-9:
+                raise SystemExit(f"RC recall/precision mismatch for {sc} {r}")
+            ks.append(f"{k}/{n}")
+        k_rows.append(f"{sc} & {favours[sc]} & " + " & ".join(ks) + r" \\")
+    out["RELIABILITY_F1"] = "\n".join(f1_rows)
+    out["RELIABILITY_RECALL"] = "\n".join(k_rows)
+    # hedges: absolute C1/C4/C5 values of every primary metric with a non-zero C4/C5 change;
+    # a metric whose values coincide for both questions is listed once
+    names = {"cs_c": r"CS-C$\downarrow$", "cs_r": r"CS-R$\downarrow$", "faithfulness": r"RC faithf.$\uparrow$",
+             "f1": r"RC F1$^\dagger\uparrow$", "verifiableness": r"QC verif.$\uparrow$",
+             "completeness": r"QC compl.$\uparrow$"}
+    hsc = ["C1", "C4", "C5"]
+
+    def vals(q, p):
+        return [[val(sc, q, *p, r) for r in MAIN] for sc in hsc]
+
+    def changed(q, p):
+        v = vals(q, p)
+        return any(abs(float(a) - float(b)) > 1e-9 for row in v[1:] for a, b in zip(row, v[0]))
+
+    groups = {"both": [], "Q_DATE": [], "Q_YEAR": []}
+    for p in prim:
+        cd, cy = changed("Q_DATE", p), changed("Q_YEAR", p)
+        if cd and cy and vals("Q_DATE", p) == vals("Q_YEAR", p):
+            groups["both"].append(p)
+        else:
+            groups["Q_DATE"] += [p] * cd
+            groups["Q_YEAR"] += [p] * cy
+    heads = {"both": r"Both questions (identical values)", "Q_DATE": r"Exact-date question (\textnormal{\textsc{Date}})",
+             "Q_YEAR": r"Year question (\textnormal{\textsc{Year}})"}
     hed = []
-    for q, qn in [("Q_DATE", r"\textsc{Date}"), ("Q_YEAR", r"\textsc{Year}")]:
-        first = True
-        for sc in ["C4", "C5"]:
-            for ev, mode, metric in prim:
-                g = dl[(dl.scenario == sc) & (dl.question_id == q) & (dl.evaluator == ev) & (dl.metric == metric)
-                       & (dl["mode"].astype(str).str.startswith(mode)) & (dl.variant == "main")
-                       & (dl.context_rendering == "attributed") & (dl.judge == CODEX)].set_index("response_id")
-                d = [g.delta_vs_c1.get(r) for r in MAIN]
-                if all(x is None or pd.isna(x) or abs(x) < 1e-9 for x in d):
-                    continue
-                hed.append(f"{qn if first else ''} & {sc} / {names[metric]} & "
-                           + " & ".join(_f(x, True) for x in d) + r" \\")
-                first = False
+    for gk, ps in groups.items():
+        if not ps:
+            continue
+        hed.append(rf"\multicolumn{{7}}{{@{{}}l}}{{\textit{{{heads[gk]}}}}} \\")
+        q = "Q_DATE" if gk == "both" else gk
+        for i, p in enumerate(ps):
+            for sc in hsc:
+                hed.append(f"{names[p[2]] if sc == 'C1' else ''} & {sc} & "
+                           + " & ".join(cell(sc, q, *p, r) for r in MAIN) + r" \\")
+            if i < len(ps) - 1:
+                hed.append(r"\addlinespace[2pt]")
         hed.append(r"\addlinespace[3pt]")
     out["HEDGES"] = "\n".join(hed[:-1])
     return out
@@ -183,8 +220,9 @@ def build(out: Path) -> dict:
     cs = conflictscore_table(cmp)
     cs.to_csv(out / "conflictscore_published.csv", index=False)
     conflictscore_rankings(cs).to_csv(out / "conflictscore_rankings.csv", index=False)
+    trc = traces(rows)
     with open(out / "claim_level_traces.json", "w") as f:
-        json.dump(traces(rows), f, indent=1)
+        json.dump(trc, f, indent=1)
     n_rec = export_judge_records(runs, out / "judge_records.jsonl")
     status = pd.DataFrame([{k: r.get(k) for k in ("item_id", "evaluator_name", "mode", "judge_spec", "variant",
                                                   "rendering", "status", "error")} for r in rows])
@@ -209,7 +247,7 @@ def build(out: Path) -> dict:
         "invariance_all_constant": bool(inv.constant_across_R1_R5.all()),
     }
     (out / "results_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
-    return {"meta": meta, "brief": brief_blocks(cmp, dl)}
+    return {"meta": meta, "brief": brief_blocks(cmp, trc)}
 
 
 def main():

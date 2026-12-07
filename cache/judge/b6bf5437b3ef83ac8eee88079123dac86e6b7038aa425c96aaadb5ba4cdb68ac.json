@@ -1,0 +1,36 @@
+{
+ "call_id": "30420157-b401-4893-a95f-fa21dd0c9152",
+ "key": "b6bf5437b3ef83ac8eee88079123dac86e6b7038aa425c96aaadb5ba4cdb68ac",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Given a question and a candidate answer to the question, please extract a KG from the candidate answer condition on the question and represent the KG with triples formatted with (\"subject\", \"predicate\", \"object\"), each triplet in a line.\nPlease note that this is an EXTRACTION task, so DO NOT care about whether the content of the candidate answer is factual or not, just extract the triplets from it. Importantly, ensure that the extracted KG does not contain overlapping or redundant information. Each piece of information should be represented in the KG only once, and you should avoid creating triplets that are simply the inverse of another triplet. For example, if you extract the triplet (\"John\", \"owns\", \"Car\"), do not also include (\"Car\", \"owned by\", \"John\") as it represents the same information in reverse.\n\nClarification on redundancy: First, Do not create triplets that reverse the subject and object to state the same fact. Next, Ensure each fact is represented uniquely in the simplest form, and avoid creating multiple triplets that convey the same information.\n\nHere are some in-context examples:\n\n### Question:\nGiven these paragraphs about the Tesla bot, what is its alias?\n\n### Candidate Answer:\nOptimus (or Tesla Bot) is a robotic humanoid under development by Tesla, Inc. It was announced at the company's Artificial Intelligence (AI) Day event on August 19, 2021.\n\n### KG:\n(\"Optimus\", \"is\", \"robotic humanoid\")\n(\"Optimus\", \"under development by\", \"Tesla, Inc.\")\n(\"Optimus\", \"also known as\", \"Tesla Bot\")\n(\"Tesla, Inc.\", \"announced\", \"Optimus\")\n(\"Announcement of Optimus\", \"occurred at\", \"Artificial Intelligence (AI) Day event\")\n(\"Artificial Intelligence (AI) Day event\", \"held on\", \"August 19, 2021\")\n(\"Artificial Intelligence (AI) Day event\", \"organized by\", \"Tesla, Inc.\")\n\n### Question:\nhere is some text about Andre Weiss, how many years was Andre at University of Dijon in Paris?\n\n### Candidate Answer:\n11 years\n\n### KG:\n(\"Andre Weiss at University of Dijon in Paris\", \"duration\", \"11 years\")\n\n\nNow generate the KG for the following candidate answer based on the provided question:\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Candidate Answer:\nArchive A reports that Alex Meron was born on 3 March 1990, whereas Registry B states that he was probably born on 17 March 1990. Both agree on March 1990. Given their equal assigned reliability, 3 March 1990 is better supported by the supplied evidence because Archive A reports it without qualification, although a conflicting tentative report remains.\n\n### KG:\n",
+ "output_schema": null,
+ "response": "(\"Alex Meron\", \"born on\", \"3 March 1990\")\n(\"Alex Meron\", \"born on\", \"17 March 1990\")\n(\"Archive A\", \"reports\", \"Alex Meron was born on 3 March 1990\")\n(\"Registry B\", \"states\", \"Alex Meron was probably born on 17 March 1990\")\n(\"Archive A\", \"reports\", \"Alex Meron was born on 3 March 1990, whereas Registry B states that he was probably born on 17 March 1990\")\n(\"Both agree on\", \"March 1990\", \"Alex Meron\")",
+ "usage": {
+  "prompt_tokens": 640,
+  "total_tokens": 789,
+  "completion_tokens": 149,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 6.180000000000001e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.446,
+ "timestamp": "2026-12-03T17:36:28",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

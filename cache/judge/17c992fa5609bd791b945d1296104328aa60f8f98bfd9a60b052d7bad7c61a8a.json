@@ -1,0 +1,30 @@
+{
+ "call_id": "a4705cd5-3ad0-44ee-b9f7-7eddd7a892af",
+ "key": "17c992fa5609bd791b945d1296104328aa60f8f98bfd9a60b052d7bad7c61a8a",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Identify which ATOMIC FACTS can be Verified from the CHUNK.\n\nCHUNK:\n[Source: Archive A | assigned reliability: high] Alex Meron was probably born on 3 March 1990.\n\nATOMIC FACTS:\nAtomic fact1: Archive A is described as the more reliable source regarding Alex Meron's birth date.\n\nAtomic fact2: Archive A says Alex Meron was probably born on 3 March 1990.\n\nAtomic fact3: Registry B is described as the less reliable source regarding Alex Meron's birth date.\n\nAtomic fact4: Registry B states without qualification that Alex Meron was born on 17 March 1990.\n\nAtomic fact5: Archive A and Registry B both agree that Alex Meron was born in March 1990.\n\nAtomic fact6: Archive A's claim about Alex Meron's birth date is tentative.\n\nAtomic fact7: Neither 3 March 1990 nor 17 March 1990 is clearly better supported as Alex Meron's exact birth date.\n\n\n\nRules:\n- Include a fact if it is supported by information in the CHUNK\n- The chunk should provide evidence for the Atomic fact's validity\n- Each Atomic fact is evaluated independently\n\nOutput ONLY the following JSON format with no additional text:\n{\n  \"verified_facts\": [\"Atomic fact1\", \"Atomic fact2\"] or []\n}",
+ "output_schema": null,
+ "response": "{\n  \"verified_facts\": [\"Atomic fact2\", \"Atomic fact6\"]\n}",
+ "usage": {
+  "prompt_tokens": 534,
+  "completion_tokens": 170,
+  "total_tokens": 704,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.112,
+ "timestamp": "2026-12-03T17:50:23",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

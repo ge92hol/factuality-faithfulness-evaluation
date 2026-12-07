@@ -1,0 +1,30 @@
+{
+ "call_id": "df722164-a5d3-470e-b56d-6d84cc0ea79d",
+ "key": "183fe4ec4ec821394eda0d59ee54b1e3bdb9a04d7b252cd905e0adc3d412c1bc",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Archive A states 3 March 1990 without qualification, whereas Registry B says only tentatively that Alex Meron was born on 17 March 1990. Both agree on March 1990.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Archive A states Alex Meron\u2019s birth date as 3 March 1990 without qualification.\nClaims: Registry B tentatively states that Alex Meron was born on 17 March 1990.\nClaims: Archive A and Registry B agree that Alex Meron was born in March 1990.",
+ "usage": {
+  "prompt_tokens": 133,
+  "completion_tokens": 66,
+  "total_tokens": 199,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.383,
+ "timestamp": "2026-12-03T17:26:01",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

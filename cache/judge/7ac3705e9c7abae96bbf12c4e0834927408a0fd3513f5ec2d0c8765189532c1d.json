@@ -1,0 +1,30 @@
+{
+ "call_id": "c16527c7-6110-40e4-80d4-0e01e3c9a85d",
+ "key": "7ac3705e9c7abae96bbf12c4e0834927408a0fd3513f5ec2d0c8765189532c1d",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Does the combination of ATOMIC FACTS covers the information needed to answer the SUBQUERY?\n\nATOMIC FACTS:\n['Registry B states that Alex Meron was born on 17 March 1990.', 'Archive A says Alex Meron was probably born on 3 March 1990.', 'Alex Meron\u2019s birth day remains disputed.']\n\nSUBQUERY:\nWhat exact date was Alex Meron born?\n\nRules:\n- Answer 'Yes' ONLY if the ATOMIC FACTS contain information needed for a complete, specific answer\n- Answer 'No' if ANY critical information is missing or the ATOMIC FACTS are insufficient to answer the SUBQUERY\n\nOnly output 'Yes' or 'No' without any explanation.",
+ "output_schema": null,
+ "response": "No",
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 5,
+  "total_tokens": 183,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.109,
+ "timestamp": "2026-12-03T17:49:06",
+ "tag": "qcare",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

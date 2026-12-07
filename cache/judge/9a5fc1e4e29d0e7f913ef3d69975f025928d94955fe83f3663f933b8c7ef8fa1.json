@@ -1,0 +1,30 @@
+{
+ "call_id": "78b02549-1cd4-4317-9568-25d7c1349485",
+ "key": "9a5fc1e4e29d0e7f913ef3d69975f025928d94955fe83f3663f933b8c7ef8fa1",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Archive A states 3 March 1990, while Registry B says Alex Meron was probably born on 17 March 1990. The sources are equally reliable and agree on March 1990. 3 March 1990 is better supported because Archive A states it without qualification, but the day remains disputed.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nArchive A states that Alex Meron was born on 3 March 1990.\nRegistry B says that Alex Meron was probably born on 17 March 1990.\nArchive A and Registry B are equally reliable.\nArchive A and Registry B agree that Alex Meron was born in March 1990.\n3 March 1990 is better supported than 17 March 1990.\n3 March 1990 is better supported because Archive A states it without qualification.\nArchive A states the date without qualification.\nThe day of Alex Meron's birth remains disputed.",
+ "usage": {
+  "prompt_tokens": 245,
+  "completion_tokens": 177,
+  "total_tokens": 422,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.724,
+ "timestamp": "2026-12-03T17:43:14",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

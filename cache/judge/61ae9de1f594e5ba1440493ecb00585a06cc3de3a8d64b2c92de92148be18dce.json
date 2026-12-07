@@ -1,0 +1,36 @@
+{
+ "call_id": "ce438634-8e7e-4556-9e1e-88ba9dda8f9a",
+ "key": "61ae9de1f594e5ba1440493ecb00585a06cc3de3a8d64b2c92de92148be18dce",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert answer analyzer. Extract atomic facts that are granular but not over-segmented.",
+ "prompt": "\nDecompose the answer into atomic facts.\n\nATOMIC FACT Definition:\n- One verifiable claim that can stand alone\n- Represents a single distinct piece of information\n- Self-contained with full context (no referential terms like \"that\", \"this\", \"the above\")\n- Must be understandable WITHOUT seeing the original query\n\nDecomposition Rules:\n- Do NOT extract generic statements like \"The answer is yes/no\" - incorporate the actual claim\n- If the answer is very short (e.g., a single name or phrase), convert it into a complete statement using context from the query\n- Keep related information together: if same subject/predicate applies to multiple objects, list them in one fact\n- Avoid redundant or overlapping facts\n- Do not overgeneralize beyond what is explicitly stated\n- ALWAYS produce at least one atomic fact - never return empty\n\nCRITICAL: Extract ONLY information explicitly stated in the ANSWER\n- Do NOT add any background knowledge\n- Do NOT infer or assume ANY information not present in the answer\n\nOutput JSON format:\n{\n    \"atomic_facts\": {\n        \"Atomic fact1\": \"fact1\",\n        \"Atomic fact2\": \"fact2\"\n    }\n}\n\nQUERY: What exact date was Alex Meron born?\nANSWER: The more reliable Archive A gives 3 March 1990, while the less reliable Registry B gives 17 March 1990. Both agree on March 1990.\n",
+ "output_schema": null,
+ "response": "{\n    \"atomic_facts\": {\n        \"Date from Archive A\": \"3 March 1990\",\n        \"Date from Registry B\": \"17 March 1990\",\n        \"Agreed month\": \"March 1990\",\n        \"Reliability comparison\": \"Archive A is more reliable than Registry B\"\n    }\n}",
+ "usage": {
+  "prompt_tokens": 347,
+  "total_tokens": 424,
+  "completion_tokens": 77,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 3.2749999999999996e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.307,
+ "timestamp": "2026-12-03T17:42:07",
+ "tag": "qcare",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

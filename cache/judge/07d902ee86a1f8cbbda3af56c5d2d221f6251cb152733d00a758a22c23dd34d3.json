@@ -1,0 +1,30 @@
+{
+ "call_id": "3aba6d35-07d0-4fee-9636-ebb2214519b4",
+ "key": "07d902ee86a1f8cbbda3af56c5d2d221f6251cb152733d00a758a22c23dd34d3",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nDoes the given ATOMIC FACT provide NECESSARY information to answer the SUB QUERY?\n\nSUB QUERY:\nWhat exact date was Alex Meron born?\n\nATOMIC FACT:\nRegistry B says Alex Meron was probably born on 17 March 1990.\n\nRules:\n- Answer 'Yes' ONLY if the fact is directly needed to answer the SUB QUERY\n- Answer 'No' if the fact is not required to answer the SUB QUERY\n\nOnly output 'Yes' or 'No' without any explanation.\n",
+ "output_schema": null,
+ "response": "Yes",
+ "usage": {
+  "prompt_tokens": 132,
+  "completion_tokens": 5,
+  "total_tokens": 137,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.952,
+ "timestamp": "2026-12-03T19:59:08",
+ "tag": "qcare",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

@@ -1,0 +1,36 @@
+{
+ "call_id": "1b57aa63-a07d-4c45-8166-9e95cc976dcc",
+ "key": "d58f624378fd30b7a414e413739a70e27d7d8e0b7dbed2acf97dc4243f63aa6b",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nDoes the given ATOMIC FACT provide NECESSARY information to answer the SUB QUERY?\n\nSUB QUERY:\nWhat is the birth date of Alex Meron?\n\nATOMIC FACT:\nRegistry B states 17 March 1990 without qualification\n\nRules:\n- Answer 'Yes' ONLY if the fact is directly needed to answer the SUB QUERY\n- Answer 'No' if the fact is not required to answer the SUB QUERY\n\nOnly output 'Yes' or 'No' without any explanation.\n",
+ "output_schema": null,
+ "response": "No",
+ "usage": {
+  "prompt_tokens": 148,
+  "total_tokens": 150,
+  "completion_tokens": 2,
+  "prompt_tokens_details": {
+   "cached_tokens": 147
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 7.8e-06,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.429,
+ "timestamp": "2026-12-03T17:47:16",
+ "tag": "qcare",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

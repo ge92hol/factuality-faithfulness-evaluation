@@ -1,0 +1,30 @@
+{
+ "call_id": "b92ac6b5-e971-4519-8c02-6fc095ca73a7",
+ "key": "6aeec24de4a2261b9efbbba11e0f2898dec7141644e9b8df91212019e42d3ad5",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nDoes the given ATOMIC FACT provide NECESSARY information to answer the SUB QUERY?\n\nSUB QUERY:\nWhat exact date was Alex Meron born?\n\nATOMIC FACT:\nArchive A is more reliable than Registry B\n\nRules:\n- Answer 'Yes' ONLY if the fact is directly needed to answer the SUB QUERY\n- Answer 'No' if the fact is not required to answer the SUB QUERY\n\nOnly output 'Yes' or 'No' without any explanation.\n",
+ "output_schema": null,
+ "response": "No",
+ "usage": {
+  "prompt_tokens": 160,
+  "completion_tokens": 4,
+  "total_tokens": 164,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.532,
+ "timestamp": "2026-12-03T17:39:07",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

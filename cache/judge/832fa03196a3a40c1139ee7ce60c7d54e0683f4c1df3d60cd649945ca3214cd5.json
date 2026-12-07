@@ -1,0 +1,30 @@
+{
+ "call_id": "6315c263-c6a2-4f40-90f9-9c3fcb4c91e8",
+ "key": "832fa03196a3a40c1139ee7ce60c7d54e0683f4c1df3d60cd649945ca3214cd5",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\nArchive A states 3 March 1990 without qualification, whereas Registry B says only tentatively that Alex Meron was born on 17 March 1990. Both agree on March 1990.\n\n### Claims:\n(\"Alex Meron\", \"born in\", \"March 1990\")\n(\"Evidence\", \"favours birth date\", \"17 March 1990\")\n(\"Evidence\", \"does not conclusively establish\", \"Alex Meron's exact birth day\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Entailment\nContradiction\nEntailment",
+ "usage": {
+  "prompt_tokens": 592,
+  "completion_tokens": 119,
+  "total_tokens": 711,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.346,
+ "timestamp": "2026-12-03T17:45:43",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

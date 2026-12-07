@@ -1,0 +1,30 @@
+{
+ "call_id": "b0005d8d-84b5-4a34-9b34-bc22985c3573",
+ "key": "1b24bd48658d0b0d81c043dd13c893bbe7a8a5c762e06bc9247bdc1fc608b36b",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Does the combination of ATOMIC FACTS covers the information needed to answer the SUBQUERY?\n\nATOMIC FACTS:\n[\"Registry B, which is more reliable, gives Alex Meron's birth date as 17 March 1990\", \"Archive A, which is less reliable, gives Alex Meron's birth date as 3 March 1990\"]\n\nSUBQUERY:\nWhat exact date was Alex Meron born?\n\nRules:\n- Answer 'Yes' ONLY if the ATOMIC FACTS contain information needed for a complete, specific answer\n- Answer 'No' if ANY critical information is missing or the ATOMIC FACTS are insufficient to answer the SUBQUERY\n\nOnly output 'Yes' or 'No' without any explanation.",
+ "output_schema": null,
+ "response": "No",
+ "usage": {
+  "prompt_tokens": 214,
+  "completion_tokens": 4,
+  "total_tokens": 218,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.463,
+ "timestamp": "2026-12-03T17:39:13",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

@@ -1,0 +1,36 @@
+{
+ "call_id": "887ff4fa-b866-4f86-a670-06d779ac3a8f",
+ "key": "855b7714e67e6dc85f51641e16881b247716282b4bba907301fa5a0ab3ddbb42",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Does the combination of ATOMIC FACTS covers the information needed to answer the SUBQUERY?\n\nATOMIC FACTS:\n['Alex Meron was born in March 1990.', \"Archive A records Alex Meron's birth date as 3 March 1990.\", \"Registry B records Alex Meron's birth date as 17 March 1990.\"]\n\nSUBQUERY:\nWhat is the birth date of Alex Meron?\n\nRules:\n- Answer 'Yes' ONLY if the ATOMIC FACTS contain information needed for a complete, specific answer\n- Answer 'No' if ANY critical information is missing or the ATOMIC FACTS are insufficient to answer the SUBQUERY\n\nOnly output 'Yes' or 'No' without any explanation.",
+ "output_schema": null,
+ "response": "No",
+ "usage": {
+  "prompt_tokens": 208,
+  "total_tokens": 210,
+  "completion_tokens": 2,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 1.08e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.346,
+ "timestamp": "2026-12-03T17:46:48",
+ "tag": "qcare",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

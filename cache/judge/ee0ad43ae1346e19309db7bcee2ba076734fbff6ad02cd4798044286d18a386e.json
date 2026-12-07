@@ -1,0 +1,36 @@
+{
+ "call_id": "7da906d5-7a78-4ba0-a801-5e326e03229c",
+ "key": "ee0ad43ae1346e19309db7bcee2ba076734fbff6ad02cd4798044286d18a386e",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are a query analyzer. Decompose complex queries into minimal, essential subqueries.",
+ "prompt": "\nDecompose the query into independent Core subqueries.\n\nStep 1: Identify Query Type\n- Multi-step reasoning: Requires sequential logical steps\n- Multi-aspect: Requires multiple independent dimensions\n- Single-focus: One coherent question\n\nStep 2: Apply Strategy\nA) Multi-step reasoning \u2192 Break into sequential logical steps\nB) Multi-aspect \u2192 Break into minimal, non-redundant set of necessary perspectives\nC) Single-focus \u2192 Return the original query EXACTLY as is, without rewording\n\nRules:\n1. Each subquery must be self-contained (no \"this\", \"that\", \"the above\")\n2. Do not include background knowledge or assumptions\n3. Subqueries must be distinct (no overlap)\n4. The information asked by each subquery must be distinct\n    - Core subquery1 \u2229 Core subquery2 \u2229 ... = \u2205 (empty set)\n5. Combined Core subqueries must cover all information needs of the original QUERY\n    - Core subquery1 \u222a Core subquery2 \u222a ... = QUERY\n\nQUERY: What exact date was Alex Meron born?\n\nOutput JSON only:\n{\n    \"query_decomposition\": {\n        \"Core subquery1\": \"...\",\n        \"Core subquery2\": \"...\"\n    }\n}\n",
+ "output_schema": null,
+ "response": "{\n    \"query_decomposition\": {\n        \"Core subquery1\": \"What is the birth date of Alex Meron?\"\n    }\n}",
+ "usage": {
+  "prompt_tokens": 303,
+  "total_tokens": 333,
+  "completion_tokens": 30,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 2.115e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.346,
+ "timestamp": "2026-12-03T17:46:22",
+ "tag": "qcare",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

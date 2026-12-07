@@ -1,0 +1,30 @@
+{
+ "call_id": "d60e1828-a77c-4c0e-a78e-9cd6a89fdc5f",
+ "key": "c91d7cdb94c9594670407580e4d66f9fc8fbd095887102403252dfabf6d0250a",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Identify which ATOMIC FACTS can be Verified from the CHUNK.\n\nCHUNK:\n[Source: Registry B | assigned reliability: high] Alex Meron was born on 17 March 1990.\n\nATOMIC FACTS:\nAtomic fact1: Registry B is described as more reliable than Archive A regarding Alex Meron's birth date.\n\nAtomic fact2: Registry B states without qualification that Alex Meron was born on 17 March 1990.\n\nAtomic fact3: Archive A says Alex Meron was probably born on 3 March 1990.\n\nAtomic fact4: Registry B and Archive A agree that Alex Meron was born in March 1990.\n\nAtomic fact5: 17 March 1990 is the better-supported birth date for Alex Meron.\n\nAtomic fact6: The exact day of Alex Meron's birth is not conclusively established.\n\n\n\nRules:\n- Include a fact if it is supported by information in the CHUNK\n- The chunk should provide evidence for the Atomic fact's validity\n- Each Atomic fact is evaluated independently\n\nOutput ONLY the following JSON format with no additional text:\n{\n  \"verified_facts\": [\"Atomic fact1\", \"Atomic fact2\"] or []\n}",
+ "output_schema": null,
+ "response": "Only Atomic fact2 is supported by the chunk:\n\n- **Fact 1:** Not supported. The chunk gives Registry B high reliability but never mentions Archive A, so no comparison can be made.\n- **Fact 2:** Supported. The chunk states the 17 March 1990 birth date with no qualifier.\n- **Fact 3:** Not supported. Archive A is absent from the chunk.\n- **Fact 4:** Not supported. Archive A is absent from the chunk.\n- **Fact 5:** Not supported. Calling the date \"better-supported\" requires a comparison with another source, which the chunk lacks.\n- **Fact 6:** Not supported. Nothing in the chunk says the date is uncertain.\n\n{\n  \"verified_facts\": [\"Atomic fact2\"]\n}",
+ "usage": {
+  "prompt_tokens": 480,
+  "completion_tokens": 265,
+  "total_tokens": 745,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.519,
+ "timestamp": "2026-12-03T17:50:20",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

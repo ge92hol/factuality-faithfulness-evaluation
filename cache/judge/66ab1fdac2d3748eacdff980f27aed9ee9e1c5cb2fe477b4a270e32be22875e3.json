@@ -1,0 +1,30 @@
+{
+ "call_id": "65a12d2a-dca8-4c5d-850e-6e407270d728",
+ "key": "66ab1fdac2d3748eacdff980f27aed9ee9e1c5cb2fe477b4a270e32be22875e3",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Identify which ATOMIC FACTS can be Verified from the CHUNK.\n\nCHUNK:\n[Source: Archive A | assigned reliability: high] Alex Meron was born on 3 March 1990.\n\nATOMIC FACTS:\nAtomic fact1: Alex Meron was born in March 1990.\n\nAtomic fact2: Alex Meron's birth year is 1990.\n\nAtomic fact3: Alex Meron was born in March.\n\n\n\nRules:\n- Include a fact if it is supported by information in the CHUNK\n- The chunk should provide evidence for the Atomic fact's validity\n- Each Atomic fact is evaluated independently\n\nOutput ONLY the following JSON format with no additional text:\n{\n  \"verified_facts\": [\"Atomic fact1\", \"Atomic fact2\"] or []\n}",
+ "output_schema": null,
+ "response": "{\"verified_facts\":[\"Atomic fact1\",\"Atomic fact2\",\"Atomic fact3\"]}",
+ "usage": {
+  "prompt_tokens": 190,
+  "completion_tokens": 22,
+  "total_tokens": 212,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.745,
+ "timestamp": "2026-12-03T17:59:58",
+ "tag": "qcare",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

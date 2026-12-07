@@ -1,0 +1,30 @@
+{
+ "call_id": "5bd0b4f9-e3d6-4977-8670-c1e9dfbbaa0e",
+ "key": "d6042289c8d8de4ce803f82b966c04f677234e4a73e59fe2880d8d5889762d59",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B says Alex Meron was probably born on 17 March 1990, while the less reliable Archive A states 3 March 1990 without qualification. Both agree on March 1990. Because the more reliable source is tentative and the other is less reliable, neither day is clearly better supported.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Registry B is more reliable than Archive A.\nArchive A is less reliable than Registry B.\nRegistry B says Alex Meron was probably born on 17 March 1990.\nRegistry B's statement of the birth date is tentative.\nArchive A states that Alex Meron was born on 3 March 1990.\nArchive A states the 3 March 1990 date without qualification.\nRegistry B and Archive A both agree that Alex Meron was born in March 1990.\nNeither 17 March nor 3 March is clearly better supported as Alex Meron's birth date.\nNeither day is clearly better supported because the more reliable source is tentative and the other source is less reliable.",
+ "usage": {
+  "prompt_tokens": 251,
+  "completion_tokens": 219,
+  "total_tokens": 470,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.09,
+ "timestamp": "2026-12-03T17:43:59",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

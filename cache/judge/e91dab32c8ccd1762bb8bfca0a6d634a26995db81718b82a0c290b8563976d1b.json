@@ -1,0 +1,30 @@
+{
+ "call_id": "aa4d5cf3-22c9-4180-836f-98102e45cdaf",
+ "key": "e91dab32c8ccd1762bb8bfca0a6d634a26995db81718b82a0c290b8563976d1b",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Archive A gives 3 March 1990, while the less reliable Registry B gives 17 March 1990. Both agree on March 1990. 3 March 1990 is better supported, although the day is not conclusively established.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nArchive A is more reliable than Registry B.\nArchive A gives the date as 3 March 1990.\nRegistry B is less reliable than Archive A.\nRegistry B gives the date as 17 March 1990.\nArchive A and Registry B both agree that the date falls in March 1990.\nThe date 3 March 1990 is better supported than 17 March 1990.\nThe exact day is not conclusively established.",
+ "usage": {
+  "prompt_tokens": 229,
+  "completion_tokens": 135,
+  "total_tokens": 364,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.582,
+ "timestamp": "2026-12-03T17:42:46",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

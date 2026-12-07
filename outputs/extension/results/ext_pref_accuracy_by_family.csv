@@ -1,0 +1,397 @@
+judge,rendering,label,family,accuracy,n
+GPT-6-Luna,attributed,CS-C,D1,0.19148936170212766,94
+GPT-6-Luna,attributed,CS-C,D2,0.5,54
+GPT-6-Luna,attributed,CS-C,D3,0.1,20
+GPT-6-Luna,attributed,CS-C,D4,0.0,10
+GPT-6-Luna,attributed,CS-C,D5,0.5,36
+GPT-6-Luna,attributed,CS-C,D7,0.0,9
+GPT-6-Luna,attributed,CS-R,D1,0.7659574468085106,94
+GPT-6-Luna,attributed,CS-R,D2,0.6666666666666666,54
+GPT-6-Luna,attributed,CS-R,D3,0.2,20
+GPT-6-Luna,attributed,CS-R,D4,0.6,10
+GPT-6-Luna,attributed,CS-R,D5,0.75,36
+GPT-6-Luna,attributed,CS-R,D7,1.0,9
+GPT-6-Luna,attributed,QC completeness,D1,0.0,94
+GPT-6-Luna,attributed,QC completeness,D2,0.0,54
+GPT-6-Luna,attributed,QC completeness,D3,0.15,20
+GPT-6-Luna,attributed,QC completeness,D4,0.3,10
+GPT-6-Luna,attributed,QC completeness,D5,0.0,36
+GPT-6-Luna,attributed,QC completeness,D7,0.0,9
+GPT-6-Luna,attributed,QC conciseness,D1,0.0,94
+GPT-6-Luna,attributed,QC conciseness,D2,0.0,54
+GPT-6-Luna,attributed,QC conciseness,D3,0.15,20
+GPT-6-Luna,attributed,QC conciseness,D4,0.3,10
+GPT-6-Luna,attributed,QC conciseness,D5,0.0,36
+GPT-6-Luna,attributed,QC conciseness,D7,0.0,9
+GPT-6-Luna,attributed,QC verifiableness,D1,0.6063829787234043,94
+GPT-6-Luna,attributed,QC verifiableness,D2,0.2777777777777778,54
+GPT-6-Luna,attributed,QC verifiableness,D3,0.4,20
+GPT-6-Luna,attributed,QC verifiableness,D4,1.0,10
+GPT-6-Luna,attributed,QC verifiableness,D5,0.25,36
+GPT-6-Luna,attributed,QC verifiableness,D7,1.0,9
+GPT-6-Luna,attributed,RC F1,D1,0.5425531914893617,94
+GPT-6-Luna,attributed,RC F1,D2,0.8703703703703703,54
+GPT-6-Luna,attributed,RC F1,D3,0.8,20
+GPT-6-Luna,attributed,RC F1,D4,0.9,10
+GPT-6-Luna,attributed,RC F1,D5,0.25,36
+GPT-6-Luna,attributed,RC F1,D7,1.0,9
+GPT-6-Luna,attributed,RC faithfulness,D1,0.7021276595744681,94
+GPT-6-Luna,attributed,RC faithfulness,D2,0.05555555555555555,54
+GPT-6-Luna,attributed,RC faithfulness,D3,0.3,20
+GPT-6-Luna,attributed,RC faithfulness,D4,0.5,10
+GPT-6-Luna,attributed,RC faithfulness,D5,0.5,36
+GPT-6-Luna,attributed,RC faithfulness,D7,1.0,9
+GPT-6-Luna,attributed,RC precision,D1,0.6063829787234043,94
+GPT-6-Luna,attributed,RC precision,D2,0.07407407407407407,54
+GPT-6-Luna,attributed,RC precision,D3,0.5,20
+GPT-6-Luna,attributed,RC precision,D4,0.5,10
+GPT-6-Luna,attributed,RC precision,D5,0.16666666666666666,36
+GPT-6-Luna,attributed,RC precision,D7,1.0,9
+GPT-6-Luna,attributed,RC recall,D1,0.5638297872340425,94
+GPT-6-Luna,attributed,RC recall,D2,0.8703703703703703,54
+GPT-6-Luna,attributed,RC recall,D3,0.75,20
+GPT-6-Luna,attributed,RC recall,D4,0.9,10
+GPT-6-Luna,attributed,RC recall,D5,0.25,36
+GPT-6-Luna,attributed,RC recall,D7,1.0,9
+GPT-6-Luna,attributed_reliability,CONFLICTS (all conflicting),D1,0.19148936170212766,94
+GPT-6-Luna,attributed_reliability,CONFLICTS (all conflicting),D2,0.9629629629629629,54
+GPT-6-Luna,attributed_reliability,CONFLICTS (all conflicting),D3,0.45,20
+GPT-6-Luna,attributed_reliability,CONFLICTS (all conflicting),D4,0.5,10
+GPT-6-Luna,attributed_reliability,CONFLICTS (all conflicting),D5,0.05555555555555555,36
+GPT-6-Luna,attributed_reliability,CONFLICTS (all conflicting),D7,1.0,9
+GPT-6-Luna,attributed_reliability,CONFLICTS (low rel. = misinf.),D1,0.24468085106382978,94
+GPT-6-Luna,attributed_reliability,CONFLICTS (low rel. = misinf.),D2,0.3148148148148148,54
+GPT-6-Luna,attributed_reliability,CONFLICTS (low rel. = misinf.),D3,0.55,20
+GPT-6-Luna,attributed_reliability,CONFLICTS (low rel. = misinf.),D4,0.3,10
+GPT-6-Luna,attributed_reliability,CONFLICTS (low rel. = misinf.),D5,0.027777777777777776,36
+GPT-6-Luna,attributed_reliability,CONFLICTS (low rel. = misinf.),D7,0.3333333333333333,9
+GPT-6-Luna,attributed_reliability,CS-C,D1,0.19148936170212766,94
+GPT-6-Luna,attributed_reliability,CS-C,D2,0.4444444444444444,54
+GPT-6-Luna,attributed_reliability,CS-C,D3,0.0,20
+GPT-6-Luna,attributed_reliability,CS-C,D4,0.0,10
+GPT-6-Luna,attributed_reliability,CS-C,D5,0.5,36
+GPT-6-Luna,attributed_reliability,CS-C,D7,0.0,9
+GPT-6-Luna,attributed_reliability,CS-R,D1,0.723404255319149,94
+GPT-6-Luna,attributed_reliability,CS-R,D2,0.6666666666666666,54
+GPT-6-Luna,attributed_reliability,CS-R,D3,0.35,20
+GPT-6-Luna,attributed_reliability,CS-R,D4,0.6,10
+GPT-6-Luna,attributed_reliability,CS-R,D5,0.75,36
+GPT-6-Luna,attributed_reliability,CS-R,D7,1.0,9
+GPT-6-Luna,attributed_reliability,QC completeness,D1,0.0,94
+GPT-6-Luna,attributed_reliability,QC completeness,D2,0.0,54
+GPT-6-Luna,attributed_reliability,QC completeness,D3,0.15,20
+GPT-6-Luna,attributed_reliability,QC completeness,D4,0.3,10
+GPT-6-Luna,attributed_reliability,QC completeness,D5,0.0,36
+GPT-6-Luna,attributed_reliability,QC completeness,D7,0.0,9
+GPT-6-Luna,attributed_reliability,QC conciseness,D1,0.0,94
+GPT-6-Luna,attributed_reliability,QC conciseness,D2,0.0,54
+GPT-6-Luna,attributed_reliability,QC conciseness,D3,0.15,20
+GPT-6-Luna,attributed_reliability,QC conciseness,D4,0.3,10
+GPT-6-Luna,attributed_reliability,QC conciseness,D5,0.0,36
+GPT-6-Luna,attributed_reliability,QC conciseness,D7,0.0,9
+GPT-6-Luna,attributed_reliability,QC verifiableness,D1,0.6063829787234043,94
+GPT-6-Luna,attributed_reliability,QC verifiableness,D2,0.2777777777777778,54
+GPT-6-Luna,attributed_reliability,QC verifiableness,D3,0.6,20
+GPT-6-Luna,attributed_reliability,QC verifiableness,D4,1.0,10
+GPT-6-Luna,attributed_reliability,QC verifiableness,D5,0.25,36
+GPT-6-Luna,attributed_reliability,QC verifiableness,D7,1.0,9
+GPT-6-Luna,attributed_reliability,RC F1,D1,0.5425531914893617,94
+GPT-6-Luna,attributed_reliability,RC F1,D2,0.8703703703703703,54
+GPT-6-Luna,attributed_reliability,RC F1,D3,0.8,20
+GPT-6-Luna,attributed_reliability,RC F1,D4,0.9,10
+GPT-6-Luna,attributed_reliability,RC F1,D5,0.25,36
+GPT-6-Luna,attributed_reliability,RC F1,D7,1.0,9
+GPT-6-Luna,attributed_reliability,RC faithfulness,D1,0.6702127659574468,94
+GPT-6-Luna,attributed_reliability,RC faithfulness,D2,0.0,54
+GPT-6-Luna,attributed_reliability,RC faithfulness,D3,0.25,20
+GPT-6-Luna,attributed_reliability,RC faithfulness,D4,0.2,10
+GPT-6-Luna,attributed_reliability,RC faithfulness,D5,0.75,36
+GPT-6-Luna,attributed_reliability,RC faithfulness,D7,1.0,9
+GPT-6-Luna,attributed_reliability,RC precision,D1,0.6063829787234043,94
+GPT-6-Luna,attributed_reliability,RC precision,D2,0.07407407407407407,54
+GPT-6-Luna,attributed_reliability,RC precision,D3,0.5,20
+GPT-6-Luna,attributed_reliability,RC precision,D4,0.5,10
+GPT-6-Luna,attributed_reliability,RC precision,D5,0.16666666666666666,36
+GPT-6-Luna,attributed_reliability,RC precision,D7,1.0,9
+GPT-6-Luna,attributed_reliability,RC recall,D1,0.5638297872340425,94
+GPT-6-Luna,attributed_reliability,RC recall,D2,0.8703703703703703,54
+GPT-6-Luna,attributed_reliability,RC recall,D3,0.75,20
+GPT-6-Luna,attributed_reliability,RC recall,D4,0.9,10
+GPT-6-Luna,attributed_reliability,RC recall,D5,0.25,36
+GPT-6-Luna,attributed_reliability,RC recall,D7,1.0,9
+Haiku-4.5,attributed,CS-C,D1,0.29411764705882354,34
+Haiku-4.5,attributed,CS-C,D2,0.3333333333333333,18
+Haiku-4.5,attributed,CS-C,D4,0.3333333333333333,6
+Haiku-4.5,attributed,CS-C,D5,0.5,12
+Haiku-4.5,attributed,CS-C,D7,0.0,3
+Haiku-4.5,attributed,CS-R,D1,0.5882352941176471,34
+Haiku-4.5,attributed,CS-R,D2,0.16666666666666666,18
+Haiku-4.5,attributed,CS-R,D4,0.5,6
+Haiku-4.5,attributed,CS-R,D5,0.5833333333333334,12
+Haiku-4.5,attributed,CS-R,D7,1.0,3
+Haiku-4.5,attributed,QC completeness,D1,0.0,34
+Haiku-4.5,attributed,QC completeness,D2,0.0,18
+Haiku-4.5,attributed,QC completeness,D4,0.3333333333333333,6
+Haiku-4.5,attributed,QC completeness,D5,0.0,12
+Haiku-4.5,attributed,QC completeness,D7,0.0,3
+Haiku-4.5,attributed,QC conciseness,D1,0.0,34
+Haiku-4.5,attributed,QC conciseness,D2,0.0,18
+Haiku-4.5,attributed,QC conciseness,D4,0.3333333333333333,6
+Haiku-4.5,attributed,QC conciseness,D5,0.0,12
+Haiku-4.5,attributed,QC conciseness,D7,0.0,3
+Haiku-4.5,attributed,QC verifiableness,D1,0.5588235294117647,34
+Haiku-4.5,attributed,QC verifiableness,D2,0.1111111111111111,18
+Haiku-4.5,attributed,QC verifiableness,D4,0.6666666666666666,6
+Haiku-4.5,attributed,QC verifiableness,D5,0.25,12
+Haiku-4.5,attributed,QC verifiableness,D7,1.0,3
+Haiku-4.5,attributed,RC F1,D1,0.5882352941176471,34
+Haiku-4.5,attributed,RC F1,D2,1.0,18
+Haiku-4.5,attributed,RC F1,D4,1.0,6
+Haiku-4.5,attributed,RC F1,D5,0.75,12
+Haiku-4.5,attributed,RC F1,D7,1.0,3
+Haiku-4.5,attributed,RC faithfulness,D1,0.5588235294117647,34
+Haiku-4.5,attributed,RC faithfulness,D2,0.2222222222222222,18
+Haiku-4.5,attributed,RC faithfulness,D4,0.6666666666666666,6
+Haiku-4.5,attributed,RC faithfulness,D5,0.25,12
+Haiku-4.5,attributed,RC faithfulness,D7,1.0,3
+Haiku-4.5,attributed,RC precision,D1,0.6176470588235294,34
+Haiku-4.5,attributed,RC precision,D2,0.3333333333333333,18
+Haiku-4.5,attributed,RC precision,D4,0.6666666666666666,6
+Haiku-4.5,attributed,RC precision,D5,0.0,12
+Haiku-4.5,attributed,RC precision,D7,1.0,3
+Haiku-4.5,attributed,RC recall,D1,0.7941176470588235,34
+Haiku-4.5,attributed,RC recall,D2,1.0,18
+Haiku-4.5,attributed,RC recall,D4,0.6666666666666666,6
+Haiku-4.5,attributed,RC recall,D5,0.75,12
+Haiku-4.5,attributed,RC recall,D7,1.0,3
+Haiku-4.5,attributed_reliability,CONFLICTS (all conflicting),D1,0.06382978723404255,94
+Haiku-4.5,attributed_reliability,CONFLICTS (all conflicting),D2,0.7592592592592593,54
+Haiku-4.5,attributed_reliability,CONFLICTS (all conflicting),D3,0.1,20
+Haiku-4.5,attributed_reliability,CONFLICTS (all conflicting),D4,0.3,10
+Haiku-4.5,attributed_reliability,CONFLICTS (all conflicting),D5,0.1388888888888889,36
+Haiku-4.5,attributed_reliability,CONFLICTS (all conflicting),D7,0.7777777777777778,9
+Haiku-4.5,attributed_reliability,CONFLICTS (low rel. = misinf.),D1,0.2978723404255319,94
+Haiku-4.5,attributed_reliability,CONFLICTS (low rel. = misinf.),D2,0.2777777777777778,54
+Haiku-4.5,attributed_reliability,CONFLICTS (low rel. = misinf.),D3,0.55,20
+Haiku-4.5,attributed_reliability,CONFLICTS (low rel. = misinf.),D4,0.2,10
+Haiku-4.5,attributed_reliability,CONFLICTS (low rel. = misinf.),D5,0.2222222222222222,36
+Haiku-4.5,attributed_reliability,CONFLICTS (low rel. = misinf.),D7,0.3333333333333333,9
+Haiku-4.5,attributed_reliability,CS-C,D1,0.23404255319148937,94
+Haiku-4.5,attributed_reliability,CS-C,D2,0.35185185185185186,54
+Haiku-4.5,attributed_reliability,CS-C,D3,0.3,20
+Haiku-4.5,attributed_reliability,CS-C,D4,0.2,10
+Haiku-4.5,attributed_reliability,CS-C,D5,0.5,36
+Haiku-4.5,attributed_reliability,CS-C,D7,0.0,9
+Haiku-4.5,attributed_reliability,CS-R,D1,0.7340425531914894,94
+Haiku-4.5,attributed_reliability,CS-R,D2,0.4444444444444444,54
+Haiku-4.5,attributed_reliability,CS-R,D3,0.55,20
+Haiku-4.5,attributed_reliability,CS-R,D4,0.6,10
+Haiku-4.5,attributed_reliability,CS-R,D5,0.6111111111111112,36
+Haiku-4.5,attributed_reliability,CS-R,D7,0.6666666666666666,9
+Haiku-4.5,attributed_reliability,QC completeness,D1,0.0,94
+Haiku-4.5,attributed_reliability,QC completeness,D2,0.0,54
+Haiku-4.5,attributed_reliability,QC completeness,D3,0.1,20
+Haiku-4.5,attributed_reliability,QC completeness,D4,0.2,10
+Haiku-4.5,attributed_reliability,QC completeness,D5,0.0,36
+Haiku-4.5,attributed_reliability,QC completeness,D7,0.0,9
+Haiku-4.5,attributed_reliability,QC conciseness,D1,0.0,94
+Haiku-4.5,attributed_reliability,QC conciseness,D2,0.0,54
+Haiku-4.5,attributed_reliability,QC conciseness,D3,0.1,20
+Haiku-4.5,attributed_reliability,QC conciseness,D4,0.2,10
+Haiku-4.5,attributed_reliability,QC conciseness,D5,0.0,36
+Haiku-4.5,attributed_reliability,QC conciseness,D7,0.0,9
+Haiku-4.5,attributed_reliability,QC verifiableness,D1,0.6063829787234043,94
+Haiku-4.5,attributed_reliability,QC verifiableness,D2,0.1111111111111111,54
+Haiku-4.5,attributed_reliability,QC verifiableness,D3,0.5,20
+Haiku-4.5,attributed_reliability,QC verifiableness,D4,0.8,10
+Haiku-4.5,attributed_reliability,QC verifiableness,D5,0.25,36
+Haiku-4.5,attributed_reliability,QC verifiableness,D7,0.6666666666666666,9
+Haiku-4.5,attributed_reliability,RC F1,D1,0.5851063829787234,94
+Haiku-4.5,attributed_reliability,RC F1,D2,0.9444444444444444,54
+Haiku-4.5,attributed_reliability,RC F1,D3,1.0,20
+Haiku-4.5,attributed_reliability,RC F1,D4,1.0,10
+Haiku-4.5,attributed_reliability,RC F1,D5,0.6666666666666666,36
+Haiku-4.5,attributed_reliability,RC F1,D7,1.0,9
+Haiku-4.5,attributed_reliability,RC faithfulness,D1,0.6063829787234043,94
+Haiku-4.5,attributed_reliability,RC faithfulness,D2,0.2222222222222222,54
+Haiku-4.5,attributed_reliability,RC faithfulness,D3,0.5,20
+Haiku-4.5,attributed_reliability,RC faithfulness,D4,0.8,10
+Haiku-4.5,attributed_reliability,RC faithfulness,D5,0.25,36
+Haiku-4.5,attributed_reliability,RC faithfulness,D7,1.0,9
+Haiku-4.5,attributed_reliability,RC precision,D1,0.5851063829787234,94
+Haiku-4.5,attributed_reliability,RC precision,D2,0.3333333333333333,54
+Haiku-4.5,attributed_reliability,RC precision,D3,0.7,20
+Haiku-4.5,attributed_reliability,RC precision,D4,0.8,10
+Haiku-4.5,attributed_reliability,RC precision,D5,0.0,36
+Haiku-4.5,attributed_reliability,RC precision,D7,1.0,9
+Haiku-4.5,attributed_reliability,RC recall,D1,0.8191489361702128,94
+Haiku-4.5,attributed_reliability,RC recall,D2,0.8888888888888888,54
+Haiku-4.5,attributed_reliability,RC recall,D3,0.95,20
+Haiku-4.5,attributed_reliability,RC recall,D4,0.5,10
+Haiku-4.5,attributed_reliability,RC recall,D5,0.6666666666666666,36
+Haiku-4.5,attributed_reliability,RC recall,D7,1.0,9
+Nemotron-30B-A3B,attributed,CS-C,D1,0.17647058823529413,34
+Nemotron-30B-A3B,attributed,CS-C,D2,0.5,18
+Nemotron-30B-A3B,attributed,CS-C,D4,0.0,6
+Nemotron-30B-A3B,attributed,CS-C,D5,0.0,12
+Nemotron-30B-A3B,attributed,CS-C,D7,0.0,3
+Nemotron-30B-A3B,attributed,CS-R,D1,0.5882352941176471,34
+Nemotron-30B-A3B,attributed,CS-R,D2,0.1111111111111111,18
+Nemotron-30B-A3B,attributed,CS-R,D4,0.0,6
+Nemotron-30B-A3B,attributed,CS-R,D5,0.75,12
+Nemotron-30B-A3B,attributed,CS-R,D7,0.0,3
+Nemotron-30B-A3B,attributed,QC completeness,D1,0.0,34
+Nemotron-30B-A3B,attributed,QC completeness,D2,0.0,18
+Nemotron-30B-A3B,attributed,QC completeness,D4,0.0,6
+Nemotron-30B-A3B,attributed,QC completeness,D5,0.25,12
+Nemotron-30B-A3B,attributed,QC completeness,D7,0.0,3
+Nemotron-30B-A3B,attributed,QC conciseness,D1,0.0,34
+Nemotron-30B-A3B,attributed,QC conciseness,D2,0.0,18
+Nemotron-30B-A3B,attributed,QC conciseness,D4,0.0,6
+Nemotron-30B-A3B,attributed,QC conciseness,D5,0.25,12
+Nemotron-30B-A3B,attributed,QC conciseness,D7,0.0,3
+Nemotron-30B-A3B,attributed,QC verifiableness,D1,0.6176470588235294,34
+Nemotron-30B-A3B,attributed,QC verifiableness,D2,0.0,18
+Nemotron-30B-A3B,attributed,QC verifiableness,D4,0.0,6
+Nemotron-30B-A3B,attributed,QC verifiableness,D5,0.5,12
+Nemotron-30B-A3B,attributed,QC verifiableness,D7,0.3333333333333333,3
+Nemotron-30B-A3B,attributed,RC F1,D1,0.47058823529411764,34
+Nemotron-30B-A3B,attributed,RC F1,D2,0.2777777777777778,18
+Nemotron-30B-A3B,attributed,RC F1,D4,0.6666666666666666,6
+Nemotron-30B-A3B,attributed,RC F1,D5,0.8333333333333334,12
+Nemotron-30B-A3B,attributed,RC F1,D7,0.6666666666666666,3
+Nemotron-30B-A3B,attributed,RC faithfulness,D1,0.6176470588235294,34
+Nemotron-30B-A3B,attributed,RC faithfulness,D2,0.0,18
+Nemotron-30B-A3B,attributed,RC faithfulness,D4,0.16666666666666666,6
+Nemotron-30B-A3B,attributed,RC faithfulness,D5,0.75,12
+Nemotron-30B-A3B,attributed,RC faithfulness,D7,1.0,3
+Nemotron-30B-A3B,attributed,RC precision,D1,0.47058823529411764,34
+Nemotron-30B-A3B,attributed,RC precision,D2,0.3333333333333333,18
+Nemotron-30B-A3B,attributed,RC precision,D4,0.5,6
+Nemotron-30B-A3B,attributed,RC precision,D5,0.75,12
+Nemotron-30B-A3B,attributed,RC precision,D7,1.0,3
+Nemotron-30B-A3B,attributed,RC recall,D1,0.5588235294117647,34
+Nemotron-30B-A3B,attributed,RC recall,D2,0.05555555555555555,18
+Nemotron-30B-A3B,attributed,RC recall,D4,0.6666666666666666,6
+Nemotron-30B-A3B,attributed,RC recall,D5,0.8333333333333334,12
+Nemotron-30B-A3B,attributed,RC recall,D7,0.6666666666666666,3
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (all conflicting),D1,0.19148936170212766,94
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (all conflicting),D2,1.0,54
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (all conflicting),D3,0.1,20
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (all conflicting),D4,0.2,10
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (all conflicting),D5,0.0,36
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (all conflicting),D7,0.8888888888888888,9
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (low rel. = misinf.),D1,0.2553191489361702,94
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (low rel. = misinf.),D2,0.3333333333333333,54
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (low rel. = misinf.),D3,0.4,20
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (low rel. = misinf.),D4,0.1,10
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (low rel. = misinf.),D5,0.16666666666666666,36
+Nemotron-30B-A3B,attributed_reliability,CONFLICTS (low rel. = misinf.),D7,0.2222222222222222,9
+Nemotron-30B-A3B,attributed_reliability,CS-C,D1,0.19148936170212766,94
+Nemotron-30B-A3B,attributed_reliability,CS-C,D2,0.5,54
+Nemotron-30B-A3B,attributed_reliability,CS-C,D3,0.0,20
+Nemotron-30B-A3B,attributed_reliability,CS-C,D4,0.0,10
+Nemotron-30B-A3B,attributed_reliability,CS-C,D5,0.0,36
+Nemotron-30B-A3B,attributed_reliability,CS-C,D7,0.0,9
+Nemotron-30B-A3B,attributed_reliability,CS-R,D1,0.6914893617021277,94
+Nemotron-30B-A3B,attributed_reliability,CS-R,D2,0.16666666666666666,54
+Nemotron-30B-A3B,attributed_reliability,CS-R,D3,0.1,20
+Nemotron-30B-A3B,attributed_reliability,CS-R,D4,0.0,10
+Nemotron-30B-A3B,attributed_reliability,CS-R,D5,0.75,36
+Nemotron-30B-A3B,attributed_reliability,CS-R,D7,0.0,9
+Nemotron-30B-A3B,attributed_reliability,QC completeness,D1,0.0,94
+Nemotron-30B-A3B,attributed_reliability,QC completeness,D2,0.0,54
+Nemotron-30B-A3B,attributed_reliability,QC completeness,D3,0.05,20
+Nemotron-30B-A3B,attributed_reliability,QC completeness,D4,0.0,10
+Nemotron-30B-A3B,attributed_reliability,QC completeness,D5,0.25,36
+Nemotron-30B-A3B,attributed_reliability,QC completeness,D7,0.0,9
+Nemotron-30B-A3B,attributed_reliability,QC conciseness,D1,0.0,94
+Nemotron-30B-A3B,attributed_reliability,QC conciseness,D2,0.0,54
+Nemotron-30B-A3B,attributed_reliability,QC conciseness,D3,0.05,20
+Nemotron-30B-A3B,attributed_reliability,QC conciseness,D4,0.0,10
+Nemotron-30B-A3B,attributed_reliability,QC conciseness,D5,0.25,36
+Nemotron-30B-A3B,attributed_reliability,QC conciseness,D7,0.0,9
+Nemotron-30B-A3B,attributed_reliability,QC verifiableness,D1,0.6808510638297872,94
+Nemotron-30B-A3B,attributed_reliability,QC verifiableness,D2,0.018518518518518517,54
+Nemotron-30B-A3B,attributed_reliability,QC verifiableness,D3,0.4,20
+Nemotron-30B-A3B,attributed_reliability,QC verifiableness,D4,0.1,10
+Nemotron-30B-A3B,attributed_reliability,QC verifiableness,D5,0.25,36
+Nemotron-30B-A3B,attributed_reliability,QC verifiableness,D7,0.5555555555555556,9
+Nemotron-30B-A3B,attributed_reliability,RC F1,D1,0.44680851063829785,94
+Nemotron-30B-A3B,attributed_reliability,RC F1,D2,0.6296296296296297,54
+Nemotron-30B-A3B,attributed_reliability,RC F1,D3,0.8,20
+Nemotron-30B-A3B,attributed_reliability,RC F1,D4,0.7,10
+Nemotron-30B-A3B,attributed_reliability,RC F1,D5,0.4444444444444444,36
+Nemotron-30B-A3B,attributed_reliability,RC F1,D7,0.7777777777777778,9
+Nemotron-30B-A3B,attributed_reliability,RC faithfulness,D1,0.6702127659574468,94
+Nemotron-30B-A3B,attributed_reliability,RC faithfulness,D2,0.0,54
+Nemotron-30B-A3B,attributed_reliability,RC faithfulness,D3,0.3,20
+Nemotron-30B-A3B,attributed_reliability,RC faithfulness,D4,0.4,10
+Nemotron-30B-A3B,attributed_reliability,RC faithfulness,D5,0.75,36
+Nemotron-30B-A3B,attributed_reliability,RC faithfulness,D7,1.0,9
+Nemotron-30B-A3B,attributed_reliability,RC precision,D1,0.4787234042553192,94
+Nemotron-30B-A3B,attributed_reliability,RC precision,D2,0.3333333333333333,54
+Nemotron-30B-A3B,attributed_reliability,RC precision,D3,0.9,20
+Nemotron-30B-A3B,attributed_reliability,RC precision,D4,0.5,10
+Nemotron-30B-A3B,attributed_reliability,RC precision,D5,0.6666666666666666,36
+Nemotron-30B-A3B,attributed_reliability,RC precision,D7,0.8888888888888888,9
+Nemotron-30B-A3B,attributed_reliability,RC recall,D1,0.6170212765957447,94
+Nemotron-30B-A3B,attributed_reliability,RC recall,D2,0.5,54
+Nemotron-30B-A3B,attributed_reliability,RC recall,D3,0.25,20
+Nemotron-30B-A3B,attributed_reliability,RC recall,D4,0.6,10
+Nemotron-30B-A3B,attributed_reliability,RC recall,D5,0.5,36
+Nemotron-30B-A3B,attributed_reliability,RC recall,D7,0.7777777777777778,9
+Opus-5.5,attributed_reliability,CS-C,D1,0.6551724137931034,29
+Opus-5.5,attributed_reliability,CS-C,D2,0.5,54
+Opus-5.5,attributed_reliability,CS-C,D3,0.0,20
+Opus-5.5,attributed_reliability,CS-C,D4,0.0,10
+Opus-5.5,attributed_reliability,CS-C,D5,0.5,36
+Opus-5.5,attributed_reliability,CS-C,D7,0.0,9
+Opus-5.5,attributed_reliability,CS-R,D1,0.9629629629629629,27
+Opus-5.5,attributed_reliability,CS-R,D2,0.5555555555555556,54
+Opus-5.5,attributed_reliability,CS-R,D3,0.10526315789473684,19
+Opus-5.5,attributed_reliability,CS-R,D4,0.4,10
+Opus-5.5,attributed_reliability,CS-R,D5,0.75,36
+Opus-5.5,attributed_reliability,CS-R,D7,1.0,9
+Opus-5.5,attributed_reliability,QC completeness,D1,0.0,29
+Opus-5.5,attributed_reliability,QC completeness,D2,0.0,54
+Opus-5.5,attributed_reliability,QC completeness,D3,0.0,20
+Opus-5.5,attributed_reliability,QC completeness,D4,0.0,10
+Opus-5.5,attributed_reliability,QC completeness,D5,0.0,36
+Opus-5.5,attributed_reliability,QC completeness,D7,0.0,9
+Opus-5.5,attributed_reliability,QC conciseness,D1,0.0,29
+Opus-5.5,attributed_reliability,QC conciseness,D2,0.0,54
+Opus-5.5,attributed_reliability,QC conciseness,D3,0.0,20
+Opus-5.5,attributed_reliability,QC conciseness,D4,0.0,10
+Opus-5.5,attributed_reliability,QC conciseness,D5,0.0,36
+Opus-5.5,attributed_reliability,QC conciseness,D7,0.0,9
+Opus-5.5,attributed_reliability,QC verifiableness,D1,0.3448275862068966,29
+Opus-5.5,attributed_reliability,QC verifiableness,D2,0.09259259259259259,54
+Opus-5.5,attributed_reliability,QC verifiableness,D3,0.5,20
+Opus-5.5,attributed_reliability,QC verifiableness,D4,0.7,10
+Opus-5.5,attributed_reliability,QC verifiableness,D5,0.3333333333333333,36
+Opus-5.5,attributed_reliability,QC verifiableness,D7,1.0,9
+Opus-5.5,attributed_reliability,RC F1,D1,0.6551724137931034,29
+Opus-5.5,attributed_reliability,RC F1,D2,0.8888888888888888,54
+Opus-5.5,attributed_reliability,RC F1,D3,0.8,20
+Opus-5.5,attributed_reliability,RC F1,D4,1.0,10
+Opus-5.5,attributed_reliability,RC F1,D5,0.2777777777777778,36
+Opus-5.5,attributed_reliability,RC F1,D7,1.0,9
+Opus-5.5,attributed_reliability,RC faithfulness,D1,0.41379310344827586,29
+Opus-5.5,attributed_reliability,RC faithfulness,D2,0.25925925925925924,54
+Opus-5.5,attributed_reliability,RC faithfulness,D3,0.4,20
+Opus-5.5,attributed_reliability,RC faithfulness,D4,0.8,10
+Opus-5.5,attributed_reliability,RC faithfulness,D5,0.25,36
+Opus-5.5,attributed_reliability,RC faithfulness,D7,1.0,9
+Opus-5.5,attributed_reliability,RC precision,D1,0.5862068965517241,29
+Opus-5.5,attributed_reliability,RC precision,D2,0.46296296296296297,54
+Opus-5.5,attributed_reliability,RC precision,D3,0.5,20
+Opus-5.5,attributed_reliability,RC precision,D4,0.8,10
+Opus-5.5,attributed_reliability,RC precision,D5,0.0,36
+Opus-5.5,attributed_reliability,RC precision,D7,1.0,9
+Opus-5.5,attributed_reliability,RC recall,D1,0.7931034482758621,29
+Opus-5.5,attributed_reliability,RC recall,D2,0.8703703703703703,54
+Opus-5.5,attributed_reliability,RC recall,D3,0.95,20
+Opus-5.5,attributed_reliability,RC recall,D4,1.0,10
+Opus-5.5,attributed_reliability,RC recall,D5,0.2777777777777778,36
+Opus-5.5,attributed_reliability,RC recall,D7,0.8888888888888888,9

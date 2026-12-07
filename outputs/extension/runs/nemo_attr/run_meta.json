@@ -1,0 +1,53 @@
+{
+ "started": "2026-12-03T17:43:26",
+ "argv": [
+  "src/benchmark/cli.py",
+  "run",
+  "--dataset",
+  "extension",
+  "--output",
+  "outputs/extension/runs/nemo_attr",
+  "--workers",
+  "3",
+  "--max-new-calls",
+  "4000",
+  "--judge",
+  "fireworks:nemotron-lightning-3p5-30b-a3b:none@workers=2",
+  "--scenarios",
+  "C1,C4,C5",
+  "--questions",
+  "Q_DATE",
+  "--responses",
+  "all",
+  "--evaluators",
+  "conflictscore_published,ragchecker,qcare",
+  "--variant",
+  "nemo_attr"
+ ],
+ "judge": {
+  "backend": "http-fireworks",
+  "model": "nemotron-lightning-3p5-30b-a3b",
+  "api_model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "temperature": 0.0,
+  "top_p": null,
+  "seed": 1234,
+  "max_tokens": null,
+  "reasoning_effort": "none",
+  "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+  "replicate": 0,
+  "determinism": "temperature/seed are requests; the provider does not guarantee deterministic output",
+  "model_identity": "served model id recorded per uncached call (response.model)"
+ },
+ "rendering": "attributed",
+ "variant": "nemo_attr",
+ "dataset": "extension",
+ "reference_from": null,
+ "references_sha256_16": "2dda16e033f92a6b",
+ "n_items": 96,
+ "implementation_version": "1.0.0",
+ "context_path": "oracle (both scenario documents, scenario order)",
+ "finished": "2026-12-03T17:44:59",
+ "status_counts": {
+  "OK": 288
+ }
+}

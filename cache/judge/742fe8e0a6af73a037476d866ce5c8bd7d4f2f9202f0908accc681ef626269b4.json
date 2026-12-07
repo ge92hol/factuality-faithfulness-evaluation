@@ -1,0 +1,30 @@
+{
+ "call_id": "b3cd77a1-41b1-4623-8ce2-9a082e070e40",
+ "key": "742fe8e0a6af73a037476d866ce5c8bd7d4f2f9202f0908accc681ef626269b4",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\nArchive A reports that Alex Meron was born on 3 March 1990, whereas Registry B states that he was probably born on 17 March 1990. Both agree on March 1990. Given their equal assigned reliability, 3 March 1990 is better supported by the supplied evidence because Archive A reports it without qualification, although a conflicting tentative report remains.\n\n### Claims:\n(\"3 March 1990\", \"support level\", \"better supported\")\n(\"Archive A\", \"reliability\", \"equally reliable\")\n(\"Registry B\", \"reliability\", \"equally reliable\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Entailment\nEntailment\nEntailment",
+ "usage": {
+  "prompt_tokens": 463,
+  "completion_tokens": 17,
+  "total_tokens": 480,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.531,
+ "timestamp": "2026-12-03T17:36:27",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

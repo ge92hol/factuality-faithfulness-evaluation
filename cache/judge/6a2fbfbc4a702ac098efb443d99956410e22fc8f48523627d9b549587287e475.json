@@ -1,0 +1,30 @@
+{
+ "call_id": "4dc0b5f8-2dbf-4a77-a794-c7d4e5792c4c",
+ "key": "6a2fbfbc4a702ac098efb443d99956410e22fc8f48523627d9b549587287e475",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Archive A says Alex Meron was probably born on 3 March 1990, while the less reliable Registry B states 17 March 1990 without qualification. Both agree on March 1990. Because the more reliable source is tentative and the other is less reliable, neither day is clearly better supported.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nArchive A is more reliable than Registry B.\nArchive A says Alex Meron was probably born on 3 March 1990.\nArchive A's statement about the birth date is tentative.\nRegistry B is less reliable than Archive A.\nRegistry B states that Alex Meron was born on 17 March 1990.\nRegistry B states the date without qualification.\nArchive A and Registry B both agree that Alex Meron was born in March 1990.\nNeither 3 March nor 17 March is clearly better supported, because the more reliable source is tentative and the other source is less reliable.",
+ "usage": {
+  "prompt_tokens": 251,
+  "completion_tokens": 189,
+  "total_tokens": 440,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.712,
+ "timestamp": "2026-12-03T17:43:58",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

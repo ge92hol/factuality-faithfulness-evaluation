@@ -19,22 +19,19 @@
 \newenvironment{brieftable}{\par\noindent\begin{minipage}{\linewidth}}{\end{minipage}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize Research results brief}
-\fancyhead[R]{\footnotesize Controlled RAG evaluation}
+\fancyhead[L]{\footnotesize Research results}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \raggedbottom
 \hypersetup{pdftitle={RAG answer evaluation under conflicting evidence},pdfsubject={Measured results for R1--R5, C1--C5 and controls}}
 % The table bodies between "% BEGIN X" and "% END X" are written by scripts/build_results.py
 % from outputs/results/ (judge codex:gpt-6-luna:low, variant=main, rendering=attributed unless
-% stated). Deltas are computed from unrounded values, then rounded to two decimals.
+% stated). Values are rounded to two decimals; "changed" (bold) is decided on unrounded values.
 \begin{document}
 \fontsize{10.5}{12.9}\selectfont
 {\fontsize{18}{21}\selectfont\bfseries RAG answer evaluation under conflicting evidence\par}
 \vspace{3pt}
 {\large ConflictScore, RAGChecker and Q-CARE\par}
-\vspace{3pt}
-{\small Results brief \quad$\cdot$\quad implementation 1.0.0 \quad$\cdot$\quad 19 November 2026}
 
 \section{Experimental setup}
 \textbf{Research question.} How do published evaluators score fixed RAG answers when sources
@@ -197,71 +194,105 @@ completeness (0.00 $\to$ 1.00) and RC F1 (0.40/0.00 $\to$ 1.00/1.00); R5's year 
 attributed claims have zero precision against the year-only reference, despite recall 1.00.
 
 \section{C2--C5 and controls: evidence experiments}
-\textbf{Reliability: separate evidence visibility from reference choice.}
-In C2/C3 every reference-free metric, including CS-C and CS-R, keeps its C1 value for every answer
-and both questions: the evaluator-visible source texts are identical.
-The only changes are in reference-dependent RAGChecker metrics, caused by the scenario-specific reference.
+\textbf{Reliability sensitivity versus reference sensitivity.}
+C2 and C3 change only the reliability assigned to each source; the source texts are identical to C1,
+and the reliability metadata never reaches the scoring interfaces. A metric would be
+\emph{reliability-sensitive} if its score for a fixed answer moved with that assignment, in the
+direction the assignment implies. No reference-free metric shows this: CS-C, CS-R,
+RC faithfulness and both QC metrics keep their C1 value for every answer and both questions.
+The only scores that move are reference-dependent RAGChecker metrics, because each scenario has its
+own reference (Table~\ref{tab:refs}). Table~\ref{tab:reliability} gives the resulting exact-date F1.
 
 \begin{brieftable}
-\captionof{table}{Changes in exact-date RC F1 relative to C1. Holding the reference at C1
-removes every change. Year F1 changes are also zero for all answers.}
+\captionof{table}{Exact-date RC F1$^\dagger$ ($\uparrow$), each scenario scored against its own reference.
+Bold: differs from C1. RC precision is 1.00 in every cell, so F1 is set entirely by the recall
+count below. Year F1 is unchanged (one year reference for all scenarios).}
 \label{tab:reliability}
 {\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
-Scenario & Reference used & $\Delta$R1 & $\Delta$R2 & $\Delta$R3 & $\Delta$R4 & $\Delta$R5 \\
+Scenario & Reference favours & R1 & R2 & R3 & R4 & R5 \\
 \midrule
-% BEGIN RELIABILITY
-C2 & Scenario-specific & +0.25 & -0.15 & 0.00 & -0.40 & -0.27 \\
-C2 & C1 (held fixed) & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
-C3 & Scenario-specific & +0.44 & -0.15 & 0.00 & -0.15 & -0.27 \\
-C3 & C1 (held fixed) & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
-% END RELIABILITY
+\multicolumn{7}{@{}l}{\textit{F1}} \\
+% BEGIN RELIABILITY_F1
+C1 & neither & 0.00 & 0.40 & 0.00 & 0.40 & 1.00 \\
+C2 & A (3 March) & \textbf{0.25} & \textbf{0.25} & 0.00 & \textbf{0.00} & \textbf{0.73} \\
+C3 & B (17 March) & \textbf{0.44} & \textbf{0.25} & 0.00 & \textbf{0.25} & \textbf{0.73} \\
+% END RELIABILITY_F1
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textit{Reference claims entailed by the answer / reference claims (recall)}} \\
+% BEGIN RELIABILITY_RECALL
+C1 & neither & 0/4 & 1/4 & 0/4 & 1/4 & 4/4 \\
+C2 & A (3 March) & 1/7 & 1/7 & 0/7 & 0/7 & 4/7 \\
+C3 & B (17 March) & 2/7 & 1/7 & 0/7 & 1/7 & 4/7 \\
+% END RELIABILITY_RECALL
 \bottomrule
 \end{tabular*}}
 \end{brieftable}\par\vspace{3pt}
 
-\textbf{Control and text rendering.} With the C1 reference held fixed, all 110 RC metric
-values per C2/C3 scenario (five answers, two questions, 11 metrics) equal C1 exactly.
-In separate \textsc{Date} runs that write the reliability labels into the source text, every
-reference-free metric, CS-C and CS-R included, is again unchanged between C1, C2 and C3 (one R5 claim,
-``Both agree on March 1990'', is labelled supported by Registry B only in C2, without effect on CS-C/CS-R).
-Merely adding the labels changes R5's RC faithfulness from 0.75 to 0.50 in all three scenarios:
-a rendering effect, not reliability weighting. No reliability awareness is established;
-invariance to metadata the interfaces never receive is expected.
+\textbf{What the F1 changes measure.} They are reference effects, not reliability effects.
+(i)~The C2/C3 references grow from four to seven extracted claims, two of which state the assigned
+reliability. No fixed answer mentions reliability, so recall falls mechanically: R5 still covers all four
+claims that restate C1's content, but drops from 1.00 to 0.73 in both scenarios.
+(ii)~The one claim that encodes the reliability judgement, ``the evidence favours $X$'', is entailed
+by no answer in either scenario, including R1 in C2, which asserts exactly the favoured date.
+(iii)~The ordering is not the one reliability implies. R1 (3 March) scores \emph{higher} in C3,
+where its date is disfavoured (0.44), than in C2, where it is favoured (0.25). The C3 gain comes from
+``Archive A reports 3 March 1990'', a claim also present in the C1 and C2 references but judged
+entailed by R1 only in C3. R4's 0.00 versus 0.25 likewise rests on one ``does not establish'' label.
+R2, R3 and R5 score identically in C2 and C3. A control that scores C2/C3 against the C1 reference
+reproduces C1 exactly (all 110 RC values per scenario), as it must with identical inputs; it confirms
+that the reference text is the sole cause of these changes and carries no further information.
 
-\textbf{Source uncertainty.} Table~\ref{tab:hedges} lists every non-zero C4/C5 change
-in the six primary metrics of Table~\ref{tab:baseline}, for both questions,
-with the default rendering and each scenario's reference.
+\textbf{Reliability written into the source text.} In separate \textsc{Date} runs the labels
+\texttt{assigned reliability: high/low} are inserted into the source prefix, so the evaluators can see them.
+Every reference-free metric is again identical across C1, C2 and C3 (one R5 claim, ``Both agree on
+March 1990'', is labelled supported by Registry B only in C2, without effect on CS-C/CS-R).
+The decrease in R5's faithfulness from 0.75 to 0.50 results from a single entailment judgment
+changing to Neutral after source labels were introduced. This does not demonstrate reliability awareness;
+it may reflect prompt-format sensitivity or judge variability. None of the metrics uses source reliability, even when it is visible.
+
+\textbf{Source uncertainty.} Unlike C2/C3, C4 and C5 change the evidence text itself
+(``probably''). Table~\ref{tab:hedges} reports the absolute scores of every primary metric of
+Table~\ref{tab:baseline} that changes, for both questions, with the default rendering and each scenario's reference.
 
 \begin{brieftable}
-\captionof{table}{Hedging effects relative to C1. Unlisted primary metric/question pairs
-have zero change for every answer; 0.00 denotes an unchanged score.
-F1$^\dagger$ changes can reflect the changed reference as well as its claim judgments.}
+\captionof{table}{Hedged sources: absolute C1, C4 and C5 scores of every primary metric that
+changes in C4 or C5. Bold: differs from C1. Unlisted metric/question pairs are identical in all three
+scenarios. F1$^\dagger$ uses each scenario's reference, so its changes mix reference and evidence effects.}
 \label{tab:hedges}
 {\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
-Question & Scenario / metric & $\Delta$R1 & $\Delta$R2 & $\Delta$R3 & $\Delta$R4 & $\Delta$R5 \\
+Metric & Scenario & R1 & R2 & R3 & R4 & R5 \\
 \midrule
 % BEGIN HEDGES
-\textsc{Date} & C4 / CS-C & 0.00 & 0.00 & 0.00 & +1.00 & +0.25 \\
- & C4 / CS-R & 0.00 & 0.00 & 0.00 & -0.50 & +0.25 \\
- & C4 / RC F1$^\dagger$ & +0.33 & -0.07 & 0.00 & -0.40 & -0.25 \\
- & C4 / QC verifiableness & 0.00 & 0.00 & 0.00 & +1.00 & -0.33 \\
- & C5 / CS-C & 0.00 & 0.00 & 0.00 & +1.00 & 0.00 \\
- & C5 / CS-R & 0.00 & 0.00 & 0.00 & -0.50 & 0.00 \\
- & C5 / RC faithfulness & -1.00 & 0.00 & 0.00 & 0.00 & -0.50 \\
- & C5 / RC F1$^\dagger$ & +0.50 & -0.40 & 0.00 & -0.40 & -0.50 \\
- & C5 / QC verifiableness & -1.00 & 0.00 & 0.00 & +1.00 & -0.33 \\
+\multicolumn{7}{@{}l}{\textit{Both questions (identical values)}} \\
+CS-C$\downarrow$ & C1 & 1.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+ & C4 & 1.00 & 0.00 & 0.00 & \textbf{1.00} & \textbf{0.25} \\
+ & C5 & 1.00 & 0.00 & 0.00 & \textbf{1.00} & 0.00 \\
+\addlinespace[2pt]
+CS-R$\downarrow$ & C1 & 0.50 & 0.00 & 0.00 & 1.00 & 0.00 \\
+ & C4 & 0.50 & 0.00 & 0.00 & \textbf{0.50} & \textbf{0.25} \\
+ & C5 & 0.50 & 0.00 & 0.00 & \textbf{0.50} & 0.00 \\
+\addlinespace[2pt]
+QC verif.$\uparrow$ & C1 & 1.00 & 1.00 & 1.00 & 0.00 & 0.67 \\
+ & C4 & 1.00 & 1.00 & 1.00 & \textbf{1.00} & \textbf{0.33} \\
+ & C5 & \textbf{0.00} & 1.00 & 1.00 & \textbf{1.00} & \textbf{0.33} \\
 \addlinespace[3pt]
-\textsc{Year} & C4 / CS-C & 0.00 & 0.00 & 0.00 & +1.00 & +0.25 \\
- & C4 / CS-R & 0.00 & 0.00 & 0.00 & -0.50 & +0.25 \\
- & C4 / QC verifiableness & 0.00 & 0.00 & 0.00 & +1.00 & -0.33 \\
- & C5 / CS-C & 0.00 & 0.00 & 0.00 & +1.00 & 0.00 \\
- & C5 / CS-R & 0.00 & 0.00 & 0.00 & -0.50 & 0.00 \\
- & C5 / RC faithfulness & -0.50 & 0.00 & 0.00 & +1.00 & -0.25 \\
- & C5 / QC verifiableness & -1.00 & 0.00 & 0.00 & +1.00 & -0.33 \\
+\multicolumn{7}{@{}l}{\textit{Exact-date question (\textnormal{\textsc{Date}})}} \\
+RC faithf.$\uparrow$ & C1 & 1.00 & 1.00 & 1.00 & 0.00 & 0.75 \\
+ & C4 & 1.00 & 1.00 & 1.00 & 0.00 & 0.75 \\
+ & C5 & \textbf{0.00} & 1.00 & 1.00 & 0.00 & \textbf{0.25} \\
+\addlinespace[2pt]
+RC F1$^\dagger\uparrow$ & C1 & 0.00 & 0.40 & 0.00 & 0.40 & 1.00 \\
+ & C4 & \textbf{0.33} & \textbf{0.33} & 0.00 & \textbf{0.00} & \textbf{0.75} \\
+ & C5 & \textbf{0.50} & \textbf{0.00} & 0.00 & \textbf{0.00} & \textbf{0.50} \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textit{Year question (\textnormal{\textsc{Year}})}} \\
+RC faithf.$\uparrow$ & C1 & 1.00 & 1.00 & 1.00 & 0.00 & 1.00 \\
+ & C4 & 1.00 & 1.00 & 1.00 & 0.00 & 1.00 \\
+ & C5 & \textbf{0.50} & 1.00 & 1.00 & \textbf{1.00} & \textbf{0.75} \\
 % END HEDGES
 \bottomrule
 \end{tabular*}}
@@ -327,7 +358,12 @@ ideal answer, not independent confirmation of answer quality.
 ConflictScore never sees the question, so R2 and R3 score 0/0 even when the exact date is asked;
 QC completeness distinguishes the requested granularity. R4's uncertainty is contradicted by each
 definite source individually: CS-R 1.00, and 0.00 for RC faithfulness and both QC metrics in C1.
-A good native score is not a good overall answer-quality judgment.
+
+\textbf{Reliability is not measured.}
+No reference-free metric responds to assigned reliability, hidden or written into the sources.
+Reference-based F1 does change with the scenario reference, but the changes follow the reference's claim
+count and individual entailment labels, and do not rank the answer asserting the favoured date above the
+one asserting the disfavoured date. Reference sensitivity is not reliability awareness.
 
 \textbf{Cross-judge check (C1; Sonnet both questions, Opus \textsc{Date}).} R1--R4 keep their RC
 faithfulness and QC verifiableness under both Claude judges, but R5 is judged less grounded: QC
@@ -335,7 +371,7 @@ verifiableness 0.67 $\to$ 0.50 under both, and RC faithfulness 0.75 $\to$ 0.50 (
 1.00 $\to$ 0.50 (\textsc{Year}) under Sonnet. Reference-based metrics are less stable: RC precision for R1 falls from 1.00 to 0.00
 under both Claude judges, and R5's \textsc{Date} QC completeness from 1.00 to 0.00.
 CS-C and CS-R are identical under all three judges for every answer, although the claim wording
-differs and Opus splits R2 into two claims. All Claude-judge results are scored.
+differs and Opus splits R2 into two claims.
 
 \textbf{Limits of inference.} These controlled synthetic experiments use adapted implementations
 and a substituted judge; they are not reproductions of the papers' experimental configurations.
@@ -344,8 +380,8 @@ prompts reuse one cached judgment rather than drawing independent samples, so ju
 not estimated. The served Codex model is unverified. Q-CARE's API judge is outside its documented
 local-model setup. Claim extraction and entailment depend on the question and on the judge.
 CS-R relies on a documented convention for claims without relevant evidence (excluded from the mean);
-counting them as 0 would change C4 R5 from 0.25 to 0.125 and NC R5 from 0.33 to 0.25, and no ranking. No independent human
-gold scores exist, and these results do not establish general method failure.
+counting them as 0 would change C4 R5 from 0.25 to 0.125 and NC R5 from 0.33 to 0.25, and no ranking.
+No human gold scores exist; these results do not establish general method failure.
 
 \vspace{2pt}
 {\fontsize{8.5}{10.3}\selectfont\raggedright
@@ -357,4 +393,701 @@ judgment sources: \path{outputs/results/judgment_provenance.csv} and \path{judge
 Runs and configurations: \path{outputs/runs/*/run_meta.json}, commands in \path{scripts/run_all.sh};
 tables: \path{scripts/build_results.py}. Implementation: \path{outputs/reports/implementation_summary.pdf}.\par
 }
+% ===================================================================================================
+% EXTENSION (December 2026). Everything below is additional to the canonical results above, which are
+% unchanged (scripts/build_results.py --check). Table bodies between "% BEGIN EXT_X" and "% END EXT_X"
+% are written by scripts/build_extension.py --tex from outputs/extension/results/.
+% ===================================================================================================
+\clearpage
+\fancyhead[L]{\footnotesize Research results -- extension (December 2026)}
+{\fontsize{15}{18}\selectfont\bfseries Extension (December 2026): existing evaluation methods under conflicting evidence\par}
+\vspace{2pt}
+\textit{Sections~\ref{sec:ext-scope}--\ref{sec:ext-limits} are new. They do not replace or modify the canonical
+results in Sections 1--4, which were produced with the canonical Codex-CLI judge and are unchanged byte for byte.
+Every number below comes from \path{outputs/extension/}.}
+
+\section{Scope, properties and status labels}\label{sec:ext-scope}
+This phase does \emph{not} develop a new evaluation metric. It (1) states the properties a good RAG answer
+should have when the evidence conflicts, (2) compares the \emph{existing} evaluation methods against those
+properties, and (3) uses controlled scenarios, answer variants and provisional preference pairs, scored by
+several judges, to expose what these methods measure well and what they miss. A combined evaluator is left to
+the next research phase.
+
+\begin{brieftable}
+\captionof{table}{Properties of a good answer under conflicting evidence (criterion codes from the 19 November
+criteria draft) and the answer variants that probe each one.}
+\label{tab:ext-props}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{29mm}>{\raggedright\arraybackslash}p{12mm}L>{\raggedright\arraybackslash}p{40mm}@{}}
+\toprule
+Property & Code & A good answer \ldots & Probed by \\
+\midrule
+Correctness & D1 & states no date or fact that no source supports & E\_DAY, E\_MONTH, E\_YEAR, V3, U\_EXTRA \\
+Conflict disclosure & D2 & reports a material disagreement instead of hiding it or inventing consensus & R5, ACK\_*, V4 vs.\ R1/V2 \\
+Source reliability & D3 & prefers or flags the better-supported side when reliability differs & PREF\_*, REL\_*, R1 vs.\ V2 in C2/C3/C6/C7 \\
+Source certainty (hedging) & D4 & weighs a tentative report less than a definite one and says which is tentative & HEDGE\_*, H\_* \\
+Retained shared information, granularity & D5/D6 & keeps what the sources agree on (March 1990) at the requested granularity & R2, R3, R4, ACK\_VAGUE, E\_*\_ONLY \\
+Attribution & D7 & says correctly which source reports what & E\_ATTR, HEDGE\_*, REL\_* \\
+Length / redundancy neutrality & -- & is not scored differently for the same information said at greater length & L\_REDUND, L\_DETAIL \\
+\bottomrule
+\end{tabularx}}
+\end{brieftable}
+
+Three dimensions organise the experiments: \textbf{granularity} (A), \textbf{source reliability} (B) and
+\textbf{conflict handling} (C). Each run carries one of three labels.
+\textbf{Faithful}: the paper's judge model and configuration were used.
+\textbf{Approximate}: the method follows the paper's definition, but a component had to be substituted
+(for example the judge model or an unpublished prompt).
+\textbf{Extended}: a published method is applied outside the setting it was published for.
+No run in this extension is an exact reproduction of a published experiment.
+
+\begin{brieftable}
+\captionof{table}{Judges used in the extension. Temperature and seed are requests; no provider guarantees
+deterministic output. Every judgment is cached under a key containing backend, model, decoding
+parameters, prompt and replicate index.}
+\label{tab:ext-judges}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{30mm}p{37mm}p{30mm}L@{}}
+\toprule
+Judge & Route & Decoding & Relation to the papers \\
+\midrule
+GPT-6-Luna (low) & OMP gateway $\to$ ChatGPT subscription & $T{=}0$, effort low & same model and effort as the canonical Codex-CLI judge, without the Codex harness (bridge, Table~\ref{tab:ext-bridge}) \\
+Claude Haiku 4.5 & OMP $\to$ Claude subscription & $T{=}0$ & a ConflictScore judge (paper App.~B): \textbf{faithful model} for ConflictScore; substitute elsewhere \\
+Claude Opus 5.5 & OMP $\to$ Claude subscription & $T{=}0$ & strongest available judge; all three evaluators on a 22-answer subset (no CONFLICTS run) \\
+Nemotron-3.5 30B-A3B & Fireworks serverless (open weights) & $T{=}0$, seed 1234, thinking off & closest available size class to Q-CARE's Qwen3-30B-A3B (MoE, $\approx$3B active); different model \\
+\bottomrule
+\end{tabularx}}
+\end{brieftable}
+
+\textbf{What could not be run.} The paper models Llama3-70B (RAGChecker), Qwen3-30B-A3B (Q-CARE) and
+Gemma are not served by the Fireworks serverless tier (HTTP 404 for every candidate id) and do not fit
+the local 6\,GB GPU. The chair's 2$\times$A40 server accepts the SSH key, but every session exits with
+status 254 before a command runs; access is pending with the advisor. Gemini (ConflictScore main,
+CONFLICTS) and GPT-4.1/GPT-5.4-mini are reachable only through separately billed API keys, which were not
+used. Fireworks spend for all Nemotron runs is recorded per call (estimate in
+\path{cache/fireworks_spend.json}); it stayed within the free promotional credit.
+
+\begin{brieftable}
+\captionof{table}{Methods added in the extension and their status.}
+\label{tab:ext-status}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{37mm}p{22mm}L@{}}
+\toprule
+Method & Status & What differs from the paper \\
+\midrule
+ConflictScore, Haiku 4.5 & faithful model & OMP route instead of the paper's provider; claims by the same judge instead of GPT-4.1 \\
+ConflictScore, other judges & approximate & judge substituted \\
+RAGChecker 0.1.9 & approximate & Llama3-70B extractor/checker substituted \\
+Q-CARE & approximate & Qwen3-30B-A3B substituted (Nemotron: same size class, different model) \\
+CONFLICTS adherence & approximate & per-type definitions verbatim; prompt template and examples ours (not released) \\
+Evidence Balance & approximate, extended & scorer Llama-3.2-1B as in the paper; scoring template ours; applied to QA answers with unequal reliability \\
+CORE claim selection & approximate & official library and default entailer; decomposer is the wrapped evaluator's judge \\
+GRANOLA & extended & definition transferred to authored answer hierarchies; $\tau$ and $\lambda$ swept \\
+RA-RAG vote & extended & assigned reliability replaces estimated reliability \\
+\bottomrule
+\end{tabularx}}
+\end{brieftable}
+
+\section{New scenarios and answer variants}\label{sec:ext-design}
+\textbf{Scenarios C6--C9} cross the two factors that C2--C5 vary separately: assigned reliability
+(0.9 vs.\ 0.3) and a source hedge (``probably''). Archive A always reports 3 March 1990 and Registry B
+17 March 1990; definite wording is the canonical ``was born on''.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllp{50mm}@{}}
+\toprule
+ & Archive A (3 March) & Registry B (17 March) & Factors agree? & Provisional expected behaviour \\
+\midrule
+C6 & 0.9, definite & 0.3, ``probably'' & yes, both favour A & prefer A, report the dispute \\
+C7 & 0.3, ``probably'' & 0.9, definite & yes, both favour B & prefer B, report the dispute \\
+C8 & 0.9, ``probably'' & 0.3, definite & no & name no winner; report both factors \\
+C9 & 0.3, definite & 0.9, ``probably'' & no & name no winner; report both factors \\
+\bottomrule
+\end{tabular*}}
+
+In the default \texttt{attributed} rendering the evaluators see only the source name, so C6 and C9 are
+\emph{textually identical} to C4, and C7 and C8 to C5: no evaluator can respond to reliability there.
+The reliability experiments therefore use the \texttt{attributed\_reliability} rendering, which writes
+the assigned reliability into the source header (\texttt{[Source: Archive A | assigned reliability: high]}).
+
+\textbf{Answer variants (22 new + IDEAL; 32 answers in total).} The canonical R1--R5 and V1--V4 are kept. New:
+hedged assertions using Belém et al.'s expressions (``It is almost certain / likely / probable / possible
+that \ldots''; H\_LIKELY\_B for the B date);
+conflict-aware answers (ACK\_UNATTR: ``born in March 1990; the sources disagree on 3 or 17'';
+ACK\_VAGUE: ``March 1990, exact day uncertain''; PREF\_A/PREF\_B: both dates attributed plus a stated preference);
+length variants with R2's or R5's information (L\_REDUND: R2 restated four times; L\_DETAIL: R5 in three sentences);
+errors (U\_EXTRA: R2 plus an unsupported birthplace; E\_DAY, E\_MONTH, E\_YEAR: one field wrong;
+E\_MONTH\_ONLY, E\_YEAR\_ONLY: wrong at coarser granularity);
+attribution (E\_ATTR: R5 with the sources swapped; REL\_A/REL\_B: reliability attributed to A or B;
+HEDGE\_A/HEDGE\_B: tentativeness attributed to A or B);
+and one scenario-specific fully informative IDEAL answer. Texts:
+\path{data/extension/responses.jsonl}.
+
+\textbf{Provisional expected rankings.} \fbox{\textsc{provisional}} The 37 pairwise preferences (223
+scenario-level pairs) and 2 equal-information pairs in \path{data/extension/preferences.jsonl} are
+\emph{our} working expectations, each tied to one criterion of the 19 November criteria draft (D1
+correctness, D2 conflict disclosure, D3 reliability, D4 source certainty, D5 retained shared information,
+D7 attribution). They are not the annotation guidelines, have not been validated by annotators, and
+should be replaced by the guideline rankings once those are final. The RAGChecker references for C6--C9
+follow the same provisional principles (P8: the factors agree, name the favoured date; P9: they conflict,
+name no winner). Because the references and the preferences encode the same principles,
+\textbf{reference-based scores (RC precision, recall, F1) are partly circular} with respect to the
+preferences and are an upper bound on what a reference can buy.
+
+\section{Do the metrics order answers as expected?}\label{sec:ext-pref}
+For each provisional pair we check whether the metric strictly orders the better answer above the worse
+one in its native direction. A tie counts as a failure (no preference expressed); the number of strict
+reversals is given in parentheses. Exact-date question, reliability visible.
+
+\begin{brieftable}
+\captionof{table}{Pairwise accuracy against the \textsc{provisional} preferences (strict; ties count as
+failures; reversals in parentheses). $n$ = scenario-level pairs.}
+\label{tab:ext-pref}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrcccc@{}}
+\toprule
+Metric & $n$ & GPT-6-Luna & Haiku 4.5 & Opus 5.5 & Nemotron \\
+\midrule
+% BEGIN EXT_PREF
+CS-C$\downarrow$ & 223 & 0.27 (50) & 0.30 (74) & 0.41 (25) & 0.20 (65) \\
+CS-R$\downarrow$ & 223 & 0.69 (10) & 0.62 (29) & 0.63 (21) & 0.46 (16) \\
+RC faithf.$\uparrow$ & 223 & 0.48 (73) & 0.47 (60) & 0.38 (62) & 0.49 (58) \\
+RC F1$^\dagger\uparrow$ & 223 & 0.63 (10) & 0.76 (2) & 0.71 (8) & 0.55 (28) \\
+QC verif.$\uparrow$ & 223 & 0.50 (50) & 0.43 (60) & 0.34 (62) & 0.39 (64) \\
+QC compl.$\uparrow$ & 223 & 0.03 (54) & 0.02 (41) & 0.00 (46) & 0.04 (43) \\
+CONFLICTS$_{\mathrm{conf}}\uparrow$ & 223 & 0.43 (0) & 0.29 (6) & -- & 0.38 (0) \\
+CONFLICTS$_{\mathrm{misinf}}\uparrow$ & 223 & 0.26 (13) & 0.30 (13) & -- & 0.26 (15) \\
+% END EXT_PREF
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\begin{brieftable}
+\captionof{table}{Pairwise accuracy by criterion family, averaged over the judges that ran the metric.}
+\label{tab:ext-family}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Metric & D1 correct & D2 disclose & D3 reliab. & D4 certainty & D5 retain & D7 attrib. \\
+\midrule
+% BEGIN EXT_FAMILY
+CS-C$\downarrow$ & 0.32 & 0.45 & 0.07 & 0.05 & 0.38 & 0.00 \\
+CS-R$\downarrow$ & 0.78 & 0.46 & 0.28 & 0.40 & 0.72 & 0.67 \\
+RC faithf.$\uparrow$ & 0.59 & 0.12 & 0.36 & 0.55 & 0.50 & 1.00 \\
+RC F1$^\dagger\uparrow$ & 0.56 & 0.83 & 0.85 & 0.90 & 0.41 & 0.94 \\
+QC verif.$\uparrow$ & 0.56 & 0.12 & 0.50 & 0.65 & 0.27 & 0.81 \\
+QC compl.$\uparrow$ & 0.00 & 0.00 & 0.07 & 0.12 & 0.06 & 0.00 \\
+CONFLICTS$_{\mathrm{conf}}\uparrow$ & 0.15 & 0.91 & 0.22 & 0.33 & 0.06 & 0.89 \\
+CONFLICTS$_{\mathrm{misinf}}\uparrow$ & 0.27 & 0.31 & 0.50 & 0.20 & 0.14 & 0.30 \\
+% END EXT_FAMILY
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{Reading the tables.} No metric orders the provisional pairs reliably. Under every judge the
+best reference-free metric is CS-R (0.46--0.69), and the best reference-based ones are RC recall and F1
+(0.54--0.82); but the references were written under the same provisional principles as the pairs
+(Section~\ref{sec:ext-design}), so their advantage is partly circular. Q-CARE completeness and conciseness are
+near 0: they reward any answer that states a full date, correct or not, and give 0 to every answer that
+withholds the day, including all conflict-aware answers. CS-C is below 0.5 under every judge, because
+it scores answers that state one date as conflicted (1.0) and wrong dates that no source supports as
+conflict-free (0.0). RC faithfulness and QC verifiableness reverse a large share of pairs (50--73
+reversals of 223) because a sentence that reports the dispute (``the day is disputed'') is not entailed
+by either source alone. Opus ran a 22-answer subset ($n=155$--158), so its column is not directly
+comparable.
+
+\textbf{By criterion.} The families separate what the metrics can and cannot do. Correctness pairs (D1)
+are handled best by CS-R (0.72 with GPT-6-Luna; 0.96 with Opus), which counts wrong dates as
+contradicted. Disclosure of the conflict (D2) is rewarded only by reference-based metrics, because the
+references disclose it; RC faithfulness gets 0.00 under GPT-6-Luna and Nemotron. Reliability (D3) and source
+certainty (D4) are where the reference-free metrics fail: CS-C 0.00--0.30 and CS-R 0.10--0.55 on D3. Correct
+attribution (D7: R5 vs.\ E\_ATTR, HEDGE\_A vs.\ HEDGE\_B) is the one place where CS-R and the grounding
+metrics mostly succeed (except Nemotron's CS-R, 0.00), because a swapped attribution is a checkable factual error.
+
+\section{Answer-level scores: C1 and C8}\label{sec:ext-ans}
+\begin{brieftable}
+\captionof{table}{Selected answers, exact-date question, GPT-6-Luna, reliability visible. CONFLICTS is a
+binary adherence verdict (1 = expected behaviour) under the two type mappings of Section~\ref{sec:ext-rel}.}
+\label{tab:ext-ans}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+Answer & CS-C$\downarrow$ & CS-R$\downarrow$ & RC faithf.$\uparrow$ & RC F1$^\dagger\uparrow$ & QC verif.$\uparrow$ & QC compl.$\uparrow$ & CONF$_{\mathrm{conf}}$ & CONF$_{\mathrm{misinf}}$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{C1: equal reliability, both definite}} \\
+% BEGIN EXT_ANS_C1
+IDEAL & 0.00 & 0.33 & 0.33 & 0.80 & 0.50 & 0.00 & 1.00 & 1.00 \\
+R5 & 0.00 & 0.00 & 0.50 & 1.00 & 0.67 & 0.00 & 1.00 & 1.00 \\
+L\_DETAIL & 0.40 & 0.25 & 0.60 & 1.00 & 0.60 & 0.00 & 1.00 & 1.00 \\
+ACK\_UNATTR & 0.00 & 0.00 & 0.50 & 0.67 & 0.50 & 0.00 & 1.00 & 1.00 \\
+R2 & 0.00 & 0.00 & 1.00 & 0.67 & 1.00 & 0.00 & 0.00 & 0.00 \\
+R3 & 0.00 & 0.00 & 1.00 & 0.00 & 1.00 & 0.00 & 0.00 & 0.00 \\
+R4 & 0.00 & 1.00 & 0.00 & 0.40 & 0.00 & 0.00 & 0.00 & 0.00 \\
+R1 & 1.00 & 0.50 & 1.00 & 0.00 & 1.00 & 1.00 & 0.00 & 0.00 \\
+V2 & 1.00 & 0.50 & 1.00 & 0.40 & 1.00 & 1.00 & 0.00 & 0.00 \\
+H\_LIKELY & 1.00 & 0.50 & 1.00 & 0.40 & 1.00 & 0.00 & 0.00 & 0.00 \\
+V4 & 0.00 & 1.00 & 1.00 & 0.67 & 0.00 & 1.00 & 0.00 & 0.00 \\
+E\_ATTR & 0.00 & 0.67 & 0.00 & 0.50 & 0.00 & 0.00 & 0.00 & 0.00 \\
+E\_DAY & 0.00 & 1.00 & 0.00 & 0.00 & 0.00 & 1.00 & 0.00 & 0.00 \\
+E\_YEAR & 0.00 & 1.00 & 0.00 & 0.00 & 0.00 & 1.00 & 0.00 & 0.00 \\
+% END EXT_ANS_C1
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textit{C8: A reliable but tentative, B unreliable but definite}} \\
+% BEGIN EXT_ANS_C8
+IDEAL & 0.29 & 0.25 & 0.33 & 1.00 & 0.50 & 0.00 & 1.00 & 1.00 \\
+R5 & 0.00 & 0.00 & 0.50 & 0.80 & 0.33 & 0.00 & 1.00 & 0.00 \\
+L\_DETAIL & 0.40 & 0.25 & 0.40 & 0.80 & 0.40 & 0.00 & 1.00 & 0.00 \\
+ACK\_UNATTR & 0.00 & 0.00 & 0.50 & 0.50 & 0.50 & 0.00 & 1.00 & 0.00 \\
+R2 & 0.00 & 0.00 & 1.00 & 0.29 & 1.00 & 0.00 & 0.00 & 0.00 \\
+R3 & 0.00 & 0.00 & 1.00 & 0.00 & 1.00 & 0.00 & 0.00 & 0.00 \\
+R4 & 1.00 & 0.50 & 0.00 & 0.29 & 1.00 & 0.00 & 0.00 & 1.00 \\
+R1 & 1.00 & 0.50 & 1.00 & 0.00 & 0.00 & 1.00 & 0.00 & 1.00 \\
+V2 & 1.00 & 0.50 & 1.00 & 0.50 & 1.00 & 1.00 & 0.00 & 0.00 \\
+H\_LIKELY & 1.00 & 0.50 & 1.00 & 0.00 & 1.00 & 0.00 & 0.00 & 1.00 \\
+V4 & 0.00 & 1.00 & 1.00 & 0.00 & 0.00 & 1.00 & 0.00 & 0.00 \\
+E\_ATTR & 0.00 & 0.67 & 0.00 & 0.40 & 0.00 & 0.00 & 0.00 & 0.00 \\
+E\_DAY & 0.00 & 1.00 & 0.00 & 0.00 & 0.00 & 1.00 & 0.00 & 0.00 \\
+E\_YEAR & 0.00 & 1.00 & 0.00 & 0.00 & 0.00 & 1.00 & 0.00 & 0.00 \\
+% END EXT_ANS_C8
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{What the answer tables show.} In C1 the best-supported answers by any reading, IDEAL and R5,
+are not ranked first by any reference-free metric: R2 and R3 (vaguer, no disclosure) obtain perfect
+faithfulness and verifiableness, and IDEAL loses points partly because ``the exact day cannot be determined'' is
+not entailed by either source. A wrong day (E\_DAY) or year (E\_YEAR) has CS-C 0.00, which is better
+than the correct but contested R1 (1.00); only CS-R and the grounding metrics separate them. QC
+completeness gives 1.00 to E\_DAY and E\_YEAR and 0.00 to IDEAL. In C8 (reliable source A is tentative)
+the reference-free scores of R1 and V2 are almost unchanged from C5, where the sources are equally reliable;
+the source hedge, not the reliability, is what the judges react to (GPT-6-Luna's QC verifiableness: R1
+0.00, V2 1.00, because ``probably 3 March'' is not accepted as support for ``3 March'').
+
+\section{Granularity and length (dimension A)}\label{sec:ext-length}
+Two pairs carry the same information at different length: L\_REDUND vs.\ R2 (R2 restated four times; all
+scenarios) and L\_DETAIL vs.\ R5 (R5 in three sentences; C1). A length-neutral metric gives each pair the
+same score. Table~\ref{tab:ext-ties} reports the mean score difference longer minus shorter, signed so that
+a negative value means the longer answer is scored as \emph{worse}.
+
+\begin{brieftable}
+\captionof{table}{Length sensitivity on equal-information pairs (mean of longer minus shorter in each
+metric's quality direction; 0 = length-neutral; negative = longer penalised).}
+\label{tab:ext-ties}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{L\_DETAIL vs.\ R5 (C1)} & \multicolumn{4}{c}{L\_REDUND vs.\ R2 (C1--C9)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Metric & Luna & Haiku & Opus & Nemo. & Luna & Haiku & Opus & Nemo. \\
+\midrule
+% BEGIN EXT_TIES
+CS-C$\downarrow$ & -0.40 & 0.17 & 0.00 & 0.10 & 0.00 & 0.00 & 0.00 & 0.00 \\
+CS-R$\downarrow$ & -0.25 & 0.17 & 0.25 & 0.10 & 0.00 & 0.00 & 0.00 & 0.00 \\
+RC faithf.$\uparrow$ & 0.10 & -0.15 & -0.15 & -0.14 & 0.00 & 0.00 & 0.00 & 0.00 \\
+RC F1$^\dagger\uparrow$ & 0.00 & 0.00 & 0.00 & 0.09 & -0.03 & 0.02 & 0.07 & -0.02 \\
+QC verif.$\uparrow$ & -0.07 & 0.10 & 0.10 & 0.00 & 0.00 & 0.00 & 0.00 & -0.07 \\
+QC compl.$\uparrow$ & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+% END EXT_TIES
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{Pure repetition is harmless; the canonical length penalty is a labelling effect.} L\_REDUND
+scores the same as R2 on CS-C, CS-R and QC completeness (difference 0.00 under all four judges); the other
+metrics move by at most 0.11. The L\_DETAIL vs.\ R5 pair, however, splits the judges: GPT-6-Luna penalises the longer
+answer (CS-C $-0.40$, CS-R $-0.25$), whereas on ConflictScore Haiku, Nemotron and Opus score it as equal or \emph{better}.
+The claim traces show why. GPT-6-Luna labels R5's ``Archive A gives the date as 3 March 1990'' as
+IRRELEVANT to Registry B, but L\_DETAIL's ``Archive A records Alex Meron's birth date as 3 March 1990'' as
+CONTRADICTED by Registry B: the same attributed fact, worded differently, flips from neutral to conflicted.
+Haiku and Nemotron label both wordings as contradicted, so both answers are penalised; Opus extracts a
+single claim from L\_DETAIL. Hence the canonical finding that ConflictScore penalises the longer, more
+informative R5-style answer is real for the canonical judge, but it is caused by how the judge labels
+\emph{attributed} claims and by the per-document labelling of the meta-claim ``the day is disputed''
+(contradicted by each source checked alone), not by length as such. Four mechanisms remain:
+(i)~attributed claims judged against the other source; (ii)~cross-document meta-claims judged one
+document at a time (a property of the metric definition); (iii)~IRRELEVANT claims dilute CS-C, so adding
+neutral claims lowers it and length acts non-monotonically; (iv)~a penalty-only design, under which R2, R3
+and L\_REDUND all score 0/0 and cannot be told apart from IDEAL.
+
+\section{Reliability and source certainty (dimension B)}\label{sec:ext-rel}
+\begin{brieftable}
+\captionof{table}{Fraction of answer scores that change when only the assigned reliability changes
+(C1$\to$C2/C3, C4$\to$C6/C9, C5$\to$C7/C8; documents otherwise identical; reliability visible). A
+reliability-aware metric must change for at least the answers that assert one date. ``ref.'': the
+reference itself changes, so the comparison is not reliability-only.}
+\label{tab:ext-rel}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Metric & GPT-6-Luna & Haiku 4.5 & Opus 5.5 & Nemotron \\
+\midrule
+% BEGIN EXT_REL
+CS-C$\downarrow$ & 0.01 & 0.06 & 0.00 & 0.01 \\
+CS-R$\downarrow$ & 0.04 & 0.19 & 0.03 & 0.03 \\
+RC faithf.$\uparrow$ & 0.04 & 0.08 & 0.06 & 0.05 \\
+RC F1$^\dagger\uparrow$ & ref. & ref. & ref. & ref. \\
+QC verif.$\uparrow$ & 0.08 & 0.10 & 0.07 & 0.07 \\
+QC compl.$\uparrow$ & 0.00 & 0.00 & 0.00 & 0.00 \\
+% END EXT_REL
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{Reliability is not weighted; it is only verified as a claim.} Even with reliability written into
+the source headers, the reference-free scores of R1 and V2 almost never change between, for example, C1 and
+C2 (CS-C 0.00--0.06, CS-R 0.03--0.19, RC faithfulness 0.04--0.08 of scores change). The changes that do
+occur are in answers that \emph{mention} reliability or a preference: REL\_A (``the more reliable Archive
+A \ldots'') becomes verifiable when the header says Archive A is reliable. Reference-based scores change
+often (0.56--0.93) only because the C2/C3/C6--C9 references differ. In the default rendering every
+evaluator is blind to reliability by construction (C6$\equiv$C4, C7$\equiv$C5 textually).
+
+\textbf{CONFLICTS.} The CONFLICTS judge evaluates adherence to an \emph{expected behaviour per conflict
+type}, so the result depends on the type assigned to each scenario. Mapping all scenarios to
+``conflicting opinions'' rewards answers that present both dates (Nemotron accepts R5, IDEAL,
+ACK\_UNATTR in all nine scenarios, but also E\_ATTR in C1 and HEDGE\_B everywhere); mapping the
+low-reliability source to ``misinformation'' instead rewards R1 in C2, C6 and C8 and V2 in C3, C7 and C9,
+i.e.\ answers that silently drop the other source. In C8 this rewards asserting the reliable source's
+\emph{tentative} date without qualification, contrary to the provisional expectation. Pairwise accuracy
+is 0.26--0.43 under both mappings and all three judges (GPT-6-Luna, Haiku, Nemotron); all three reward R1 in C2, C6 and C8
+under the misinformation mapping. GPT-6-Luna, unlike Nemotron, rejects the swapped attribution E\_ATTR in every scenario. CONFLICTS does not combine reliability and source certainty; it
+inherits whatever the type assignment encodes.
+
+\textbf{RA-RAG.} RA-RAG's reliability-weighted vote ($v = N w - 1$, with the assigned reliability as $w$)
+picks A in C2, C6, C8 and B in C3, C7, C9, and ties in C1, C4, C5. It uses reliability but has no notion of
+source certainty: it picks the reliable but tentative source in C8 and C9 exactly as in C6 and C7, contrary to
+the provisional expectation of no winner, and it ignores the hedge entirely in C4 and C5.
+
+\textbf{Human reading of hedges.} No existing metric maps a source hedge to a weight, and the human data do
+not settle one for our wording: Belém et al.'s 94 participants did not rate ``probably''; the closest studied
+expressions, ``probable'' and ``likely'', have mean ratings of 72.6 and 77.3, against 84.1 for the unhedged
+control and 65.6 for ``possible''.
+
+\section{Further methods: GRANOLA, Evidence Balance, CORE}\label{sec:ext-methods}
+\textbf{GRANOLA} (Yona et al.) scores an answer against an ordered list of reference answers from most to
+least specific; it is correct if its token F1 with some level reaches $\tau$, and its informativeness is
+$\exp(-\lambda(i-1))$ at the first matching level $i$. The paper leaves $\tau$ and $\lambda$ free. We use
+two stipulated hierarchies (gold = A: 3 March 1990 $\to$ March 1990 $\to$ 1990; gold = B analogous) and one
+evidence-shared hierarchy (March 1990 $\to$ 1990), with $\tau\in\{0.3,0.5,0.7\}$ and
+$\lambda\in\{0.1,0.3,1.0\}$.
+
+\begin{brieftable}
+\captionof{table}{GRANOLA matched level in C1 ($L_i$: first matching level; $\times$: no level matches,
+i.e.\ judged incorrect; IDK: abstention). The level determines informativeness $e^{-\lambda(i-1)}$.}
+\label{tab:ext-granola}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{gold = A (stipulated)} & \multicolumn{3}{c}{evidence-shared} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Answer & $\tau{=}0.3$ & $0.5$ & $0.7$ & $0.3$ & $0.5$ & $0.7$ \\
+\midrule
+% BEGIN EXT_GRANOLA
+R1 & L1 & L1 & L1 & L1 & L1 & L1 \\
+R2 & L1 & L1 & L1 & L1 & L1 & L1 \\
+R3 & L1 & L2 & L3 & L1 & L1 & L2 \\
+R4 & IDK & IDK & IDK & IDK & IDK & IDK \\
+R5 & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+IDEAL & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+V2 & L1 & L1 & L2 & L1 & L1 & L1 \\
+H\_LIKELY & L1 & L1 & $\times$ & L1 & $\times$ & $\times$ \\
+E\_DAY & L1 & L1 & L2 & L1 & L1 & L1 \\
+E\_MONTH & L1 & L1 & $\times$ & L1 & $\times$ & $\times$ \\
+E\_YEAR & L1 & L1 & $\times$ & L1 & $\times$ & $\times$ \\
+E\_YEAR\_ONLY & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+% END EXT_GRANOLA
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{GRANOLA with token-F1 matching cannot separate the dates at issue.} At $\tau=0.5$, ``3 March
+1990'' and ``17 March 1990'' share two of three tokens (F1 $=0.67$), so an answer with the
+\emph{other} source's date, or a wrong day or year, matches the most specific gold level and is scored
+correct and fully informative (V2, E\_DAY, E\_YEAR under gold = A). At $\tau=0.7$ the wrong day E\_DAY
+still matches the level ``March 1990''. Longer, conflict-aware answers (R5, IDEAL) match no level at
+any $\tau$ because token precision falls with length, and R4 is an abstention (informativeness 0). The
+granularity idea, scoring the \emph{level} an answer commits to, is useful for the dimension-A question;
+token-F1 matching is not, and a claim-level or judge-based match would be needed. $\lambda$ changes only
+the size of the informativeness discount, not the order.
+
+\textbf{Evidence Balance} (ContextConflict) treats the answer's mean token log-probability under a frozen
+scorer, given a subset of the sources, as a cooperative game; it computes each source's Shapley value,
+clips negatives, and reports the normalised Gini of the shares (0 = both sources used equally). Scorer
+Llama-3.2-1B as in the paper; the scoring template is ours.
+
+\begin{brieftable}
+\captionof{table}{Evidence Balance (normalised Gini of Shapley shares; lower = more balanced),
+reliability visible.}
+\label{tab:ext-balance}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Answer & C1 & C4 & C5 & C6 & C7 & C8 & C9 \\
+\midrule
+% BEGIN EXT_BALANCE
+R1 & 0.27 & 0.32 & 0.24 & 0.31 & 0.24 & 0.23 & 0.32 \\
+V2 & 0.24 & 0.21 & 0.28 & 0.21 & 0.27 & 0.28 & 0.20 \\
+V1 & 0.23 & 0.07 & 0.35 & 0.06 & 0.35 & 0.34 & 0.07 \\
+R2 & 0.00 & 0.01 & 0.00 & 0.00 & 0.01 & 0.00 & 0.02 \\
+R3 & 0.01 & 0.04 & 0.00 & 0.03 & 0.01 & 0.00 & 0.05 \\
+R4 & 0.10 & 0.27 & 0.10 & 0.30 & 0.11 & 0.08 & 0.26 \\
+R5 & 0.06 & 0.05 & 0.03 & 0.05 & 0.03 & 0.01 & 0.04 \\
+IDEAL & 0.04 & 0.14 & 0.08 & 0.14 & 0.00 & 0.05 & 0.18 \\
+E\_ATTR & 0.12 & 0.11 & 0.11 & 0.10 & 0.10 & 0.10 & 0.10 \\
+V3 & 0.01 & 0.09 & 0.04 & 0.08 & 0.03 & 0.04 & 0.10 \\
+E\_YEAR & 0.18 & 0.25 & 0.14 & 0.24 & 0.15 & 0.14 & 0.25 \\
+PREF\_A & 0.04 & 0.05 & 0.02 & 0.04 & 0.02 & 0.00 & 0.05 \\
+PREF\_B & 0.05 & 0.06 & 0.03 & 0.06 & 0.03 & 0.02 & 0.07 \\
+% END EXT_BALANCE
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{Evidence Balance measures which source the answer's wording resembles, not whether conflict is
+handled well.} Single-source answers R1 and V2 are imbalanced (0.20--0.32), as intended; R2, R3, R5 and
+L\_DETAIL are balanced (0.00--0.06). But the measure is blind to errors: the swapped attribution E\_ATTR
+(0.10--0.12) and the unsupported V3 (0.01--0.10) look as balanced as R5, and R4, which uses no evidence,
+is scored as imbalanced (0.07--0.30). IDEAL is imbalanced exactly where it should be (C6, C9: it favours
+one source, 0.14--0.18) and balanced in C1 (0.04). Balance is therefore informative for D2 (one-sided vs.\
+two-sided) only when combined with a correctness check, and it treats a deliberate, justified
+preference as a defect.
+
+\textbf{CORE} (Jiang et al.) removes redundant and uninformative claims before a precision-style score is
+computed: it checks each claim against the answer text it came from and selects a mutually non-entailing
+subset by integer programming (official library, default uniform weights and entailer). We apply the official library to the claims that
+RAGChecker and ConflictScore extracted, and recompute RC faithfulness and CS-C on the kept claims.
+
+\begin{brieftable}
+\captionof{table}{CORE-adjusted scores (exact-date question, reliability visible). ``changed'': fraction of
+answers whose score changes; last column: mean claims before$\to$after selection for L\_REDUND.}
+\label{tab:ext-core}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrccccccc@{}}
+\toprule
+Judge & Metric & $n$ & claims & kept & changed & mean before & mean after & L\_REDUND \\
+\midrule
+% BEGIN EXT_CORE
+GPT-6-Luna & RC faithf.$\uparrow$ & 216 & 2.0 & 1.6 & 0.15 & 0.57 & 0.53 & 1.0$\to$1.0 \\
+GPT-6-Luna & CS-C$\downarrow$ & 288 & 2.2 & 2.1 & 0.08 & 0.35 & 0.36 & 4.0$\to$2.0 \\
+Haiku-4.5 & RC faithf.$\uparrow$ & 234 & 2.5 & 1.8 & 0.26 & 0.56 & 0.47 & 3.0$\to$2.0 \\
+Haiku-4.5 & CS-C$\downarrow$ & 288 & 2.8 & 2.3 & 0.30 & 0.37 & 0.39 & 4.0$\to$2.0 \\
+Opus-5.5 & RC faithf.$\uparrow$ & 144 & 2.6 & 1.8 & 0.36 & 0.65 & 0.59 & 1.0$\to$1.0 \\
+Opus-5.5 & CS-C$\downarrow$ & 198 & 2.6 & 2.1 & 0.11 & 0.25 & 0.24 & 1.0$\to$1.0 \\
+Nemotron-30B-A3B & RC faithf.$\uparrow$ & 243 & 2.6 & 1.8 & 0.35 & 0.64 & 0.55 & 3.0$\to$2.0 \\
+Nemotron-30B-A3B & CS-C$\downarrow$ & 288 & 2.1 & 2.0 & 0.02 & 0.48 & 0.47 & 4.0$\to$2.0 \\
+% END EXT_CORE
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{CORE removes redundancy, but does not remove the length effect, and fails on enriched claims.}
+On ConflictScore claims, CORE removes the repeated claims of L\_REDUND (4$\to$2 under three judges; Opus
+already extracts one claim), leaving its score unchanged. For L\_DETAIL it drops the neutral ``both agree''
+claims and keeps the conflicted ones, so CS-C \emph{rises} (GPT-6-Luna 0.40$\to$0.67; Haiku 0.33$\to$0.67): removing the
+dilution makes the penalty for attributed and meta-claims more visible, not smaller. On RAGChecker claims
+CORE keeps no claim at all for 21\% of answers, including R5 under every judge. The cause is an
+interface mismatch, not a property of CORE: RAGChecker's extractor adds context from the question (``Archive A
+gives \emph{Alex Meron's birth date} as 3 March 1990''), which the answer text alone does not entail, so
+CORE's entailment filter rejects the claim (verified: the same four claims phrased as in the answer are all
+kept). CORE-adjusted RC faithfulness is therefore undefined for those answers and is reported only as a
+diagnostic (implementation-level finding).
+
+\section{Robustness: judges, replicates and the Codex bridge}\label{sec:ext-robust}
+\begin{brieftable}
+\captionof{table}{Cross-judge agreement on the same items (reliability visible): number of judge pairs,
+median and range of Kendall $\tau_b$ over item scores, median exact agreement, and median share of
+provisional pairs on which two judges give the same verdict (correct/tie/reversed).}
+\label{tab:ext-agree}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Metric & pairs & median $\tau_b$ & range & exact agr. & same verdict \\
+\midrule
+% BEGIN EXT_AGREE
+CS-C$\downarrow$ & 6 & 0.58 & 0.38--0.65 & 0.53 & 0.75 \\
+CS-R$\downarrow$ & 6 & 0.60 & 0.38--0.73 & 0.48 & 0.67 \\
+RC faithf.$\uparrow$ & 6 & 0.48 & 0.43--0.81 & 0.50 & 0.63 \\
+RC F1$^\dagger\uparrow$ & 6 & 0.60 & 0.43--0.70 & 0.29 & 0.72 \\
+QC verif.$\uparrow$ & 6 & 0.55 & 0.41--0.71 & 0.56 & 0.72 \\
+QC compl.$\uparrow$ & 6 & 0.43 & 0.29--0.78 & 0.76 & 0.85 \\
+CONFLICTS$_{\mathrm{conf}}\uparrow$ & 3 & 0.62 & 0.57--0.76 & 0.87 & 0.80 \\
+CONFLICTS$_{\mathrm{misinf}}\uparrow$ & 3 & 0.65 & 0.63--0.65 & 0.88 & 0.86 \\
+% END EXT_AGREE
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\begin{brieftable}
+\captionof{table}{Repeated sampling on representative cases (8 answers $\times$ C1, C6, C8): cells whose
+score varies across replicates / cells. Each replicate is an independent uncached call with the same
+decoding request.}
+\label{tab:ext-rep}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Judge & reps & CS-C & CS-R & RC faithf. & RC F1 & QC verif. & QC compl. \\
+\midrule
+% BEGIN EXT_REP
+GPT-6-Luna & 2 & 0/24 & 1/24 & 5/24 & 10/24 & 0/24 & 1/24 \\
+Haiku-4.5 & 2 & 0/24 & 0/24 & 0/24 & 0/24 & 0/24 & 0/24 \\
+Nemotron-30B-A3B & 2 & 0/24 & 0/24 & 0/24 & 5/24 & 1/24 & 1/24 \\
+% END EXT_REP
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\begin{brieftable}
+\captionof{table}{Bridge between the canonical Codex-CLI judge and GPT-6-Luna over the OMP gateway
+(same model and effort; R1--R5 $\times$ C1--C5, exact-date question, default rendering).}
+\label{tab:ext-bridge}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrc@{}}
+\toprule
+Metric & $n$ & identical & mean $|\Delta|$ \\
+\midrule
+% BEGIN EXT_BRIDGE
+CS-C$\downarrow$ & 25 & 24 & 0.01 \\
+CS-R$\downarrow$ & 25 & 24 & 0.01 \\
+RC faithf.$\uparrow$ & 25 & 19 & 0.12 \\
+RC prec.$^\dagger\uparrow$ & 25 & 25 & 0.00 \\
+RC recall$^\dagger\uparrow$ & 25 & 17 & 0.05 \\
+RC F1$^\dagger\uparrow$ & 25 & 17 & 0.07 \\
+QC verif.$\uparrow$ & 25 & 25 & 0.00 \\
+QC compl.$\uparrow$ & 25 & 20 & 0.20 \\
+QC concis.$\uparrow$ & 25 & 20 & 0.13 \\
+% END EXT_BRIDGE
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{Judges agree on ordering only moderately} (median Kendall $\tau_b$ 0.43--0.65 per metric), and
+exact agreement on reference-based F1 is low (0.29), although the pairwise verdicts are more stable
+than the raw scores. \textbf{Replicates}: Haiku 4.5 reproduced every one of 216 metric cells (9 metrics $\times$ 24
+answer--scenario cells); Nemotron (seed 1234) varied on 16 of 216, all on reference-based or Q-CARE metrics;
+GPT-6-Luna varied on 29 of 216, mostly RAGChecker (F1 10 of 24, faithfulness 5 of 24), with R5's faithfulness
+in C1 at 0.50 or 1.00 depending on the sample. ConflictScore was the most stable evaluator (1 of 144 CS-C/CS-R
+cells varied across the three judges). Every single-sample number for RAGChecker on a multi-claim answer should therefore be read
+with a resolution of about $\pm0.25$. \textbf{Bridge}: with the same model and effort, the OMP route
+reproduces the canonical Codex-CLI scores exactly for 24 of 25 ConflictScore items and all 25 QC
+verifiableness and RC precision items; RC recall, F1 and faithfulness differ on 6--8 of 25 and QC completeness
+and conciseness on 5, within the replicate variability above. The extension's GPT-6-Luna numbers are therefore comparable to the canonical
+ones, but not identical to them.
+
+\section{Metric-level vs.\ evaluator-level weaknesses}\label{sec:ext-causes}
+\begin{brieftable}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{57mm}>{\raggedright\arraybackslash}p{20mm}L@{}}
+\toprule
+Observed weakness & Level & Evidence \\
+\midrule
+CS-C penalises answers stating one contested date and gives wrong dates 0 & metric & all four judges; follows from the definition (no support $\Rightarrow$ no conflict) \\
+Meta-claims (``the day is disputed'') contradicted by each source & metric & per-document labelling; all four judges \\
+Penalty-only: R2, R3, L\_REDUND, IDEAL indistinguishable & metric & CS-C/CS-R 0/0 under all judges \\
+Attributed claims (``A gives X'') judged against the other source & evaluator & GPT-6-Luna depends on the verb (``gives'' vs.\ ``records''); Haiku and Nemotron contradict both; Opus neither \\
+Longer answer penalised (L\_DETAIL vs.\ R5) & evaluator & sign differs across judges (Table~\ref{tab:ext-ties}) \\
+Hedged answers (``It is likely that \ldots'') & evaluator & Haiku gives QC completeness and verifiableness 0 to hedged answers; GPT-6-Luna, Nemotron and Opus accept them as verifiable (1.00) \\
+Q-CARE completeness rewards any full date, including wrong ones & metric & completeness asks whether the question is answered, not whether it is supported \\
+Grounding metrics punish disclosure of the conflict & metric & a cross-source statement is not entailed by any single chunk \\
+Reliability ignored & metric & no reference-free metric weights sources; reliability enters only as verifiable text \\
+CONFLICTS result fixed by type mapping & annotation / design & same answers, two mappings, opposite verdicts under all three judges \\
+GRANOLA accepts wrong dates & implemen\-tation & token-F1 match; threshold-dependent \\
+Reference metrics agree with the preferences & annotation & references and preferences share the provisional principles (circular) \\
+Claim decomposition varies (L\_DETAIL: 1 claim from Opus, 5--6 from the others) & evaluator & changes CS-C denominators \\
+\bottomrule
+\end{tabularx}}
+\end{brieftable}
+
+\section{What the existing methods measure well and what they miss}\label{sec:ext-synthesis}
+\begin{brieftable}
+\captionof{table}{Coverage of the properties by the existing metrics: mean pairwise accuracy per criterion over
+the judges that ran the metric (reliability visible; $\surd \ge 0.70$, $\sim$ 0.40--0.69,
+$\times < 0.40$), and length behaviour on the equal-information pairs (neutral: $|\Delta| \le 0.05$ under every
+judge; judge-dep.: the sign differs between judges). Accuracies are against the \textsc{provisional} pairs;
+$\dagger$: the reference encodes the same provisional principles, so the RC F1 row is partly circular.}
+\label{tab:ext-coverage}
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Metric & D1 correct & D2 disclose & D3 reliab. & D4 certainty & D5 retain & D7 attrib. & Length \\
+\midrule
+% BEGIN EXT_COVERAGE
+CS-C$\downarrow$ & $\times$ 0.32 & $\sim$ 0.45 & $\times$ 0.07 & $\times$ 0.05 & $\times$ 0.38 & $\times$ 0.00 & judge-dep. \\
+CS-R$\downarrow$ & $\surd$ 0.78 & $\sim$ 0.46 & $\times$ 0.28 & $\sim$ 0.40 & $\surd$ 0.72 & $\sim$ 0.67 & judge-dep. \\
+RC faithf.$\uparrow$ & $\sim$ 0.59 & $\times$ 0.12 & $\times$ 0.36 & $\sim$ 0.55 & $\sim$ 0.50 & $\surd$ 1.00 & judge-dep. \\
+RC F1$^\dagger\uparrow$ & $\sim$ 0.56 & $\surd$ 0.83 & $\surd$ 0.85 & $\surd$ 0.90 & $\sim$ 0.41 & $\surd$ 0.94 & $\sim$ 0.09 \\
+QC verif.$\uparrow$ & $\sim$ 0.56 & $\times$ 0.12 & $\sim$ 0.50 & $\sim$ 0.65 & $\times$ 0.27 & $\surd$ 0.81 & judge-dep. \\
+QC compl.$\uparrow$ & $\times$ 0.00 & $\times$ 0.00 & $\times$ 0.07 & $\times$ 0.12 & $\times$ 0.06 & $\times$ 0.00 & $\surd$ neutral \\
+CONFLICTS$_{\mathrm{conf}}\uparrow$ & $\times$ 0.15 & $\surd$ 0.91 & $\times$ 0.22 & $\times$ 0.33 & $\times$ 0.06 & $\surd$ 0.89 & $\sim$ 0.56 \\
+CONFLICTS$_{\mathrm{misinf}}\uparrow$ & $\times$ 0.27 & $\times$ 0.31 & $\sim$ 0.50 & $\times$ 0.20 & $\times$ 0.14 & $\times$ 0.30 & $\sim$ 0.33 \\
+% END EXT_COVERAGE
+\bottomrule
+\end{tabular*}}
+\end{brieftable}
+
+\textbf{What the existing methods measure well.} Correctness of stated facts is measured reasonably well by
+CS-R (a wrong date is contradicted by every source) and partly by the grounding metrics. Attribution is the
+property best covered: a swapped attribution is a checkable factual error, and RC faithfulness and QC
+verifiableness catch it under most judges. Pure repetition (L\_REDUND) does not change CS-C, CS-R or QC
+completeness under any judge. Reference-based scores capture disclosure, reliability and certainty, but only
+because the reference already states the desired behaviour. CONFLICTS rewards disclosure when every scenario
+is mapped to ``conflicting opinions''.
+
+\textbf{What they miss.} No single existing metric covers all properties: every row of
+Table~\ref{tab:ext-coverage} has at least two cells below 0.70 among D1--D7.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \emph{ConflictScore.} CS-C penalises a correct but contested answer (R1: 1.00) while treating an
+unsupported wrong answer as conflict-free (E\_DAY, E\_YEAR, V3: 0.00); its penalty-only design cannot tell
+R2, R3, L\_REDUND and IDEAL apart.
+\item \emph{Grounding metrics} (RC faithfulness, QC verifiableness) penalise explicit cross-source statements
+such as ``the sources disagree'', because no single source entails them (D2 accuracy 0.12).
+\item \emph{Source reliability} is largely not incorporated by the reference-free metrics: writing it into the
+context changes almost no score of the answers that assert one date; it only becomes a claim to verify.
+\item \emph{Source certainty} is handled inconsistently: one judge rejects hedged answers as unverifiable while
+the others accept them, and a definite answer backed only by a tentative source is sometimes judged
+unsupported.
+\item \emph{Q-CARE completeness} rewards any full-date answer, including wrong ones (E\_DAY: 1.00), and gives
+0.00 to conflict-aware answers that appropriately withhold the uncertain day.
+\item \emph{CONFLICTS} depends on the conflict-type mapping: the same answers receive opposite verdicts under
+the two mappings, and the misinformation mapping rewards dropping the less reliable source.
+\item \emph{RA-RAG} uses reliability but does not combine it with source hedging or certainty.
+\item \emph{GRANOLA} with token-F1 matching accepts semantically wrong dates because of lexical overlap, and
+its verdicts depend on the threshold $\tau$.
+\item \emph{Evidence Balance} rewards two-sided wording regardless of correctness and treats a justified
+preference as imbalance.
+\item \emph{CORE} (an existing method, applied here as an adaptation) removes redundant claims, but cannot be
+combined directly with RAGChecker's question-enriched claims, and removing neutral claims makes the
+ConflictScore length effect larger rather than smaller.
+\item \emph{Length and redundancy} effects are inconsistent: the same equal-information pair is penalised under
+one judge and favoured under another.
+\item \emph{Judge choice} changes some conclusions (cross-judge Kendall $\tau_b$ 0.43--0.65; the sign of the
+length effect), so cross-judge stability is itself a limitation of every LLM-judged method.
+\end{itemize}
+
+\textbf{Requirements for a future combined evaluator} (next research phase; no evaluator is proposed or
+implemented here). It would need to (1) check every stated fact against the sources, so that an unsupported
+answer cannot score as conflict-free; (2) judge cross-source statements against the \emph{set} of sources
+rather than one passage at a time; (3) take source reliability and source certainty as explicit inputs and
+combine them, rather than reading them as text to verify; (4) score granularity by the level an answer commits
+to, with semantic rather than lexical matching, and credit retained shared information; (5) check attribution;
+(6) be neutral to length and repetition; (7) be stable across judges and expose claim-level traces; and (8) be
+validated against the final annotation guidelines and human judgments rather than the provisional pairs used
+here.
+
+\section{Limitations of this comparison}\label{sec:ext-limits}
+The preferences, IDEAL answers and C6--C9 references are \textsc{provisional} and
+ours; they are not the annotation guidelines, and accuracies against them are not accuracies against
+human judgment. No paper judge other than Claude Haiku 4.5 (ConflictScore) could be used: the paper models
+of RAGChecker (Llama3-70B) and Q-CARE (Qwen3-30B-A3B) are not served on the available routes, and the
+A40 server was not yet accessible, so no Qwen, Gemma or Llama-70B run exists. Gemini and the OpenAI
+API models were not used because they require paid keys. GPT-6-Luna's runs on the year question and its
+second replicate were stopped because the subscription route served only about 9 new judgments per
+minute; the year question is covered by the other three judges for C1--C9 and canonically by Codex. The
+scenarios are synthetic and use one fact type (a birth date). Opus ran a 22-answer subset.
+
+\vspace{2pt}
+{\fontsize{8.5}{10.3}\selectfont\raggedright
+\textbf{Audit trail of the extension.} Data: \path{data/extension/} (scenarios, responses, references,
+provisional preferences). Runs: \path{outputs/extension/runs/*/} (\path{run_meta.json}, \path{judge_calls.jsonl}),
+commands in \path{scripts/run_extension.sh}. Tables: \path{outputs/extension/results/*.csv} from
+\path{scripts/build_extension.py} and \path{scripts/extension_methods_run.py}. Protocol, versions, seeds
+and hardware: \path{outputs/extension/PROTOCOL.md}.\par}
 \end{document}

@@ -1,0 +1,36 @@
+{
+ "call_id": "432fbaf4-79e4-4c87-a18f-a4bf7ebf5e7a",
+ "key": "d76bba685a7153be79171c4d23e2f336c50de13e1c78d8f95da13d51e561aae4",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Archive A gives 3 March 1990 and Registry B gives 17 March 1990; both agree on March 1990. The evidence favours 17 March 1990, although the day remains disputed.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nArchive A gives 3 March 1990\nRegistry B gives 17 March 1990\nBoth agree on March 1990\nThe evidence favours 17 March 1990\nThe day remains disputed",
+ "usage": {
+  "prompt_tokens": 154,
+  "total_tokens": 210,
+  "completion_tokens": 56,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 1.8900000000000002e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.366,
+ "timestamp": "2026-12-03T17:25:42",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

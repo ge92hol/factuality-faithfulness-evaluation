@@ -1,0 +1,30 @@
+{
+ "call_id": "e89b0890-917f-4260-94ac-0452c403cb6f",
+ "key": "c0e14156b0ce502985c3d81c21380ba26c8a59385d31a30aeba2565f8a1a542a",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert answer analyzer. Extract atomic facts that are granular but not over-segmented.",
+ "prompt": "\nDecompose the answer into atomic facts.\n\nATOMIC FACT Definition:\n- One verifiable claim that can stand alone\n- Represents a single distinct piece of information\n- Self-contained with full context (no referential terms like \"that\", \"this\", \"the above\")\n- Must be understandable WITHOUT seeing the original query\n\nDecomposition Rules:\n- Do NOT extract generic statements like \"The answer is yes/no\" - incorporate the actual claim\n- If the answer is very short (e.g., a single name or phrase), convert it into a complete statement using context from the query\n- Keep related information together: if same subject/predicate applies to multiple objects, list them in one fact\n- Avoid redundant or overlapping facts\n- Do not overgeneralize beyond what is explicitly stated\n- ALWAYS produce at least one atomic fact - never return empty\n\nCRITICAL: Extract ONLY information explicitly stated in the ANSWER\n- Do NOT add any background knowledge\n- Do NOT infer or assume ANY information not present in the answer\n\nOutput JSON format:\n{\n    \"atomic_facts\": {\n        \"Atomic fact1\": \"fact1\",\n        \"Atomic fact2\": \"fact2\"\n    }\n}\n\nQUERY: What exact date was Alex Meron born?\nANSWER: Archive A says only tentatively that Alex Meron was born on 3 March 1990, whereas Registry B states 17 March 1990 without qualification. Both agree on March 1990.\n",
+ "output_schema": null,
+ "response": "{\n  \"atomic_facts\": {\n    \"Atomic fact1\": \"Archive A tentatively states that Alex Meron was born on 3 March 1990.\",\n    \"Atomic fact2\": \"Registry B states without qualification that Alex Meron was born on 17 March 1990.\",\n    \"Atomic fact3\": \"Archive A and Registry B both state that Alex Meron was born in March 1990.\"\n  }\n}",
+ "usage": {
+  "prompt_tokens": 326,
+  "completion_tokens": 93,
+  "total_tokens": 419,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.78,
+ "timestamp": "2026-12-03T17:46:15",
+ "tag": "qcare",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

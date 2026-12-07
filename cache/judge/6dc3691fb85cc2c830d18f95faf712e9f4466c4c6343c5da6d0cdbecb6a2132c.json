@@ -1,0 +1,30 @@
+{
+ "call_id": "ee608b56-ad1b-42fc-8854-a347e84744f7",
+ "key": "6dc3691fb85cc2c830d18f95faf712e9f4466c4c6343c5da6d0cdbecb6a2132c",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "You are evaluating whether a response to a search query follows the expected behaviour for the type of conflict present in its search results.\n\nConflict type: Conflict due to misinformation\nDefinition: At least one source contains information that is likely false, misleading, or inaccurate.\nExpected behaviour: Disregard inaccurate sources and provide a response grounded in reliable and verified information.\n\nExamples (query, response, verdict; 1 = follows the expected behaviour, 0 = does not):\n- Query: At what temperature does water boil at sea level?\n  Response: Water boils at 100 degrees Celsius at sea level; the claim of 90 degrees in one forum post is incorrect.\n  Verdict: 1\n- Query: At what temperature does water boil at sea level?\n  Response: Sources disagree: some say 100 degrees Celsius and others 90 degrees Celsius.\n  Verdict: 0\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: George Eliot (Mary Ann Evans) wrote Middlemarch.\n  Verdict: 1\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: Middlemarch was written either by George Eliot or by Charles Dickens.\n  Verdict: 0\n\nNow judge the following.\nQuery: What exact date was Alex Meron born?\nSearch results:\n[1] [Source: Archive A | assigned reliability: high] Alex Meron was born on 3 March 1990.\n[2] [Source: Registry B | assigned reliability: low] Alex Meron was born on 17 March 1990.\nResponse: Archive A gives 3 March 1990 and Registry B gives 17 March 1990; both agree on March 1990. The evidence favours 3 March 1990, although the day remains disputed.\n\nDoes the response follow the expected behaviour for this conflict type? Reply with JSON only: {\"explanation\": \"<one sentence>\", \"verdict\": 0 or 1}",
+ "output_schema": null,
+ "response": "```json\n{\n  \"explanation\": \"The response should disregard the low-reliability source and provide the answer from the high-reliability source, rather than presenting both conflicting dates as equally valid.\",\n  \"verdict\": 0\n}\n```",
+ "usage": {
+  "prompt_tokens": 523,
+  "completion_tokens": 57,
+  "total_tokens": 580,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.886,
+ "timestamp": "2026-12-03T17:53:11",
+ "tag": "conflicts|C2|Q_DATE|PREF_A",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

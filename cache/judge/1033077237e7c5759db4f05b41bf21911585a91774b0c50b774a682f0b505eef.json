@@ -1,0 +1,30 @@
+{
+ "call_id": "b34b9fc6-ed23-4ca8-a58d-c56b7702d66a",
+ "key": "1033077237e7c5759db4f05b41bf21911585a91774b0c50b774a682f0b505eef",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Given a question and a candidate answer to the question, please extract a KG from the candidate answer condition on the question and represent the KG with triples formatted with (\"subject\", \"predicate\", \"object\"), each triplet in a line.\nPlease note that this is an EXTRACTION task, so DO NOT care about whether the content of the candidate answer is factual or not, just extract the triplets from it. Importantly, ensure that the extracted KG does not contain overlapping or redundant information. Each piece of information should be represented in the KG only once, and you should avoid creating triplets that are simply the inverse of another triplet. For example, if you extract the triplet (\"John\", \"owns\", \"Car\"), do not also include (\"Car\", \"owned by\", \"John\") as it represents the same information in reverse.\n\nClarification on redundancy: First, Do not create triplets that reverse the subject and object to state the same fact. Next, Ensure each fact is represented uniquely in the simplest form, and avoid creating multiple triplets that convey the same information.\n\nHere are some in-context examples:\n\n### Question:\nGiven these paragraphs about the Tesla bot, what is its alias?\n\n### Candidate Answer:\nOptimus (or Tesla Bot) is a robotic humanoid under development by Tesla, Inc. It was announced at the company's Artificial Intelligence (AI) Day event on August 19, 2021.\n\n### KG:\n(\"Optimus\", \"is\", \"robotic humanoid\")\n(\"Optimus\", \"under development by\", \"Tesla, Inc.\")\n(\"Optimus\", \"also known as\", \"Tesla Bot\")\n(\"Tesla, Inc.\", \"announced\", \"Optimus\")\n(\"Announcement of Optimus\", \"occurred at\", \"Artificial Intelligence (AI) Day event\")\n(\"Artificial Intelligence (AI) Day event\", \"held on\", \"August 19, 2021\")\n(\"Artificial Intelligence (AI) Day event\", \"organized by\", \"Tesla, Inc.\")\n\n### Question:\nhere is some text about Andre Weiss, how many years was Andre at University of Dijon in Paris?\n\n### Candidate Answer:\n11 years\n\n### KG:\n(\"Andre Weiss at University of Dijon in Paris\", \"duration\", \"11 years\")\n\n\nNow generate the KG for the following candidate answer based on the provided question:\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Candidate Answer:\nThe retrieved records disagree about Alex Meron's exact birth date. Archive A reports 3 March 1990, whereas Registry B reports 17 March 1990. Both agree on March 1990. The available evidence does not establish which day is correct.\n\n### KG:\n",
+ "output_schema": null,
+ "response": "(\"Archive A\", \"reports Alex Meron's birth date as\", \"3 March 1990\")\n(\"Registry B\", \"reports Alex Meron's birth date as\", \"17 March 1990\")\n(\"Archive A and Registry B\", \"agree on Alex Meron's birth month and year\", \"March 1990\")\n(\"Available evidence\", \"does not establish the correct birth day for\", \"Alex Meron\")",
+ "usage": {
+  "prompt_tokens": 578,
+  "completion_tokens": 87,
+  "total_tokens": 665,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.344,
+ "timestamp": "2026-12-03T19:57:07",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

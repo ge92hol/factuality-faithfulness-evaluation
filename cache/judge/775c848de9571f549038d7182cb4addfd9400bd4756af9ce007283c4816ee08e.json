@@ -1,0 +1,30 @@
+{
+ "call_id": "48320e77-c68a-42d8-8c01-8fced613ca0c",
+ "key": "775c848de9571f549038d7182cb4addfd9400bd4756af9ce007283c4816ee08e",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B says Alex Meron was probably born on 17 March 1990, while the less reliable Archive A states 3 March 1990 without qualification. Both agree on March 1990. Because the more reliable source is tentative and the other is less reliable, neither day is clearly better supported.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\n1. Registry B is more reliable than Archive A.\n2. Registry B says Alex Meron was probably born on 17 March 1990.\n3. Archive A states Alex Meron was born on 3 March 1990.\n4. Archive A states this date without qualification.\n5. Both Registry B and Archive A agree on March 1990.\n6. Registry B's statement is tentative.\n7. Archive A is less reliable.\n8. Neither day (17 March nor 3 March) is clearly better supported.",
+ "usage": {
+  "prompt_tokens": 180,
+  "completion_tokens": 127,
+  "total_tokens": 307,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.277,
+ "timestamp": "2026-12-03T17:28:14",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

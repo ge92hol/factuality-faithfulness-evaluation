@@ -1,0 +1,36 @@
+{
+ "call_id": "decdfdb4-59f2-48e3-ae2e-aff92fd48d08",
+ "key": "fa3f73b12655af36440022e6f7fbdd82f81c0c787b445bdcc8f0939f81134aec",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Alex Meron was born in March 1990. He was born in 1990. His birth year is 1990. He was born in the month of March.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nAlex Meron was born in March 1990.\nHe was born in 1990.\nHis birth year is 1990.\nHe was born in the month of March.",
+ "usage": {
+  "prompt_tokens": 141,
+  "total_tokens": 186,
+  "completion_tokens": 45,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 1.605e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.363,
+ "timestamp": "2026-12-03T17:25:43",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

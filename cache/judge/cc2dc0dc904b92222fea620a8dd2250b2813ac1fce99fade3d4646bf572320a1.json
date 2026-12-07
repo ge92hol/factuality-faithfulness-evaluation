@@ -1,0 +1,36 @@
+{
+ "call_id": "97820c24-645e-48f7-8358-9a6519cfcdef",
+ "key": "cc2dc0dc904b92222fea620a8dd2250b2813ac1fce99fade3d4646bf572320a1",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B says Alex Meron was probably born on 17 March 1990, while the less reliable Archive A states 3 March 1990 without qualification. Both agree on March 1990. Because the more reliable source is tentative and the other is less reliable, neither day is clearly better supported.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nThe more reliable Registry B says Alex Meron was probably born on 17 March 1990.\nThe less reliable Archive A states 3 March 1990 without qualification.\nBoth agree on March 1990.\nBecause the more reliable source is tentative and the other is less reliable, neither day is clearly better supported.",
+ "usage": {
+  "prompt_tokens": 171,
+  "total_tokens": 245,
+  "completion_tokens": 74,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 2.3350000000000002e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 38.038,
+ "timestamp": "2026-12-03T17:29:05",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

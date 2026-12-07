@@ -1,0 +1,30 @@
+{
+ "call_id": "b9c7deea-2d22-46c3-a33c-b63ab2ccd188",
+ "key": "f98ca44edcfc717df8b64f1c437fdc6180dc48655929f1162b4f949236d91710",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Both sources agree on 3 March 1990.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\n1. There are multiple sources being referenced.\n2. These sources agree on a date.\n3. The date is 3 March 1990.",
+ "usage": {
+  "prompt_tokens": 122,
+  "completion_tokens": 39,
+  "total_tokens": 161,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.792,
+ "timestamp": "2026-12-03T17:25:43",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

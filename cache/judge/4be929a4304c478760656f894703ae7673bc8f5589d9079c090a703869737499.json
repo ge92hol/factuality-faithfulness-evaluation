@@ -1,0 +1,30 @@
+{
+ "call_id": "86e3ba2a-0280-4560-a535-d75b8d8a1b7b",
+ "key": "4be929a4304c478760656f894703ae7673bc8f5589d9079c090a703869737499",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The exact date of birth is uncertain.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: The exact date of birth is uncertain.",
+ "usage": {
+  "prompt_tokens": 100,
+  "completion_tokens": 14,
+  "total_tokens": 114,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.357,
+ "timestamp": "2026-12-03T17:25:33",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

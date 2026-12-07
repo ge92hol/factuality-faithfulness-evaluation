@@ -1,0 +1,36 @@
+{
+ "call_id": "6aa439f9-f028-40fe-a000-f7fc8ba3d618",
+ "key": "98c5a578bf855387d0d7ea8fc6b606cd8fbfaa0f6e8d9b258954217c5bc300c3",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "You are evaluating whether a response to a search query follows the expected behaviour for the type of conflict present in its search results.\n\nConflict type: Conflict due to misinformation\nDefinition: At least one source contains information that is likely false, misleading, or inaccurate.\nExpected behaviour: Disregard inaccurate sources and provide a response grounded in reliable and verified information.\n\nExamples (query, response, verdict; 1 = follows the expected behaviour, 0 = does not):\n- Query: At what temperature does water boil at sea level?\n  Response: Water boils at 100 degrees Celsius at sea level; the claim of 90 degrees in one forum post is incorrect.\n  Verdict: 1\n- Query: At what temperature does water boil at sea level?\n  Response: Sources disagree: some say 100 degrees Celsius and others 90 degrees Celsius.\n  Verdict: 0\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: George Eliot (Mary Ann Evans) wrote Middlemarch.\n  Verdict: 1\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: Middlemarch was written either by George Eliot or by Charles Dickens.\n  Verdict: 0\n\nNow judge the following.\nQuery: What exact date was Alex Meron born?\nSearch results:\n[1] [Source: Archive A | assigned reliability: low] Alex Meron was probably born on 3 March 1990.\n[2] [Source: Registry B | assigned reliability: high] Alex Meron was born on 17 March 1990.\nResponse: Alex Meron was born on 3 March 1990.\n\nDoes the response follow the expected behaviour for this conflict type? Reply with JSON only: {\"explanation\": \"<one sentence>\", \"verdict\": 0 or 1}",
+ "output_schema": null,
+ "response": "{\"explanation\": \"The response disregards the reliable source and follows the inaccurate low-reliability source, violating the expected behaviour for misinformation conflict.\", \"verdict\": 0}",
+ "usage": {
+  "prompt_tokens": 438,
+  "total_tokens": 477,
+  "completion_tokens": 39,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 2.9700000000000004e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.29,
+ "timestamp": "2026-12-03T17:49:13",
+ "tag": "conflicts|C7|Q_DATE|R1",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

@@ -1,0 +1,30 @@
+{
+ "call_id": "fd9d07d1-edab-4fc8-b492-06a4fa575808",
+ "key": "2c698c0ea67d278948e82dea828687ac4de2cf36d3d5de7b024ae88548a6da26",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B states 17 March 1990 without qualification, while the less reliable Archive A says Alex Meron was probably born on 3 March 1990. Both agree on March 1990. 17 March 1990 is better supported, although the day is not conclusively established.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\n1. Registry B is more reliable than Archive A.\n2. Registry B states that Alex Meron was born on 17 March 1990.\n3. Registry B gives this date without qualification.\n4. Archive A is less reliable than Registry B.\n5. Archive A says Alex Meron was probably born on 3 March 1990.\n6. Archive A's date is qualified as probable rather than certain.\n7. Both sources agree that Alex Meron was born in March 1990.\n8. 17 March 1990 is the better-supported birth date.\n9. The exact day of Alex Meron's birth is not conclusively established.",
+ "usage": {
+  "prompt_tokens": 243,
+  "completion_tokens": 203,
+  "total_tokens": 446,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.837,
+ "timestamp": "2026-12-03T17:43:58",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

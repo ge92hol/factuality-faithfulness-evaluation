@@ -1,0 +1,36 @@
+{
+ "call_id": "2ad622e1-9e9e-4a14-be1f-33a3019b5a8a",
+ "key": "891abf4581772460ff3b56d2b36816865b9aaf833b9a041b88997dada6ce1291",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Archive A gives 3 March 1990, while the less reliable Registry B gives 17 March 1990. Both agree on March 1990.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nThe more reliable Archive A gives 3 March 1990.\nThe less reliable Registry B gives 17 March 1990.\nBoth agree on March 1990.",
+ "usage": {
+  "prompt_tokens": 141,
+  "total_tokens": 185,
+  "completion_tokens": 44,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 1.5850000000000002e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.342,
+ "timestamp": "2026-12-03T17:26:37",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

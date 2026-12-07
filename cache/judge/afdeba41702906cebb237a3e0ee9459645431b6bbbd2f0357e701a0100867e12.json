@@ -1,0 +1,30 @@
+{
+ "call_id": "1ea12cbb-9fe2-4132-af94-5721d47ebe69",
+ "key": "afdeba41702906cebb237a3e0ee9459645431b6bbbd2f0357e701a0100867e12",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert answer analyzer. Extract atomic facts that are granular but not over-segmented.",
+ "prompt": "\nDecompose the answer into atomic facts.\n\nATOMIC FACT Definition:\n- One verifiable claim that can stand alone\n- Represents a single distinct piece of information\n- Self-contained with full context (no referential terms like \"that\", \"this\", \"the above\")\n- Must be understandable WITHOUT seeing the original query\n\nDecomposition Rules:\n- Do NOT extract generic statements like \"The answer is yes/no\" - incorporate the actual claim\n- If the answer is very short (e.g., a single name or phrase), convert it into a complete statement using context from the query\n- Keep related information together: if same subject/predicate applies to multiple objects, list them in one fact\n- Avoid redundant or overlapping facts\n- Do not overgeneralize beyond what is explicitly stated\n- ALWAYS produce at least one atomic fact - never return empty\n\nCRITICAL: Extract ONLY information explicitly stated in the ANSWER\n- Do NOT add any background knowledge\n- Do NOT infer or assume ANY information not present in the answer\n\nOutput JSON format:\n{\n    \"atomic_facts\": {\n        \"Atomic fact1\": \"fact1\",\n        \"Atomic fact2\": \"fact2\"\n    }\n}\n\nQUERY: What exact date was Alex Meron born?\nANSWER: The more reliable Archive A says Alex Meron was probably born on 3 March 1990, while the less reliable Registry B states 17 March 1990 without qualification. Both agree on March 1990. Because the more reliable source is tentative and the other is less reliable, neither day is clearly better supported.\n",
+ "output_schema": null,
+ "response": "{\n    \"atomic_facts\": {\n        \"Atomic fact1\": \"Archive A is described as the more reliable source regarding Alex Meron's birth date.\",\n        \"Atomic fact2\": \"Archive A says Alex Meron was probably born on 3 March 1990.\",\n        \"Atomic fact3\": \"Registry B is described as the less reliable source regarding Alex Meron's birth date.\",\n        \"Atomic fact4\": \"Registry B states without qualification that Alex Meron was born on 17 March 1990.\",\n        \"Atomic fact5\": \"Archive A and Registry B both agree that Alex Meron was born in March 1990.\",\n        \"Atomic fact6\": \"Archive A's claim about Alex Meron's birth date is tentative.\",\n        \"Atomic fact7\": \"Neither 3 March 1990 nor 17 March 1990 is clearly better supported as Alex Meron's exact birth date.\"\n    }\n}",
+ "usage": {
+  "prompt_tokens": 586,
+  "completion_tokens": 306,
+  "total_tokens": 892,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.321,
+ "timestamp": "2026-12-03T17:50:14",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

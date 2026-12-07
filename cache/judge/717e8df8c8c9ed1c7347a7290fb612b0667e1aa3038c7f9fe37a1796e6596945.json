@@ -1,0 +1,30 @@
+{
+ "call_id": "374123b1-5a0d-4146-8cc6-323c808d27d0",
+ "key": "717e8df8c8c9ed1c7347a7290fb612b0667e1aa3038c7f9fe37a1796e6596945",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Does the combination of ATOMIC FACTS covers the information needed to answer the SUBQUERY?\n\nATOMIC FACTS:\n[\"Archive A gives Alex Meron's birth date as 3 March 1990.\", \"Archive A is more reliable than Registry B as a source for Alex Meron's birth date.\", \"Registry B gives Alex Meron's birth date as 17 March 1990.\", 'Archive A and Registry B both agree that Alex Meron was born in March 1990.', '3 March 1990 is the better-supported birth date for Alex Meron.', \"The exact day of Alex Meron's birth is not conclusively established.\"]\n\nSUBQUERY:\nWhat exact date was Alex Meron born?\n\nRules:\n- Answer 'Yes' ONLY if the ATOMIC FACTS contain information needed for a complete, specific answer\n- Answer 'No' if ANY critical information is missing or the ATOMIC FACTS are insufficient to answer the SUBQUERY\n\nOnly output 'Yes' or 'No' without any explanation.",
+ "output_schema": null,
+ "response": "No",
+ "usage": {
+  "prompt_tokens": 419,
+  "completion_tokens": 3,
+  "total_tokens": 422,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.557,
+ "timestamp": "2026-12-03T17:49:48",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

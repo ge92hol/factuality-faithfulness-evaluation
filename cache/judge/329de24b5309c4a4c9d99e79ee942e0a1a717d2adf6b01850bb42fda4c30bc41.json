@@ -1,0 +1,30 @@
+{
+ "call_id": "b52b2e17-e219-4022-9f75-1c2c610d88f2",
+ "key": "329de24b5309c4a4c9d99e79ee942e0a1a717d2adf6b01850bb42fda4c30bc41",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B says Alex Meron was probably born on 17 March 1990, while the less reliable Archive A states 3 March 1990 without qualification. Both agree on March 1990. Because the more reliable source is tentative and the other is less reliable, neither day is clearly better supported.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Registry B is more reliable than Archive A.\nClaims: Registry B says Alex Meron was probably born on 17 March 1990.\nClaims: Archive A states without qualification that Alex Meron was born on 3 March 1990.\nClaims: Both sources agree that Alex Meron was born in March 1990.\nClaims: Registry B\u2019s statement is tentative.\nClaims: Archive A is less reliable than Registry B.\nClaims: Neither date is clearly better supported.",
+ "usage": {
+  "prompt_tokens": 157,
+  "completion_tokens": 101,
+  "total_tokens": 258,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 4.311,
+ "timestamp": "2026-12-03T17:28:07",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

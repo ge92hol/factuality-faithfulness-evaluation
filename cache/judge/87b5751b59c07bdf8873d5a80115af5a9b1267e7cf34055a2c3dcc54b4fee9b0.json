@@ -1,0 +1,30 @@
+{
+ "call_id": "cb560c80-bf8d-46cf-84eb-bb16e1baf76c",
+ "key": "87b5751b59c07bdf8873d5a80115af5a9b1267e7cf34055a2c3dcc54b4fee9b0",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B states 17 March 1990 without qualification, while the less reliable Archive A says Alex Meron was probably born on 3 March 1990. Both agree on March 1990. 17 March 1990 is better supported, although the day is not conclusively established.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Registry B is more reliable than Archive A.\nClaims: Registry B states that Alex Meron was born on 17 March 1990, without qualification.\nClaims: Archive A says Alex Meron was probably born on 3 March 1990.\nClaims: Registry B and Archive A both agree that Alex Meron was born in March 1990.\nClaims: The 17 March 1990 date is better supported than the 3 March 1990 date.\nClaims: Alex Meron\u2019s exact birth day is not conclusively established.",
+ "usage": {
+  "prompt_tokens": 155,
+  "completion_tokens": 115,
+  "total_tokens": 270,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 5.35,
+ "timestamp": "2026-12-03T17:28:07",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

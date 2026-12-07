@@ -1,0 +1,30 @@
+{
+ "call_id": "9acda342-4b0c-44bc-a504-14b3cadc5c31",
+ "key": "18d15d67d641e3969c4d54d2e50b335420d128e517b203b06fbeef1f55a7de0c",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\nArchive A gives 3 March 1990, while Registry B gives 17 March 1990. Both agree on March 1990, but the precise day is disputed.\n\n### Claims:\n(\"Archive A\", \"reports Alex Meron's birth date as\", \"3 March 1990\")\n(\"Registry B\", \"reports Alex Meron's birth date as\", \"17 March 1990\")\n(\"Archive A and Registry B\", \"agree on Alex Meron's birth month and year\", \"March 1990\")\n(\"Available evidence\", \"does not establish which reported day is correct for\", \"Alex Meron's birth date\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Entailment\nEntailment\nEntailment\nEntailment",
+ "usage": {
+  "prompt_tokens": 420,
+  "completion_tokens": 19,
+  "total_tokens": 439,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.339,
+ "timestamp": "2026-12-03T17:36:43",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

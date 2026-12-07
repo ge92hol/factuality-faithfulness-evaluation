@@ -1,0 +1,30 @@
+{
+ "call_id": "c3b60c7c-fc08-4af7-9ecc-268a363d68b1",
+ "key": "7533b60596209d0bd37622e09356192c6de251f805785d504cb8153def4e12af",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Archive A gives 3 March 1990 and Registry B gives 17 March 1990. The two sources are equally reliable and agree on March 1990, so the exact day cannot be determined from them.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Archive A gives 3 March 1990.\nClaims: Registry B gives 17 March 1990.\nClaims: The two sources are equally reliable.\nClaims: The two sources agree on March 1990.\nClaims: The exact day cannot be determined from the two sources.",
+ "usage": {
+  "prompt_tokens": 136,
+  "completion_tokens": 62,
+  "total_tokens": 198,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.326,
+ "timestamp": "2026-12-03T19:54:38",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

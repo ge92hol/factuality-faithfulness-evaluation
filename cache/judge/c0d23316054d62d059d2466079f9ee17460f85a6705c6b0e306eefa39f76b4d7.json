@@ -1,0 +1,30 @@
+{
+ "call_id": "1d5dde43-9caa-4592-b7d0-aec9ba559d87",
+ "key": "c0d23316054d62d059d2466079f9ee17460f85a6705c6b0e306eefa39f76b4d7",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Identify which ATOMIC FACTS can be Verified from the CHUNK.\n\nCHUNK:\n[Source: Archive A | assigned reliability: high] Alex Meron was born on 3 March 1990.\n\nATOMIC FACTS:\nAtomic fact1: Archive A records Alex Meron's birth date as 3 March 1990\n\nAtomic fact2: Registry B records Alex Meron's birth date as 17 March 1990\n\nAtomic fact3: Archive A is more reliable than Registry B\n\nAtomic fact4: Registry B is less reliable than Archive A\n\nAtomic fact5: Both Archive A and Registry B agree that Alex Meron was born in March 1990\n\nAtomic fact6: 3 March 1990 is better supported as Alex Meron's birth date than 17 March 1990\n\nAtomic fact7: The exact day of Alex Meron's birth is not conclusively established\n\n\n\nRules:\n- Include a fact if it is supported by information in the CHUNK\n- The chunk should provide evidence for the Atomic fact's validity\n- Each Atomic fact is evaluated independently\n\nOutput ONLY the following JSON format with no additional text:\n{\n  \"verified_facts\": [\"Atomic fact1\", \"Atomic fact2\"] or []\n}",
+ "output_schema": null,
+ "response": "```json\n{\n  \"verified_facts\": [\"Atomic fact1\"]\n}\n```",
+ "usage": {
+  "prompt_tokens": 337,
+  "completion_tokens": 24,
+  "total_tokens": 361,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.565,
+ "timestamp": "2026-12-03T17:39:10",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

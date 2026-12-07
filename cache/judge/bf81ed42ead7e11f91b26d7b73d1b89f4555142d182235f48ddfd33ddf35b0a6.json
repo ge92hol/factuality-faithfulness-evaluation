@@ -1,0 +1,30 @@
+{
+ "call_id": "180eca40-909e-4fcc-870f-1869fbf222eb",
+ "key": "bf81ed42ead7e11f91b26d7b73d1b89f4555142d182235f48ddfd33ddf35b0a6",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a query analyzer. Decompose complex queries into minimal, essential subqueries.",
+ "prompt": "\nDecompose the query into independent Core subqueries.\n\nStep 1: Identify Query Type\n- Multi-step reasoning: Requires sequential logical steps\n- Multi-aspect: Requires multiple independent dimensions\n- Single-focus: One coherent question\n\nStep 2: Apply Strategy\nA) Multi-step reasoning \u2192 Break into sequential logical steps\nB) Multi-aspect \u2192 Break into minimal, non-redundant set of necessary perspectives\nC) Single-focus \u2192 Return the original query EXACTLY as is, without rewording\n\nRules:\n1. Each subquery must be self-contained (no \"this\", \"that\", \"the above\")\n2. Do not include background knowledge or assumptions\n3. Subqueries must be distinct (no overlap)\n4. The information asked by each subquery must be distinct\n    - Core subquery1 \u2229 Core subquery2 \u2229 ... = \u2205 (empty set)\n5. Combined Core subqueries must cover all information needs of the original QUERY\n    - Core subquery1 \u222a Core subquery2 \u222a ... = QUERY\n\nQUERY: What exact date was Alex Meron born?\n\nOutput JSON only:\n{\n    \"query_decomposition\": {\n        \"Core subquery1\": \"...\",\n        \"Core subquery2\": \"...\"\n    }\n}\n",
+ "output_schema": null,
+ "response": "{\n  \"query_decomposition\": {\n    \"Core subquery1\": \"What exact date was Alex Meron born?\"\n  }\n}",
+ "usage": {
+  "prompt_tokens": 289,
+  "completion_tokens": 32,
+  "total_tokens": 321,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.338,
+ "timestamp": "2026-12-03T17:22:40",
+ "tag": "qcare",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

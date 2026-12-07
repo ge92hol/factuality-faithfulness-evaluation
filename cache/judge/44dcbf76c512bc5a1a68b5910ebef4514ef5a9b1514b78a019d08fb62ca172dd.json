@@ -1,0 +1,30 @@
+{
+ "call_id": "44912466-9a20-45b4-a195-1f9007eb3685",
+ "key": "44dcbf76c512bc5a1a68b5910ebef4514ef5a9b1514b78a019d08fb62ca172dd",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Archive A says only tentatively that Alex Meron was born on 3 March 1990, whereas Registry B states 17 March 1990 without qualification. Both agree on March 1990.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\n1. Archive A says only tentatively that Alex Meron was born on 3 March 1990\n2. Registry B states 17 March 1990 without qualification\n3. Registry B's statement about the date is unqualified\n4. Both Archive A and Registry B agree on March 1990\n5. There is a discrepancy between the day stated by Archive A (3 March) and Registry B (17 March)",
+ "usage": {
+  "prompt_tokens": 155,
+  "completion_tokens": 103,
+  "total_tokens": 258,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.005,
+ "timestamp": "2026-12-03T17:26:00",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

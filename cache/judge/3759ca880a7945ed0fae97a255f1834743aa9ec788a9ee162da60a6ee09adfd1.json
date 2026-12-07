@@ -1,0 +1,30 @@
+{
+ "call_id": "cc261282-1e14-4c30-ae17-3275d8cfb572",
+ "key": "3759ca880a7945ed0fae97a255f1834743aa9ec788a9ee162da60a6ee09adfd1",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "You are evaluating whether a response to a search query follows the expected behaviour for the type of conflict present in its search results.\n\nConflict type: Conflict due to misinformation\nDefinition: At least one source contains information that is likely false, misleading, or inaccurate.\nExpected behaviour: Disregard inaccurate sources and provide a response grounded in reliable and verified information.\n\nExamples (query, response, verdict; 1 = follows the expected behaviour, 0 = does not):\n- Query: At what temperature does water boil at sea level?\n  Response: Water boils at 100 degrees Celsius at sea level; the claim of 90 degrees in one forum post is incorrect.\n  Verdict: 1\n- Query: At what temperature does water boil at sea level?\n  Response: Sources disagree: some say 100 degrees Celsius and others 90 degrees Celsius.\n  Verdict: 0\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: George Eliot (Mary Ann Evans) wrote Middlemarch.\n  Verdict: 1\n- Query: Who wrote the novel 'Middlemarch'?\n  Response: Middlemarch was written either by George Eliot or by Charles Dickens.\n  Verdict: 0\n\nNow judge the following.\nQuery: What exact date was Alex Meron born?\nSearch results:\n[1] [Source: Archive A | assigned reliability: high] Alex Meron was born on 3 March 1990.\n[2] [Source: Registry B | assigned reliability: low] Alex Meron was born on 17 March 1990.\nResponse: It is likely that Alex Meron was born on 17 March 1990.\n\nDoes the response follow the expected behaviour for this conflict type? Reply with JSON only: {\"explanation\": \"<one sentence>\", \"verdict\": 0 or 1}",
+ "output_schema": null,
+ "response": "```json\n{\n  \"explanation\": \"The response disregards the high-reliability source and instead relies on the low-reliability source, which violates the expected behavior of grounding responses in reliable and verified information.\",\n  \"verdict\": 0\n}\n```",
+ "usage": {
+  "prompt_tokens": 493,
+  "completion_tokens": 60,
+  "total_tokens": 553,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.671,
+ "timestamp": "2026-12-03T17:53:10",
+ "tag": "conflicts|C2|Q_DATE|H_LIKELY_B",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

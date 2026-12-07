@@ -1,0 +1,88 @@
+rendering,label,judge_1,judge_2,n_pairs,same_verdict
+attributed,CS-C,GPT-6-Luna,Haiku-4.5,73,0.726027397260274
+attributed,CS-C,GPT-6-Luna,Nemotron-30B-A3B,73,0.7534246575342466
+attributed,CS-C,Haiku-4.5,Nemotron-30B-A3B,73,0.684931506849315
+attributed,CS-R,GPT-6-Luna,Haiku-4.5,73,0.6575342465753424
+attributed,CS-R,GPT-6-Luna,Nemotron-30B-A3B,73,0.5753424657534246
+attributed,CS-R,Haiku-4.5,Nemotron-30B-A3B,73,0.726027397260274
+attributed,QC completeness,GPT-6-Luna,Haiku-4.5,73,0.8767123287671232
+attributed,QC completeness,GPT-6-Luna,Nemotron-30B-A3B,73,0.8082191780821918
+attributed,QC completeness,Haiku-4.5,Nemotron-30B-A3B,73,0.7397260273972602
+attributed,QC conciseness,GPT-6-Luna,Haiku-4.5,73,0.9315068493150684
+attributed,QC conciseness,GPT-6-Luna,Nemotron-30B-A3B,73,0.8082191780821918
+attributed,QC conciseness,Haiku-4.5,Nemotron-30B-A3B,73,0.7945205479452054
+attributed,QC verifiableness,GPT-6-Luna,Haiku-4.5,73,0.8082191780821918
+attributed,QC verifiableness,GPT-6-Luna,Nemotron-30B-A3B,73,0.6438356164383562
+attributed,QC verifiableness,Haiku-4.5,Nemotron-30B-A3B,73,0.589041095890411
+attributed,RC F1,GPT-6-Luna,Haiku-4.5,73,0.6712328767123288
+attributed,RC F1,GPT-6-Luna,Nemotron-30B-A3B,73,0.4794520547945205
+attributed,RC F1,Haiku-4.5,Nemotron-30B-A3B,73,0.6164383561643836
+attributed,RC faithfulness,GPT-6-Luna,Haiku-4.5,73,0.7671232876712328
+attributed,RC faithfulness,GPT-6-Luna,Nemotron-30B-A3B,73,0.8493150684931506
+attributed,RC faithfulness,Haiku-4.5,Nemotron-30B-A3B,73,0.6712328767123288
+attributed,RC precision,GPT-6-Luna,Haiku-4.5,73,0.589041095890411
+attributed,RC precision,GPT-6-Luna,Nemotron-30B-A3B,73,0.4520547945205479
+attributed,RC precision,Haiku-4.5,Nemotron-30B-A3B,73,0.6027397260273972
+attributed,RC recall,GPT-6-Luna,Haiku-4.5,73,0.6712328767123288
+attributed,RC recall,GPT-6-Luna,Nemotron-30B-A3B,73,0.4383561643835616
+attributed,RC recall,Haiku-4.5,Nemotron-30B-A3B,73,0.4657534246575342
+attributed_reliability,CONFLICTS (all conflicting),GPT-6-Luna,Haiku-4.5,223,0.7982062780269058
+attributed_reliability,CONFLICTS (all conflicting),GPT-6-Luna,Nemotron-30B-A3B,223,0.9327354260089686
+attributed_reliability,CONFLICTS (all conflicting),Haiku-4.5,Nemotron-30B-A3B,223,0.7982062780269058
+attributed_reliability,CONFLICTS (low rel. = misinf.),GPT-6-Luna,Haiku-4.5,223,0.8789237668161435
+attributed_reliability,CONFLICTS (low rel. = misinf.),GPT-6-Luna,Nemotron-30B-A3B,223,0.8609865470852018
+attributed_reliability,CONFLICTS (low rel. = misinf.),Haiku-4.5,Nemotron-30B-A3B,223,0.8295964125560538
+attributed_reliability,CS-C,GPT-6-Luna,Haiku-4.5,223,0.7757847533632287
+attributed_reliability,CS-C,GPT-6-Luna,Nemotron-30B-A3B,223,0.7309417040358744
+attributed_reliability,CS-C,GPT-6-Luna,Opus-5.5,158,0.759493670886076
+attributed_reliability,CS-C,Haiku-4.5,Nemotron-30B-A3B,223,0.7354260089686099
+attributed_reliability,CS-C,Haiku-4.5,Opus-5.5,158,0.6962025316455697
+attributed_reliability,CS-C,Nemotron-30B-A3B,Opus-5.5,158,0.7721518987341772
+attributed_reliability,CS-R,GPT-6-Luna,Haiku-4.5,223,0.7443946188340808
+attributed_reliability,CS-R,GPT-6-Luna,Nemotron-30B-A3B,223,0.5874439461883408
+attributed_reliability,CS-R,GPT-6-Luna,Opus-5.5,155,0.7354838709677419
+attributed_reliability,CS-R,Haiku-4.5,Nemotron-30B-A3B,223,0.6771300448430493
+attributed_reliability,CS-R,Haiku-4.5,Opus-5.5,155,0.6709677419354839
+attributed_reliability,CS-R,Nemotron-30B-A3B,Opus-5.5,155,0.5290322580645161
+attributed_reliability,QC completeness,GPT-6-Luna,Haiku-4.5,223,0.8878923766816144
+attributed_reliability,QC completeness,GPT-6-Luna,Nemotron-30B-A3B,223,0.7982062780269058
+attributed_reliability,QC completeness,GPT-6-Luna,Opus-5.5,158,0.9177215189873418
+attributed_reliability,QC completeness,Haiku-4.5,Nemotron-30B-A3B,223,0.7937219730941704
+attributed_reliability,QC completeness,Haiku-4.5,Opus-5.5,158,0.9177215189873418
+attributed_reliability,QC completeness,Nemotron-30B-A3B,Opus-5.5,158,0.8037974683544303
+attributed_reliability,QC conciseness,GPT-6-Luna,Haiku-4.5,223,0.9237668161434978
+attributed_reliability,QC conciseness,GPT-6-Luna,Nemotron-30B-A3B,223,0.8071748878923767
+attributed_reliability,QC conciseness,GPT-6-Luna,Opus-5.5,158,0.9177215189873418
+attributed_reliability,QC conciseness,Haiku-4.5,Nemotron-30B-A3B,223,0.8385650224215246
+attributed_reliability,QC conciseness,Haiku-4.5,Opus-5.5,158,0.9683544303797469
+attributed_reliability,QC conciseness,Nemotron-30B-A3B,Opus-5.5,158,0.8164556962025317
+attributed_reliability,QC verifiableness,GPT-6-Luna,Haiku-4.5,223,0.8251121076233184
+attributed_reliability,QC verifiableness,GPT-6-Luna,Nemotron-30B-A3B,223,0.6771300448430493
+attributed_reliability,QC verifiableness,GPT-6-Luna,Opus-5.5,158,0.7531645569620253
+attributed_reliability,QC verifiableness,Haiku-4.5,Nemotron-30B-A3B,223,0.6502242152466368
+attributed_reliability,QC verifiableness,Haiku-4.5,Opus-5.5,158,0.8417721518987342
+attributed_reliability,QC verifiableness,Nemotron-30B-A3B,Opus-5.5,158,0.6518987341772152
+attributed_reliability,RC F1,GPT-6-Luna,Haiku-4.5,223,0.7488789237668162
+attributed_reliability,RC F1,GPT-6-Luna,Nemotron-30B-A3B,223,0.6188340807174888
+attributed_reliability,RC F1,GPT-6-Luna,Opus-5.5,158,0.7658227848101266
+attributed_reliability,RC F1,Haiku-4.5,Nemotron-30B-A3B,223,0.695067264573991
+attributed_reliability,RC F1,Haiku-4.5,Opus-5.5,158,0.7658227848101266
+attributed_reliability,RC F1,Nemotron-30B-A3B,Opus-5.5,158,0.6012658227848101
+attributed_reliability,RC faithfulness,GPT-6-Luna,Haiku-4.5,223,0.6457399103139013
+attributed_reliability,RC faithfulness,GPT-6-Luna,Nemotron-30B-A3B,223,0.7802690582959642
+attributed_reliability,RC faithfulness,GPT-6-Luna,Opus-5.5,158,0.6075949367088608
+attributed_reliability,RC faithfulness,Haiku-4.5,Nemotron-30B-A3B,223,0.57847533632287
+attributed_reliability,RC faithfulness,Haiku-4.5,Opus-5.5,158,0.810126582278481
+attributed_reliability,RC faithfulness,Nemotron-30B-A3B,Opus-5.5,158,0.5189873417721519
+attributed_reliability,RC precision,GPT-6-Luna,Haiku-4.5,223,0.7443946188340808
+attributed_reliability,RC precision,GPT-6-Luna,Nemotron-30B-A3B,223,0.4304932735426009
+attributed_reliability,RC precision,GPT-6-Luna,Opus-5.5,158,0.6772151898734177
+attributed_reliability,RC precision,Haiku-4.5,Nemotron-30B-A3B,223,0.5919282511210763
+attributed_reliability,RC precision,Haiku-4.5,Opus-5.5,158,0.879746835443038
+attributed_reliability,RC precision,Nemotron-30B-A3B,Opus-5.5,158,0.44936708860759494
+attributed_reliability,RC recall,GPT-6-Luna,Haiku-4.5,223,0.6681614349775785
+attributed_reliability,RC recall,GPT-6-Luna,Nemotron-30B-A3B,223,0.5201793721973094
+attributed_reliability,RC recall,GPT-6-Luna,Opus-5.5,158,0.7278481012658228
+attributed_reliability,RC recall,Haiku-4.5,Nemotron-30B-A3B,223,0.57847533632287
+attributed_reliability,RC recall,Haiku-4.5,Opus-5.5,158,0.7025316455696202
+attributed_reliability,RC recall,Nemotron-30B-A3B,Opus-5.5,158,0.4810126582278481

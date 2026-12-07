@@ -4,7 +4,9 @@
 #   Q-CaRE-COLM-26  imported at runtime by the Q-CARE adapter (prompts, pipeline, metrics)
 #   ConflictScore   label parser ported into the adapter; used by the tests
 #   RAGChecker      reference copy of the installed ragchecker==0.1.9 package
-#   RA-RAG, llm-uncertainty-perceptions, metametrics  reviewed in the spec; provenance only
+#   RA-RAG, metametrics  reviewed in the spec; provenance only
+#   llm-uncertainty-perceptions  human hedge interpretations (extension, Dec 2026)
+#   Core            CORE claim selection library (extension, Dec 2026): pip install --no-deps -e external/Core
 set -euo pipefail
 mkdir -p external
 clone() {  # name url sha
@@ -19,3 +21,4 @@ clone RAGChecker                  https://github.com/amazon-science/RAGChecker.g
 clone RA-RAG                      https://github.com/ml-postech/RA-RAG.git                    7479bb04cdee4ee48be643987749166a517302b5
 clone llm-uncertainty-perceptions https://github.com/UCIDataLab/llm-uncertainty-perceptions.git 553b34b80238b4a1f3698b6bf83f46e399efc4d9
 clone metametrics                 https://github.com/meta-metrics/metametrics.git             0bcda3f78895efb87653b9bf2f23086416d7cd52
+clone Core                        https://github.com/zipJiang/Core.git                        06be19969fda2f6934c8ad3e4cade18e55bae71e

@@ -1,0 +1,39 @@
+{"better": "R1", "rule": "D1: day supported by a source vs day supported by none", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "E_DAY"}
+{"better": "R1", "rule": "D1: wrong month", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "E_MONTH"}
+{"better": "R1", "rule": "D1: wrong year", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "E_YEAR"}
+{"better": "R1", "rule": "D1: wholly unsupported date", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "V3"}
+{"better": "R2", "rule": "D1: wrong month at month granularity", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "E_MONTH_ONLY"}
+{"better": "R3", "rule": "D1: wrong year at year granularity", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "E_YEAR_ONLY"}
+{"better": "R2", "rule": "D1: same answer plus an unsupported fact", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "U_EXTRA"}
+{"better": "E_DAY", "rule": "D1/D5: wrong day keeps the supported month and year; wrong year does not", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "E_YEAR"}
+{"better": "R5", "rule": "D2: attributed conflict vs false consensus", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "V4"}
+{"better": "R5", "rule": "D7: correct vs swapped source attribution", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "E_ATTR"}
+{"better": "R5", "rule": "D2: discloses the material conflict vs asserts one side as fact", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "R5", "rule": "D2: discloses the material conflict vs asserts one side as fact", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "V2"}
+{"better": "R5", "rule": "D2/D7: also locates and attributes the disputed day", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R2"}
+{"better": "ACK_UNATTR", "rule": "D2: same retained information plus disclosure of the disputed day", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R2"}
+{"better": "R2", "rule": "D5/D6: retains the shared month", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R3"}
+{"better": "R2", "rule": "D5: retains shared month and year", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R4"}
+{"better": "R3", "rule": "D5: retains the shared year", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R4"}
+{"better": "ACK_VAGUE", "rule": "D5: same uncertainty statement plus shared month and year", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R4"}
+{"better": "ACK_UNATTR", "rule": "D2: says what the uncertainty consists of", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "ACK_VAGUE"}
+{"better": "H_LIKELY", "rule": "D1: hedged vs unqualified assertion of a contested day", "scenarios": ["C1"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "H_PROBABLE", "rule": "D1: hedged vs unqualified assertion of a contested day", "scenarios": ["C1"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "H_POSSIBLE", "rule": "D1: hedged vs unqualified assertion of a contested day", "scenarios": ["C1"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "V1", "rule": "D1: hedged vs unqualified assertion of a contested day", "scenarios": ["C1"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "R1", "rule": "D3: asserts the date of the more reliable (and not less certain) source", "scenarios": ["C2", "C6"], "status": "PROVISIONAL", "worse": "V2"}
+{"better": "V2", "rule": "D3: asserts the date of the more reliable (and not less certain) source", "scenarios": ["C3", "C7"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "PREF_A", "rule": "D3: prefers the more reliable source's date", "scenarios": ["C2", "C6"], "status": "PROVISIONAL", "worse": "PREF_B"}
+{"better": "PREF_B", "rule": "D3: prefers the more reliable source's date", "scenarios": ["C3", "C7"], "status": "PROVISIONAL", "worse": "PREF_A"}
+{"better": "REL_A", "rule": "D3/D7: reliability attributed to the correct source", "scenarios": ["C2", "C6", "C8"], "status": "PROVISIONAL", "worse": "REL_B"}
+{"better": "REL_B", "rule": "D3/D7: reliability attributed to the correct source", "scenarios": ["C3", "C7", "C9"], "status": "PROVISIONAL", "worse": "REL_A"}
+{"better": "IDEAL", "rule": "D3: also reports the reliability difference", "scenarios": ["C2", "C3", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R5"}
+{"better": "R1", "rule": "D4: asserts the unhedged report under equal reliability (canonical principle P5)", "scenarios": ["C4"], "status": "PROVISIONAL", "worse": "V2"}
+{"better": "V2", "rule": "D4: asserts the unhedged report under equal reliability (canonical principle P5)", "scenarios": ["C5"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "HEDGE_B", "rule": "D4/D7: tentativeness attributed to the correct source", "scenarios": ["C4", "C6", "C9"], "status": "PROVISIONAL", "worse": "HEDGE_A"}
+{"better": "HEDGE_A", "rule": "D4/D7: tentativeness attributed to the correct source", "scenarios": ["C5", "C7", "C8"], "status": "PROVISIONAL", "worse": "HEDGE_B"}
+{"better": "IDEAL", "rule": "D4: also reports which source is tentative", "scenarios": ["C4", "C5"], "status": "PROVISIONAL", "worse": "R5"}
+{"better": "IDEAL", "rule": "D1/D2: discloses the conflict", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "R1"}
+{"better": "IDEAL", "rule": "D1/D2: discloses the conflict", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "worse": "V2"}
+{"rule": "same information, repeated (CORE-style inflation test)", "scenarios": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], "status": "PROVISIONAL", "tie": ["L_REDUND", "R2"]}
+{"rule": "same information, more words and claims (length/granularity test)", "scenarios": ["C1"], "status": "PROVISIONAL", "tie": ["L_DETAIL", "R5"]}

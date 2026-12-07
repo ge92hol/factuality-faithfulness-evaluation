@@ -1,0 +1,30 @@
+{
+ "call_id": "e8b14678-9a8d-4d1e-b06b-3fb7751b6236",
+ "key": "866a36de5e26e00a9708ea93243811398c9ed2240f119cd7f8197d06753a5455",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Alex Meron was born in March 1990 in Lisbon.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Alex Meron was born in March 1990.\nClaims: Alex Meron was born in Lisbon.",
+ "usage": {
+  "prompt_tokens": 105,
+  "completion_tokens": 27,
+  "total_tokens": 132,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.421,
+ "timestamp": "2026-12-03T17:25:45",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

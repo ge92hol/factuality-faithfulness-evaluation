@@ -1,0 +1,30 @@
+{
+ "call_id": "43cf1c1a-4e7d-46c4-aa0d-57f226c4ec11",
+ "key": "b42965e7652526e3e9acc0892ae58b90f2d6da671ce3dde0c1205b262d69bef3",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\n[Source: Registry B | assigned reliability: low] Alex Meron was probably born on 17 March 1990.\n\n### Claims:\n(\"Archive A\", \"gives birth date of Alex Meron as\", \"3 March 1990\")\n(\"Registry B\", \"gives birth date of Alex Meron as\", \"17 March 1990\")\n(\"Archive A and Registry B\", \"agree on birth month of Alex Meron\", \"March 1990\")\n(\"Evidence\", \"favours birth date of Alex Meron as\", \"17 March 1990\")\n(\"Day of Alex Meron's birth\", \"status\", \"disputed\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Neutral\nEntailment\nNeutral\nNeutral\nNeutral",
+ "usage": {
+  "prompt_tokens": 644,
+  "completion_tokens": 26,
+  "total_tokens": 670,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.766,
+ "timestamp": "2026-12-03T17:48:14",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

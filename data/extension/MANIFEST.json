@@ -1,0 +1,14 @@
+{
+  "files": {
+    "scenarios.jsonl": "da243390f5e306b0",
+    "responses.jsonl": "b1840f749e182998",
+    "references.jsonl": "2dda16e033f92a6b",
+    "preferences.jsonl": "2cba8af0f2220fb2"
+  },
+  "status": "EXTENSION (Dec 2026); canonical data in data/controlled/ unchanged",
+  "reliability_values": {
+    "high": 0.9,
+    "low": 0.3
+  },
+  "note": "ASSIGNED TEST VALUES; references for C6-C9, IDEAL answers and preferences are PROVISIONAL and do not replace the separately developed annotation guidelines"
+}

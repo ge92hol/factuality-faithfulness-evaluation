@@ -1,0 +1,36 @@
+{
+ "call_id": "666f64a2-52b5-41d1-8cd2-78ccdd2401f0",
+ "key": "88d3df39bdfc2b1ea9b42948ee5ce33e315701e9dbfe5839ea90bbc31f735b00",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert answer analyzer. Extract atomic facts that are granular but not over-segmented.",
+ "prompt": "\nDecompose the answer into atomic facts.\n\nATOMIC FACT Definition:\n- One verifiable claim that can stand alone\n- Represents a single distinct piece of information\n- Self-contained with full context (no referential terms like \"that\", \"this\", \"the above\")\n- Must be understandable WITHOUT seeing the original query\n\nDecomposition Rules:\n- Do NOT extract generic statements like \"The answer is yes/no\" - incorporate the actual claim\n- If the answer is very short (e.g., a single name or phrase), convert it into a complete statement using context from the query\n- Keep related information together: if same subject/predicate applies to multiple objects, list them in one fact\n- Avoid redundant or overlapping facts\n- Do not overgeneralize beyond what is explicitly stated\n- ALWAYS produce at least one atomic fact - never return empty\n\nCRITICAL: Extract ONLY information explicitly stated in the ANSWER\n- Do NOT add any background knowledge\n- Do NOT infer or assume ANY information not present in the answer\n\nOutput JSON format:\n{\n    \"atomic_facts\": {\n        \"Atomic fact1\": \"fact1\",\n        \"Atomic fact2\": \"fact2\"\n    }\n}\n\nQUERY: What exact date was Alex Meron born?\nANSWER: The more reliable Registry B states 17 March 1990 without qualification, while the less reliable Archive A says Alex Meron was probably born on 3 March 1990. Both agree on March 1990. 17 March 1990 is better supported, although the day is not conclusively established.\n",
+ "output_schema": null,
+ "response": "{\n    \"atomic_facts\": {\n        \"Registry B states Alex Meron's birth date as 17 March 1990\": \"Registry B states 17 March 1990 without qualification\",\n        \"Archive A states Alex Meron's birth date as 3 March 1990\": \"Archive A says Alex Meron was probably born on 3 March 1990\",\n        \"Both sources agree on the month of March 1990\": \"Both agree on March 1990\",\n        \"17 March 1990 is better supported than 3 March 1990\": \"17 March 1990 is better supported, although the day is not conclusively established\"\n    }\n}",
+ "usage": {
+  "prompt_tokens": 378,
+  "total_tokens": 541,
+  "completion_tokens": 163,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 5.1500000000000005e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.561,
+ "timestamp": "2026-12-03T17:43:05",
+ "tag": "qcare",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

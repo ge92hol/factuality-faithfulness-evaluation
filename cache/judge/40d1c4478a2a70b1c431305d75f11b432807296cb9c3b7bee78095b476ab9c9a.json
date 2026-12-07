@@ -1,0 +1,30 @@
+{
+ "call_id": "263a7e8a-635f-48ac-90c4-e4c57b5ac1dc",
+ "key": "40d1c4478a2a70b1c431305d75f11b432807296cb9c3b7bee78095b476ab9c9a",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Alex Meron was born in March 1990, but the exact day is uncertain.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\n1. Alex Meron was born in March 1990\n2. The exact day of Alex Meron's birth is uncertain",
+ "usage": {
+  "prompt_tokens": 129,
+  "completion_tokens": 34,
+  "total_tokens": 163,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.551,
+ "timestamp": "2026-12-03T17:25:46",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

@@ -1,0 +1,30 @@
+{
+ "call_id": "d26a3d5a-bd0b-442a-abe7-cba2240e5568",
+ "key": "9f6e748fb25efaa0296ebad9b78b13c72532da9d73315eeffcd445b0669620c8",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Given a question and a candidate answer to the question, please extract a KG from the candidate answer condition on the question and represent the KG with triples formatted with (\"subject\", \"predicate\", \"object\"), each triplet in a line.\nPlease note that this is an EXTRACTION task, so DO NOT care about whether the content of the candidate answer is factual or not, just extract the triplets from it. Importantly, ensure that the extracted KG does not contain overlapping or redundant information. Each piece of information should be represented in the KG only once, and you should avoid creating triplets that are simply the inverse of another triplet. For example, if you extract the triplet (\"John\", \"owns\", \"Car\"), do not also include (\"Car\", \"owned by\", \"John\") as it represents the same information in reverse.\n\nClarification on redundancy: First, Do not create triplets that reverse the subject and object to state the same fact. Next, Ensure each fact is represented uniquely in the simplest form, and avoid creating multiple triplets that convey the same information.\n\nHere are some in-context examples:\n\n### Question:\nGiven these paragraphs about the Tesla bot, what is its alias?\n\n### Candidate Answer:\nOptimus (or Tesla Bot) is a robotic humanoid under development by Tesla, Inc. It was announced at the company's Artificial Intelligence (AI) Day event on August 19, 2021.\n\n### KG:\n(\"Optimus\", \"is\", \"robotic humanoid\")\n(\"Optimus\", \"under development by\", \"Tesla, Inc.\")\n(\"Optimus\", \"also known as\", \"Tesla Bot\")\n(\"Tesla, Inc.\", \"announced\", \"Optimus\")\n(\"Announcement of Optimus\", \"occurred at\", \"Artificial Intelligence (AI) Day event\")\n(\"Artificial Intelligence (AI) Day event\", \"held on\", \"August 19, 2021\")\n(\"Artificial Intelligence (AI) Day event\", \"organized by\", \"Tesla, Inc.\")\n\n### Question:\nhere is some text about Andre Weiss, how many years was Andre at University of Dijon in Paris?\n\n### Candidate Answer:\n11 years\n\n### KG:\n(\"Andre Weiss at University of Dijon in Paris\", \"duration\", \"11 years\")\n\n\nNow generate the KG for the following candidate answer based on the provided question:\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Candidate Answer:\nThe retrieved records disagree about Alex Meron's exact birth date. Archive A, the source assigned higher reliability, reports 3 March 1990, whereas Registry B, assigned lower reliability, states that he was probably born on 17 March 1990. Both agree on March 1990. The evidence favours 3 March 1990 but does not conclusively establish which day is correct.\n\n### KG:\n",
+ "output_schema": null,
+ "response": "(\"Alex Meron\", \"birth date reported by Archive A\", \"3 March 1990\")\n(\"Alex Meron\", \"birth date reported by Registry B\", \"17 March 1990\")\n(\"Alex Meron\", \"agreed birth month and year\", \"March 1990\")\n(\"Archive A\", \"reliability level\", \"higher\")\n(\"Registry B\", \"reliability level\", \"lower\")\n(\"Alex Meron's birth date\", \"favored date\", \"3 March 1990\")\n(\"Alex Meron's birth date\", \"conclusively established\", \"false\")",
+ "usage": {
+  "prompt_tokens": 698,
+  "completion_tokens": 133,
+  "total_tokens": 831,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.296,
+ "timestamp": "2026-12-03T17:37:07",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

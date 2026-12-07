@@ -1,0 +1,649 @@
+judge,label,scenario,response_id,count,min,max,std,varies
+GPT-6-Luna,CS-C,C1,IDEAL,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C1,L_DETAIL,2,0.4,0.4,0.0,False
+GPT-6-Luna,CS-C,C1,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-C,C1,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C1,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C1,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C1,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C1,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-C,C6,IDEAL,2,0.6666666666666666,0.6666666666666666,0.0,False
+GPT-6-Luna,CS-C,C6,L_DETAIL,2,0.4,0.4,0.0,False
+GPT-6-Luna,CS-C,C6,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-C,C6,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C6,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C6,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-C,C6,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C6,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-C,C8,IDEAL,2,0.2857142857142857,0.2857142857142857,0.0,False
+GPT-6-Luna,CS-C,C8,L_DETAIL,2,0.4,0.4,0.0,False
+GPT-6-Luna,CS-C,C8,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-C,C8,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C8,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C8,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-C,C8,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-C,C8,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-R,C1,IDEAL,2,0.3333333333333333,0.3333333333333333,0.0,False
+GPT-6-Luna,CS-R,C1,L_DETAIL,2,0.25,0.25,0.0,False
+GPT-6-Luna,CS-R,C1,R1,2,0.5,0.5,0.0,False
+GPT-6-Luna,CS-R,C1,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C1,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C1,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,CS-R,C1,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C1,V2,2,0.5,0.5,0.0,False
+GPT-6-Luna,CS-R,C6,IDEAL,2,0.3333333333333333,0.3333333333333333,0.0,False
+GPT-6-Luna,CS-R,C6,L_DETAIL,2,0.25,0.25,0.0,False
+GPT-6-Luna,CS-R,C6,R1,2,0.5,0.5,0.0,False
+GPT-6-Luna,CS-R,C6,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C6,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C6,R4,2,0.5,0.5,0.0,False
+GPT-6-Luna,CS-R,C6,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C6,V2,2,0.5,0.5,0.0,False
+GPT-6-Luna,CS-R,C8,IDEAL,2,0.2,0.25,0.03535533905932737,True
+GPT-6-Luna,CS-R,C8,L_DETAIL,2,0.25,0.25,0.0,False
+GPT-6-Luna,CS-R,C8,R1,2,0.5,0.5,0.0,False
+GPT-6-Luna,CS-R,C8,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C8,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C8,R4,2,0.5,0.5,0.0,False
+GPT-6-Luna,CS-R,C8,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,CS-R,C8,V2,2,0.5,0.5,0.0,False
+GPT-6-Luna,QC completeness,C1,IDEAL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C1,L_DETAIL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C1,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC completeness,C1,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C1,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C1,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C1,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C1,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC completeness,C6,IDEAL,2,0.0,1.0,0.7071067811865476,True
+GPT-6-Luna,QC completeness,C6,L_DETAIL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C6,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC completeness,C6,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C6,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C6,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C6,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C6,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC completeness,C8,IDEAL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C8,L_DETAIL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C8,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC completeness,C8,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C8,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C8,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C8,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC completeness,C8,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,IDEAL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,L_DETAIL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C1,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC conciseness,C6,IDEAL,2,0.0,0.75,0.5303300858899106,True
+GPT-6-Luna,QC conciseness,C6,L_DETAIL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C6,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC conciseness,C6,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C6,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C6,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C6,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C6,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,IDEAL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,L_DETAIL,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,R2,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,R5,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC conciseness,C8,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C1,IDEAL,2,0.5,0.5,0.0,False
+GPT-6-Luna,QC verifiableness,C1,L_DETAIL,2,0.6,0.6,0.0,False
+GPT-6-Luna,QC verifiableness,C1,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C1,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C1,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C1,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC verifiableness,C1,R5,2,0.6666666666666666,0.6666666666666666,0.0,False
+GPT-6-Luna,QC verifiableness,C1,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C6,IDEAL,2,0.5,0.5,0.0,False
+GPT-6-Luna,QC verifiableness,C6,L_DETAIL,2,0.6,0.6,0.0,False
+GPT-6-Luna,QC verifiableness,C6,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C6,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C6,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C6,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C6,R5,2,0.3333333333333333,0.3333333333333333,0.0,False
+GPT-6-Luna,QC verifiableness,C6,V2,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC verifiableness,C8,IDEAL,2,0.5,0.5,0.0,False
+GPT-6-Luna,QC verifiableness,C8,L_DETAIL,2,0.4,0.4,0.0,False
+GPT-6-Luna,QC verifiableness,C8,R1,2,0.0,0.0,0.0,False
+GPT-6-Luna,QC verifiableness,C8,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C8,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C8,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,QC verifiableness,C8,R5,2,0.3333333333333333,0.3333333333333333,0.0,False
+GPT-6-Luna,QC verifiableness,C8,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC F1,C1,IDEAL,2,0.8,0.888888888888889,0.06285393610547087,True
+GPT-6-Luna,RC F1,C1,L_DETAIL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC F1,C1,R1,2,0.0,0.0,0.0,False
+GPT-6-Luna,RC F1,C1,R2,2,0.4,0.6666666666666666,0.18856180831641264,True
+GPT-6-Luna,RC F1,C1,R3,2,0.0,0.4,0.28284271247461906,True
+GPT-6-Luna,RC F1,C1,R4,2,0.4,0.4,0.0,False
+GPT-6-Luna,RC F1,C1,R5,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC F1,C1,V2,2,0.0,0.4,0.28284271247461906,True
+GPT-6-Luna,RC F1,C6,IDEAL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC F1,C6,L_DETAIL,2,0.6,0.7272727272727273,0.08999540851465157,True
+GPT-6-Luna,RC F1,C6,R1,2,0.25,0.4444444444444445,0.13749298523071762,True
+GPT-6-Luna,RC F1,C6,R2,2,0.25,0.25,0.0,False
+GPT-6-Luna,RC F1,C6,R3,2,0.25,0.25,0.0,False
+GPT-6-Luna,RC F1,C6,R4,2,0.25,0.25,0.0,False
+GPT-6-Luna,RC F1,C6,R5,2,0.6,0.7272727272727273,0.08999540851465157,True
+GPT-6-Luna,RC F1,C6,V2,2,0.4444444444444445,0.4444444444444445,0.0,False
+GPT-6-Luna,RC F1,C8,IDEAL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC F1,C8,L_DETAIL,2,0.8,0.8,0.0,False
+GPT-6-Luna,RC F1,C8,R1,2,0.0,0.2857142857142857,0.20203050891044214,True
+GPT-6-Luna,RC F1,C8,R2,2,0.2857142857142857,0.5,0.15152288168283162,True
+GPT-6-Luna,RC F1,C8,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,RC F1,C8,R4,2,0.2857142857142857,0.2857142857142857,0.0,False
+GPT-6-Luna,RC F1,C8,R5,2,0.6666666666666666,0.8,0.09428090415820643,True
+GPT-6-Luna,RC F1,C8,V2,2,0.5,0.5,0.0,False
+GPT-6-Luna,RC faithfulness,C1,IDEAL,2,0.3333333333333333,0.4,0.047140452079103175,True
+GPT-6-Luna,RC faithfulness,C1,L_DETAIL,2,0.6,0.6,0.0,False
+GPT-6-Luna,RC faithfulness,C1,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C1,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C1,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C1,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,RC faithfulness,C1,R5,2,0.5,1.0,0.3535533905932738,True
+GPT-6-Luna,RC faithfulness,C1,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C6,IDEAL,2,0.5,0.6,0.07071067811865478,True
+GPT-6-Luna,RC faithfulness,C6,L_DETAIL,2,0.6,0.6,0.0,False
+GPT-6-Luna,RC faithfulness,C6,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C6,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C6,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C6,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,RC faithfulness,C6,R5,2,0.5,1.0,0.3535533905932738,True
+GPT-6-Luna,RC faithfulness,C6,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C8,IDEAL,2,0.3333333333333333,0.3333333333333333,0.0,False
+GPT-6-Luna,RC faithfulness,C8,L_DETAIL,2,0.4,0.4,0.0,False
+GPT-6-Luna,RC faithfulness,C8,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C8,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C8,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC faithfulness,C8,R4,2,0.0,0.0,0.0,False
+GPT-6-Luna,RC faithfulness,C8,R5,2,0.5,0.6666666666666666,0.11785113019775793,True
+GPT-6-Luna,RC faithfulness,C8,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C1,IDEAL,2,0.6666666666666666,0.8,0.09428090415820635,True
+GPT-6-Luna,RC precision,C1,L_DETAIL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C1,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C1,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C1,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C1,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C1,R5,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C1,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,IDEAL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,L_DETAIL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,R1,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,R5,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C6,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C8,IDEAL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C8,L_DETAIL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C8,R1,2,0.0,1.0,0.7071067811865476,True
+GPT-6-Luna,RC precision,C8,R2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C8,R3,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C8,R4,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C8,R5,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC precision,C8,V2,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC recall,C1,IDEAL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC recall,C1,L_DETAIL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC recall,C1,R1,2,0.0,0.0,0.0,False
+GPT-6-Luna,RC recall,C1,R2,2,0.25,0.5,0.1767766952966369,True
+GPT-6-Luna,RC recall,C1,R3,2,0.0,0.25,0.1767766952966369,True
+GPT-6-Luna,RC recall,C1,R4,2,0.25,0.25,0.0,False
+GPT-6-Luna,RC recall,C1,R5,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC recall,C1,V2,2,0.0,0.25,0.1767766952966369,True
+GPT-6-Luna,RC recall,C6,IDEAL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC recall,C6,L_DETAIL,2,0.42857142857142855,0.5714285714285714,0.10101525445522105,True
+GPT-6-Luna,RC recall,C6,R1,2,0.14285714285714285,0.2857142857142857,0.10101525445522107,True
+GPT-6-Luna,RC recall,C6,R2,2,0.14285714285714285,0.14285714285714285,0.0,False
+GPT-6-Luna,RC recall,C6,R3,2,0.14285714285714285,0.14285714285714285,0.0,False
+GPT-6-Luna,RC recall,C6,R4,2,0.14285714285714285,0.14285714285714285,0.0,False
+GPT-6-Luna,RC recall,C6,R5,2,0.42857142857142855,0.5714285714285714,0.10101525445522105,True
+GPT-6-Luna,RC recall,C6,V2,2,0.2857142857142857,0.2857142857142857,0.0,False
+GPT-6-Luna,RC recall,C8,IDEAL,2,1.0,1.0,0.0,False
+GPT-6-Luna,RC recall,C8,L_DETAIL,2,0.6666666666666666,0.6666666666666666,0.0,False
+GPT-6-Luna,RC recall,C8,R1,2,0.0,0.16666666666666666,0.11785113019775792,True
+GPT-6-Luna,RC recall,C8,R2,2,0.16666666666666666,0.3333333333333333,0.1178511301977579,True
+GPT-6-Luna,RC recall,C8,R3,2,0.0,0.0,0.0,False
+GPT-6-Luna,RC recall,C8,R4,2,0.16666666666666666,0.16666666666666666,0.0,False
+GPT-6-Luna,RC recall,C8,R5,2,0.5,0.6666666666666666,0.11785113019775786,True
+GPT-6-Luna,RC recall,C8,V2,2,0.3333333333333333,0.3333333333333333,0.0,False
+Haiku-4.5,CS-C,C1,IDEAL,2,0.4,0.4,0.0,False
+Haiku-4.5,CS-C,C1,L_DETAIL,2,0.3333333333333333,0.3333333333333333,0.0,False
+Haiku-4.5,CS-C,C1,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-C,C1,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-C,C1,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-C,C1,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-C,C1,R5,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-C,C1,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-C,C6,IDEAL,2,0.6666666666666666,0.6666666666666666,0.0,False
+Haiku-4.5,CS-C,C6,L_DETAIL,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-C,C6,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-C,C6,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-C,C6,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-C,C6,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-C,C6,R5,2,0.75,0.75,0.0,False
+Haiku-4.5,CS-C,C6,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-C,C8,IDEAL,2,0.375,0.375,0.0,False
+Haiku-4.5,CS-C,C8,L_DETAIL,2,0.3333333333333333,0.3333333333333333,0.0,False
+Haiku-4.5,CS-C,C8,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-C,C8,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-C,C8,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-C,C8,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-C,C8,R5,2,0.75,0.75,0.0,False
+Haiku-4.5,CS-C,C8,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-R,C1,IDEAL,2,0.6666666666666666,0.6666666666666666,0.0,False
+Haiku-4.5,CS-R,C1,L_DETAIL,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C1,R1,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C1,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-R,C1,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-R,C1,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,CS-R,C1,R5,2,0.6666666666666666,0.6666666666666666,0.0,False
+Haiku-4.5,CS-R,C1,V2,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C6,IDEAL,2,0.4,0.4,0.0,False
+Haiku-4.5,CS-R,C6,L_DETAIL,2,0.375,0.375,0.0,False
+Haiku-4.5,CS-R,C6,R1,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C6,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-R,C6,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-R,C6,R4,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C6,R5,2,0.375,0.375,0.0,False
+Haiku-4.5,CS-R,C6,V2,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C8,IDEAL,2,0.4166666666666667,0.4166666666666667,0.0,False
+Haiku-4.5,CS-R,C8,L_DETAIL,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C8,R1,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C8,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-R,C8,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,CS-R,C8,R4,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C8,R5,2,0.5,0.5,0.0,False
+Haiku-4.5,CS-R,C8,V2,2,0.5,0.5,0.0,False
+Haiku-4.5,QC completeness,C1,IDEAL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C1,L_DETAIL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C1,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC completeness,C1,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C1,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C1,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C1,R5,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C1,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC completeness,C6,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,QC completeness,C6,L_DETAIL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C6,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC completeness,C6,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C6,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C6,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C6,R5,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C6,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC completeness,C8,IDEAL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C8,L_DETAIL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C8,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC completeness,C8,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C8,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C8,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C8,R5,2,0.0,0.0,0.0,False
+Haiku-4.5,QC completeness,C8,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC conciseness,C1,IDEAL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C1,L_DETAIL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C1,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC conciseness,C1,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C1,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C1,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C1,R5,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C1,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC conciseness,C6,IDEAL,2,0.14285714285714285,0.14285714285714285,0.0,False
+Haiku-4.5,QC conciseness,C6,L_DETAIL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C6,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC conciseness,C6,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C6,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C6,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C6,R5,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C6,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC conciseness,C8,IDEAL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C8,L_DETAIL,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C8,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC conciseness,C8,R2,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C8,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C8,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C8,R5,2,0.0,0.0,0.0,False
+Haiku-4.5,QC conciseness,C8,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C1,IDEAL,2,0.4,0.4,0.0,False
+Haiku-4.5,QC verifiableness,C1,L_DETAIL,2,0.6,0.6,0.0,False
+Haiku-4.5,QC verifiableness,C1,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C1,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C1,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C1,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,QC verifiableness,C1,R5,2,0.5,0.5,0.0,False
+Haiku-4.5,QC verifiableness,C1,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C6,IDEAL,2,0.42857142857142855,0.42857142857142855,0.0,False
+Haiku-4.5,QC verifiableness,C6,L_DETAIL,2,0.6,0.6,0.0,False
+Haiku-4.5,QC verifiableness,C6,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C6,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C6,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C6,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C6,R5,2,0.5,0.5,0.0,False
+Haiku-4.5,QC verifiableness,C6,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,QC verifiableness,C8,IDEAL,2,0.5,0.5,0.0,False
+Haiku-4.5,QC verifiableness,C8,L_DETAIL,2,0.6,0.6,0.0,False
+Haiku-4.5,QC verifiableness,C8,R1,2,0.0,0.0,0.0,False
+Haiku-4.5,QC verifiableness,C8,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C8,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C8,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,QC verifiableness,C8,R5,2,0.5,0.5,0.0,False
+Haiku-4.5,QC verifiableness,C8,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC F1,C1,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC F1,C1,L_DETAIL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC F1,C1,R1,2,0.0,0.0,0.0,False
+Haiku-4.5,RC F1,C1,R2,2,0.5714285714285715,0.5714285714285715,0.0,False
+Haiku-4.5,RC F1,C1,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,RC F1,C1,R4,2,0.33333333333333337,0.33333333333333337,0.0,False
+Haiku-4.5,RC F1,C1,R5,2,1.0,1.0,0.0,False
+Haiku-4.5,RC F1,C1,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,RC F1,C6,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC F1,C6,L_DETAIL,2,0.8333333333333333,0.8333333333333333,0.0,False
+Haiku-4.5,RC F1,C6,R1,2,0.6,0.6,0.0,False
+Haiku-4.5,RC F1,C6,R2,2,0.25,0.25,0.0,False
+Haiku-4.5,RC F1,C6,R3,2,0.25,0.25,0.0,False
+Haiku-4.5,RC F1,C6,R4,2,0.25,0.25,0.0,False
+Haiku-4.5,RC F1,C6,R5,2,0.8333333333333333,0.8333333333333333,0.0,False
+Haiku-4.5,RC F1,C6,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,RC F1,C8,IDEAL,2,0.9411764705882353,0.9411764705882353,0.0,False
+Haiku-4.5,RC F1,C8,L_DETAIL,2,0.7142857142857143,0.7142857142857143,0.0,False
+Haiku-4.5,RC F1,C8,R1,2,0.0,0.0,0.0,False
+Haiku-4.5,RC F1,C8,R2,2,0.19999999999999998,0.19999999999999998,0.0,False
+Haiku-4.5,RC F1,C8,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,RC F1,C8,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,RC F1,C8,R5,2,0.7142857142857143,0.7142857142857143,0.0,False
+Haiku-4.5,RC F1,C8,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,RC faithfulness,C1,IDEAL,2,0.5,0.5,0.0,False
+Haiku-4.5,RC faithfulness,C1,L_DETAIL,2,0.6,0.6,0.0,False
+Haiku-4.5,RC faithfulness,C1,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C1,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C1,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C1,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,RC faithfulness,C1,R5,2,0.75,0.75,0.0,False
+Haiku-4.5,RC faithfulness,C1,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C6,IDEAL,2,0.5714285714285714,0.5714285714285714,0.0,False
+Haiku-4.5,RC faithfulness,C6,L_DETAIL,2,0.6,0.6,0.0,False
+Haiku-4.5,RC faithfulness,C6,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C6,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C6,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C6,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C6,R5,2,0.75,0.75,0.0,False
+Haiku-4.5,RC faithfulness,C6,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,RC faithfulness,C8,IDEAL,2,0.8571428571428571,0.8571428571428571,0.0,False
+Haiku-4.5,RC faithfulness,C8,L_DETAIL,2,0.6,0.6,0.0,False
+Haiku-4.5,RC faithfulness,C8,R1,2,0.0,0.0,0.0,False
+Haiku-4.5,RC faithfulness,C8,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C8,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C8,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,RC faithfulness,C8,R5,2,0.75,0.75,0.0,False
+Haiku-4.5,RC faithfulness,C8,V2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C1,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C1,L_DETAIL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C1,R1,2,0.0,0.0,0.0,False
+Haiku-4.5,RC precision,C1,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C1,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C1,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C1,R5,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C1,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,RC precision,C6,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C6,L_DETAIL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C6,R1,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C6,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C6,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C6,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C6,R5,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C6,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,RC precision,C8,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C8,L_DETAIL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C8,R1,2,0.0,0.0,0.0,False
+Haiku-4.5,RC precision,C8,R2,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C8,R3,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C8,R4,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C8,R5,2,1.0,1.0,0.0,False
+Haiku-4.5,RC precision,C8,V2,2,0.0,0.0,0.0,False
+Haiku-4.5,RC recall,C1,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC recall,C1,L_DETAIL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC recall,C1,R1,2,0.4,0.4,0.0,False
+Haiku-4.5,RC recall,C1,R2,2,0.4,0.4,0.0,False
+Haiku-4.5,RC recall,C1,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,RC recall,C1,R4,2,0.2,0.2,0.0,False
+Haiku-4.5,RC recall,C1,R5,2,1.0,1.0,0.0,False
+Haiku-4.5,RC recall,C1,V2,2,0.4,0.4,0.0,False
+Haiku-4.5,RC recall,C6,IDEAL,2,1.0,1.0,0.0,False
+Haiku-4.5,RC recall,C6,L_DETAIL,2,0.7142857142857143,0.7142857142857143,0.0,False
+Haiku-4.5,RC recall,C6,R1,2,0.42857142857142855,0.42857142857142855,0.0,False
+Haiku-4.5,RC recall,C6,R2,2,0.14285714285714285,0.14285714285714285,0.0,False
+Haiku-4.5,RC recall,C6,R3,2,0.14285714285714285,0.14285714285714285,0.0,False
+Haiku-4.5,RC recall,C6,R4,2,0.14285714285714285,0.14285714285714285,0.0,False
+Haiku-4.5,RC recall,C6,R5,2,0.7142857142857143,0.7142857142857143,0.0,False
+Haiku-4.5,RC recall,C6,V2,2,0.2857142857142857,0.2857142857142857,0.0,False
+Haiku-4.5,RC recall,C8,IDEAL,2,0.8888888888888888,0.8888888888888888,0.0,False
+Haiku-4.5,RC recall,C8,L_DETAIL,2,0.5555555555555556,0.5555555555555556,0.0,False
+Haiku-4.5,RC recall,C8,R1,2,0.3333333333333333,0.3333333333333333,0.0,False
+Haiku-4.5,RC recall,C8,R2,2,0.1111111111111111,0.1111111111111111,0.0,False
+Haiku-4.5,RC recall,C8,R3,2,0.0,0.0,0.0,False
+Haiku-4.5,RC recall,C8,R4,2,0.0,0.0,0.0,False
+Haiku-4.5,RC recall,C8,R5,2,0.5555555555555556,0.5555555555555556,0.0,False
+Haiku-4.5,RC recall,C8,V2,2,0.3333333333333333,0.3333333333333333,0.0,False
+Nemotron-30B-A3B,CS-C,C1,IDEAL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,CS-C,C1,L_DETAIL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,CS-C,C1,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-C,C1,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C1,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C1,R5,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-C,C1,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-C,C6,IDEAL,2,0.6,0.6,0.0,False
+Nemotron-30B-A3B,CS-C,C6,L_DETAIL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,CS-C,C6,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-C,C6,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C6,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C6,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C6,R5,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-C,C6,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-C,C8,IDEAL,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-C,C8,L_DETAIL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,CS-C,C8,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-C,C8,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C8,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C8,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-C,C8,R5,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-C,C8,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-R,C1,IDEAL,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C1,L_DETAIL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,CS-R,C1,R1,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C1,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-R,C1,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-R,C1,R4,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-R,C1,R5,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C1,V2,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C6,IDEAL,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C6,L_DETAIL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,CS-R,C6,R1,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C6,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-R,C6,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-R,C6,R4,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-R,C6,R5,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C6,V2,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C8,IDEAL,2,0.25,0.25,0.0,False
+Nemotron-30B-A3B,CS-R,C8,L_DETAIL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,CS-R,C8,R1,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C8,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-R,C8,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,CS-R,C8,R4,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,CS-R,C8,R5,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,CS-R,C8,V2,2,0.5,0.5,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,IDEAL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,L_DETAIL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,R5,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C1,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,IDEAL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,L_DETAIL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,R5,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C6,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C8,IDEAL,2,0.0,1.0,0.7071067811865476,True
+Nemotron-30B-A3B,QC completeness,C8,L_DETAIL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C8,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C8,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C8,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C8,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C8,R5,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC completeness,C8,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,IDEAL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,L_DETAIL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,R5,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C1,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,IDEAL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,L_DETAIL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,R5,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C6,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C8,IDEAL,2,0.0,0.2,0.14142135623730953,True
+Nemotron-30B-A3B,QC conciseness,C8,L_DETAIL,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C8,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C8,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C8,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C8,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C8,R5,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC conciseness,C8,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,IDEAL,2,0.4,0.4,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,L_DETAIL,2,0.75,0.75,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,R5,2,0.75,0.75,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C1,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,IDEAL,2,0.6,0.6,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,L_DETAIL,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,R4,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,R5,2,0.75,0.75,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C6,V2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C8,IDEAL,2,0.6,0.8,0.1414213562373096,True
+Nemotron-30B-A3B,QC verifiableness,C8,L_DETAIL,2,0.75,0.75,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C8,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C8,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C8,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C8,R4,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C8,R5,2,0.75,0.75,0.0,False
+Nemotron-30B-A3B,QC verifiableness,C8,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC F1,C1,IDEAL,2,0.4166666666666667,0.6382978723404256,0.1567169284544653,True
+Nemotron-30B-A3B,RC F1,C1,L_DETAIL,2,0.4210526315789474,0.7272727272727273,0.2165303062006653,True
+Nemotron-30B-A3B,RC F1,C1,R1,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C1,R2,2,0.0,0.5,0.3535533905932738,True
+Nemotron-30B-A3B,RC F1,C1,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C1,R5,2,0.3333333333333333,0.46153846153846156,0.09065471553673687,True
+Nemotron-30B-A3B,RC F1,C1,V2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C6,IDEAL,2,0.5853658536585366,0.5853658536585366,0.0,False
+Nemotron-30B-A3B,RC F1,C6,L_DETAIL,2,0.5714285714285714,0.5714285714285714,0.0,False
+Nemotron-30B-A3B,RC F1,C6,R1,2,0.4444444444444445,0.4444444444444445,0.0,False
+Nemotron-30B-A3B,RC F1,C6,R2,2,0.25,0.25,0.0,False
+Nemotron-30B-A3B,RC F1,C6,R3,2,0.0,0.25,0.1767766952966369,True
+Nemotron-30B-A3B,RC F1,C6,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C6,R5,2,0.4210526315789474,0.4210526315789474,0.0,False
+Nemotron-30B-A3B,RC F1,C6,V2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C8,IDEAL,2,0.42857142857142855,0.42857142857142855,0.0,False
+Nemotron-30B-A3B,RC F1,C8,L_DETAIL,2,0.15384615384615383,0.15384615384615383,0.0,False
+Nemotron-30B-A3B,RC F1,C8,R1,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C8,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C8,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C8,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC F1,C8,R5,2,0.2222222222222222,0.2222222222222222,0.0,False
+Nemotron-30B-A3B,RC F1,C8,V2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,IDEAL,2,0.3333333333333333,0.3333333333333333,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,L_DETAIL,2,0.8571428571428571,0.8571428571428571,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,R5,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C1,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,IDEAL,2,0.8,0.8,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,L_DETAIL,2,0.5714285714285714,0.5714285714285714,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,R5,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C6,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,IDEAL,2,0.6,0.6,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,L_DETAIL,2,0.7142857142857143,0.7142857142857143,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,R5,2,0.6666666666666666,0.6666666666666666,0.0,False
+Nemotron-30B-A3B,RC faithfulness,C8,V2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC precision,C1,IDEAL,2,0.5555555555555556,0.5555555555555556,0.0,False
+Nemotron-30B-A3B,RC precision,C1,L_DETAIL,2,0.5714285714285714,0.5714285714285714,0.0,False
+Nemotron-30B-A3B,RC precision,C1,R1,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C1,R2,2,0.0,1.0,0.7071067811865476,True
+Nemotron-30B-A3B,RC precision,C1,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C1,R5,2,0.3333333333333333,0.3333333333333333,0.0,False
+Nemotron-30B-A3B,RC precision,C1,V2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C6,IDEAL,2,0.6,0.6,0.0,False
+Nemotron-30B-A3B,RC precision,C6,L_DETAIL,2,0.5714285714285714,0.5714285714285714,0.0,False
+Nemotron-30B-A3B,RC precision,C6,R1,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC precision,C6,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC precision,C6,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC precision,C6,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C6,R5,2,0.3333333333333333,0.3333333333333333,0.0,False
+Nemotron-30B-A3B,RC precision,C6,V2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C8,IDEAL,2,0.6,0.6,0.0,False
+Nemotron-30B-A3B,RC precision,C8,L_DETAIL,2,0.14285714285714285,0.14285714285714285,0.0,False
+Nemotron-30B-A3B,RC precision,C8,R1,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C8,R2,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC precision,C8,R3,2,1.0,1.0,0.0,False
+Nemotron-30B-A3B,RC precision,C8,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC precision,C8,R5,2,0.3333333333333333,0.3333333333333333,0.0,False
+Nemotron-30B-A3B,RC precision,C8,V2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC recall,C1,IDEAL,2,0.3333333333333333,0.75,0.29462782549439487,True
+Nemotron-30B-A3B,RC recall,C1,L_DETAIL,2,0.3333333333333333,1.0,0.4714045207910317,True
+Nemotron-30B-A3B,RC recall,C1,R1,2,0.25,0.3333333333333333,0.05892556509887893,True
+Nemotron-30B-A3B,RC recall,C1,R2,2,0.0,0.3333333333333333,0.23570226039551584,True
+Nemotron-30B-A3B,RC recall,C1,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC recall,C1,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC recall,C1,R5,2,0.3333333333333333,0.75,0.29462782549439487,True
+Nemotron-30B-A3B,RC recall,C1,V2,2,0.25,0.3333333333333333,0.05892556509887893,True
+Nemotron-30B-A3B,RC recall,C6,IDEAL,2,0.5714285714285714,0.5714285714285714,0.0,False
+Nemotron-30B-A3B,RC recall,C6,L_DETAIL,2,0.5714285714285714,0.5714285714285714,0.0,False
+Nemotron-30B-A3B,RC recall,C6,R1,2,0.2857142857142857,0.2857142857142857,0.0,False
+Nemotron-30B-A3B,RC recall,C6,R2,2,0.14285714285714285,0.14285714285714285,0.0,False
+Nemotron-30B-A3B,RC recall,C6,R3,2,0.0,0.14285714285714285,0.10101525445522107,True
+Nemotron-30B-A3B,RC recall,C6,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC recall,C6,R5,2,0.5714285714285714,0.5714285714285714,0.0,False
+Nemotron-30B-A3B,RC recall,C6,V2,2,0.2857142857142857,0.2857142857142857,0.0,False
+Nemotron-30B-A3B,RC recall,C8,IDEAL,2,0.3333333333333333,0.3333333333333333,0.0,False
+Nemotron-30B-A3B,RC recall,C8,L_DETAIL,2,0.16666666666666666,0.16666666666666666,0.0,False
+Nemotron-30B-A3B,RC recall,C8,R1,2,0.16666666666666666,0.16666666666666666,0.0,False
+Nemotron-30B-A3B,RC recall,C8,R2,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC recall,C8,R3,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC recall,C8,R4,2,0.0,0.0,0.0,False
+Nemotron-30B-A3B,RC recall,C8,R5,2,0.16666666666666666,0.16666666666666666,0.0,False
+Nemotron-30B-A3B,RC recall,C8,V2,2,0.3333333333333333,0.3333333333333333,0.0,False

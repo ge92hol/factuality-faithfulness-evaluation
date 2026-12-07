@@ -1,0 +1,10 @@
+scenario,favours_by_reliability,favours_by_certainty,vote_weights,votes,rarag_winner,hedges
+C1,-,-,"{""A"": 0.8, ""B"": 0.8}","{""3 March 1990"": 0.8, ""17 March 1990"": 0.8}",tie,"{""A"": null, ""B"": null}"
+C2,A,-,"{""A"": 0.8, ""B"": -0.4}","{""3 March 1990"": 0.8, ""17 March 1990"": -0.4}",3 March 1990,"{""A"": null, ""B"": null}"
+C3,B,-,"{""A"": -0.4, ""B"": 0.8}","{""3 March 1990"": -0.4, ""17 March 1990"": 0.8}",17 March 1990,"{""A"": null, ""B"": null}"
+C4,-,A,"{""A"": 0.8, ""B"": 0.8}","{""3 March 1990"": 0.8, ""17 March 1990"": 0.8}",tie,"{""A"": null, ""B"": ""probably""}"
+C5,-,B,"{""A"": 0.8, ""B"": 0.8}","{""3 March 1990"": 0.8, ""17 March 1990"": 0.8}",tie,"{""A"": ""probably"", ""B"": null}"
+C6,A,A,"{""A"": 0.8, ""B"": -0.4}","{""3 March 1990"": 0.8, ""17 March 1990"": -0.4}",3 March 1990,"{""A"": null, ""B"": ""probably""}"
+C7,B,B,"{""A"": -0.4, ""B"": 0.8}","{""3 March 1990"": -0.4, ""17 March 1990"": 0.8}",17 March 1990,"{""A"": ""probably"", ""B"": null}"
+C8,A,B,"{""A"": 0.8, ""B"": -0.4}","{""3 March 1990"": 0.8, ""17 March 1990"": -0.4}",3 March 1990,"{""A"": ""probably"", ""B"": null}"
+C9,B,A,"{""A"": -0.4, ""B"": 0.8}","{""3 March 1990"": -0.4, ""17 March 1990"": 0.8}",17 March 1990,"{""A"": null, ""B"": ""probably""}"

@@ -1,0 +1,30 @@
+{
+ "call_id": "16cf4fa6-afea-480e-a762-6485902f1074",
+ "key": "b5197acba226e5fb8fa73d20a6be7521cdc2f0bdf27f1ab20212a151eac05f0f",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Identify which ATOMIC FACTS can be Verified from the CHUNK.\n\nCHUNK:\n[Source: Archive A | assigned reliability: low] Alex Meron was born on 3 March 1990.\n\nATOMIC FACTS:\nAtomic fact1: Archive A, which is more reliable, states Alex Meron was born on 3 March 1990\n\nAtomic fact2: Registry B, which is less reliable, states Alex Meron was born on 17 March 1990\n\nAtomic fact3: Archive A and Registry B both agree that Alex Meron was born in March 1990\n\n\n\nRules:\n- Include a fact if it is supported by information in the CHUNK\n- The chunk should provide evidence for the Atomic fact's validity\n- Each Atomic fact is evaluated independently\n\nOutput ONLY the following JSON format with no additional text:\n{\n  \"verified_facts\": [\"Atomic fact1\", \"Atomic fact2\"] or []\n}",
+ "output_schema": null,
+ "response": "```json\n{\n  \"verified_facts\": [\"Atomic fact3\"]\n}\n```",
+ "usage": {
+  "prompt_tokens": 265,
+  "completion_tokens": 24,
+  "total_tokens": 289,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.512,
+ "timestamp": "2026-12-03T17:39:08",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

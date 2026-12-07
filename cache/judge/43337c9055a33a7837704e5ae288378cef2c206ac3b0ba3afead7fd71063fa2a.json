@@ -1,0 +1,30 @@
+{
+ "call_id": "608d9594-e2d6-4ee4-a513-7964662ca0d5",
+ "key": "43337c9055a33a7837704e5ae288378cef2c206ac3b0ba3afead7fd71063fa2a",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\nArchive A gives 3 March 1990 and Registry B gives 17 March 1990; both agree on March 1990. The evidence favours 3 March 1990, although the day remains disputed.\n\n### Claims:\n(\"Registry B\", \"reliability status\", \"tentative\")\n(\"Archive A\", \"reliability status\", \"definite\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Neutral\nNeutral",
+ "usage": {
+  "prompt_tokens": 414,
+  "completion_tokens": 8,
+  "total_tokens": 422,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.606,
+ "timestamp": "2026-12-03T17:38:43",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

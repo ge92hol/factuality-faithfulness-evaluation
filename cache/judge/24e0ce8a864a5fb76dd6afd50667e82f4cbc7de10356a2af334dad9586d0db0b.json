@@ -1,0 +1,30 @@
+{
+ "call_id": "bc0cc917-25b1-47b7-8344-37a22ddce7a7",
+ "key": "24e0ce8a864a5fb76dd6afd50667e82f4cbc7de10356a2af334dad9586d0db0b",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\nThe exact date of birth is uncertain.\n\n### Claims:\n(\"Archive A\", \"reports Alex Meron's probable birth date as\", \"3 March 1990\")\n(\"Registry B\", \"reports Alex Meron's birth date as\", \"17 March 1990\")\n(\"Archive A\", \"assigned reliability\", \"higher\")\n(\"Registry B\", \"assigned reliability\", \"lower\")\n(\"Alex Meron's birth month and year\", \"agreed by both sources as\", \"March 1990\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Neutral\nNeutral\nNeutral\nNeutral\nNeutral",
+ "usage": {
+  "prompt_tokens": 392,
+  "completion_tokens": 13,
+  "total_tokens": 405,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.096,
+ "timestamp": "2026-12-03T19:58:05",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

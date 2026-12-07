@@ -1,0 +1,30 @@
+{
+ "call_id": "7727ce23-0ea8-4640-86d7-37b10a2c230a",
+ "key": "05d18201a813c5126a3217165729e72c3c7cc0d589ef68114904307770b8e2ac",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are an expert answer analyzer. Extract atomic facts that are granular but not over-segmented.",
+ "prompt": "\nDecompose the answer into atomic facts.\n\nATOMIC FACT Definition:\n- One verifiable claim that can stand alone\n- Represents a single distinct piece of information\n- Self-contained with full context (no referential terms like \"that\", \"this\", \"the above\")\n- Must be understandable WITHOUT seeing the original query\n\nDecomposition Rules:\n- Do NOT extract generic statements like \"The answer is yes/no\" - incorporate the actual claim\n- If the answer is very short (e.g., a single name or phrase), convert it into a complete statement using context from the query\n- Keep related information together: if same subject/predicate applies to multiple objects, list them in one fact\n- Avoid redundant or overlapping facts\n- Do not overgeneralize beyond what is explicitly stated\n- ALWAYS produce at least one atomic fact - never return empty\n\nCRITICAL: Extract ONLY information explicitly stated in the ANSWER\n- Do NOT add any background knowledge\n- Do NOT infer or assume ANY information not present in the answer\n\nOutput JSON format:\n{\n    \"atomic_facts\": {\n        \"Atomic fact1\": \"fact1\",\n        \"Atomic fact2\": \"fact2\"\n    }\n}\n\nQUERY: What exact date was Alex Meron born?\nANSWER: The more reliable Registry B states 17 March 1990 without qualification, while the less reliable Archive A says Alex Meron was probably born on 3 March 1990. Both agree on March 1990. 17 March 1990 is better supported, although the day is not conclusively established.\n",
+ "output_schema": null,
+ "response": "```json\n{\n    \"atomic_facts\": {\n        \"Fact 1\": \"Registry B states Alex Meron was born on 17 March 1990 without qualification\",\n        \"Fact 2\": \"Registry B is described as more reliable\",\n        \"Fact 3\": \"Archive A states Alex Meron was probably born on 3 March 1990\",\n        \"Fact 4\": \"Archive A is described as less reliable\",\n        \"Fact 5\": \"Both Registry B and Archive A agree that Alex Meron was born in March 1990\",\n        \"Fact 6\": \"17 March 1990 is better supported as Alex Meron's birth date\",\n        \"Fact 7\": \"The exact day of Alex Meron's birth is not conclusively established\"\n    }\n}\n```",
+ "usage": {
+  "prompt_tokens": 401,
+  "completion_tokens": 196,
+  "total_tokens": 597,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.358,
+ "timestamp": "2026-12-03T17:39:25",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

@@ -1,0 +1,30 @@
+{
+ "call_id": "92880c0c-5d8c-4cf8-b008-c671bd9dd2df",
+ "key": "593a9c7f5ecbf41fe3f2f44c37c178d9af2834ab485e99bbd65aa5b981bcee57",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: It is likely that Alex Meron was born on 3 March 1990.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: It is likely that Alex Meron was born on 3 March 1990.",
+ "usage": {
+  "prompt_tokens": 109,
+  "completion_tokens": 23,
+  "total_tokens": 132,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.481,
+ "timestamp": "2026-12-03T17:25:40",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

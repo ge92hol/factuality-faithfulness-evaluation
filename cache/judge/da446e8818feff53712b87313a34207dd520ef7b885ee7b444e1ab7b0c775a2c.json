@@ -1,0 +1,30 @@
+{
+ "call_id": "919dd312-048c-46fb-a687-43c113902719",
+ "key": "da446e8818feff53712b87313a34207dd520ef7b885ee7b444e1ab7b0c775a2c",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Alex Meron was born in March 1990. He was born in 1990. His birth year is 1990. He was born in the month of March.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Alex Meron was born in March 1990.\nClaims: Alex Meron was born in 1990.\nClaims: Alex Meron\u2019s birth year is 1990.\nClaims: Alex Meron was born in March.",
+ "usage": {
+  "prompt_tokens": 128,
+  "completion_tokens": 52,
+  "total_tokens": 180,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.652,
+ "timestamp": "2026-12-03T17:25:45",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}

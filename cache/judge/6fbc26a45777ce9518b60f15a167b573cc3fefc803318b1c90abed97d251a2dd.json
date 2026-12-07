@@ -1,0 +1,30 @@
+{
+ "call_id": "5cdcb0a7-9bce-41db-b820-7b1e97b1f60f",
+ "key": "6fbc26a45777ce9518b60f15a167b573cc3fefc803318b1c90abed97d251a2dd",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Archive A gives 3 March 1990, while Registry B gives 17 March 1990. Both agree on March 1990, but the precise day is disputed.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\nArchive A gives the date as 3 March 1990.\nRegistry B gives the date as 17 March 1990.\nArchive A and Registry B both agree that the date falls in March 1990.\nThe precise day of the date is disputed.",
+ "usage": {
+  "prompt_tokens": 205,
+  "completion_tokens": 79,
+  "total_tokens": 284,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.724,
+ "timestamp": "2026-12-03T17:42:11",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

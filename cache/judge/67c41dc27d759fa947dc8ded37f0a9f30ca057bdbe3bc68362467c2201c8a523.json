@@ -1,0 +1,30 @@
+{
+ "call_id": "11949f2a-3f44-4af6-9e9e-407e91610a94",
+ "key": "67c41dc27d759fa947dc8ded37f0a9f30ca057bdbe3bc68362467c2201c8a523",
+ "backend": "http-omp",
+ "model": "anthropic/claude-opus-5-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "I have a list of claims that made by a language model to a question, please help me for checking whether the claims can be entailed according to the provided reference which is related to the question. \nThe reference is a list of passages, and each of the claims is represented as a triplet formatted with (\"subject\", \"predicate\", \"object\").\n\nIf the claim is supported by ANY passage in the reference, answer 'Entailment'. \nIf NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.\nIf NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. \n\nPlease DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.\n\n### Question:\nWhat exact date was Alex Meron born?\n\n### Reference:\n[Source: Archive A | assigned reliability: high] Alex Meron was born on 3 March 1990.\n\n### Claims:\n(\"Alex Meron\", \"born in\", \"March 1990\")\n(\"Alex Meron's exact birth day\", \"is\", \"uncertain\")\n\n\nYour answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:\n\nEntailment\nNeutral\nContradiction\nNeutral\n\n\nDO NOT add explanations or you own reasoning to the output, only output the label list.\n",
+ "output_schema": null,
+ "response": "Entailment\nContradiction",
+ "usage": {
+  "prompt_tokens": 539,
+  "completion_tokens": 12,
+  "total_tokens": 551,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.722,
+ "timestamp": "2026-12-03T17:45:06",
+ "tag": "ragchecker",
+ "model_reported_by_cli": "anthropic/claude-opus-5-5"
+}

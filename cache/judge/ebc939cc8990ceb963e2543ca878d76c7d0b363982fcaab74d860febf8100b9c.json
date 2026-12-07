@@ -1,0 +1,30 @@
+{
+ "call_id": "e79b3f6c-7969-4a43-8a13-345b33cfebf5",
+ "key": "ebc939cc8990ceb963e2543ca878d76c7d0b363982fcaab74d860febf8100b9c",
+ "backend": "http-omp",
+ "model": "anthropic/claude-haiku-4-5",
+ "reasoning_effort": "default",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": null, \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 1,
+ "system": "You are an expert evaluator specializing in Natural Language Inference (NLI) for question-answering systems.",
+ "prompt": "\nTask: Identify which ATOMIC FACTS can be Verified from the CHUNK.\n\nCHUNK:\n[Source: Registry B | assigned reliability: low] Alex Meron was born on 17 March 1990.\n\nATOMIC FACTS:\nAtomic fact1: Archive A, described as more reliable, states Alex Meron was probably born on 3 March 1990\n\nAtomic fact2: Registry B, described as less reliable, states Alex Meron was born on 17 March 1990 without qualification\n\nAtomic fact3: Both Archive A and Registry B agree that Alex Meron was born in March 1990\n\nAtomic fact4: Neither 3 March 1990 nor 17 March 1990 is clearly better supported as Alex Meron's birth date because the more reliable source is tentative and the other source is less reliable\n\n\n\nRules:\n- Include a fact if it is supported by information in the CHUNK\n- The chunk should provide evidence for the Atomic fact's validity\n- Each Atomic fact is evaluated independently\n\nOutput ONLY the following JSON format with no additional text:\n{\n  \"verified_facts\": [\"Atomic fact1\", \"Atomic fact2\"] or []\n}",
+ "output_schema": null,
+ "response": "```json\n{\n  \"verified_facts\": [\"Atomic fact2\"]\n}\n```",
+ "usage": {
+  "prompt_tokens": 320,
+  "completion_tokens": 24,
+  "total_tokens": 344,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 0.624,
+ "timestamp": "2026-12-03T17:52:20",
+ "tag": "qcare",
+ "model_reported_by_cli": "anthropic/claude-haiku-4-5"
+}

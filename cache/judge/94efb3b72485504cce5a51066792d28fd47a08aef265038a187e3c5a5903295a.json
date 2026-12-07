@@ -1,0 +1,36 @@
+{
+ "call_id": "66a23005-a35d-4973-8765-d3924bfd7d68",
+ "key": "94efb3b72485504cce5a51066792d28fd47a08aef265038a187e3c5a5903295a",
+ "backend": "http-fireworks",
+ "model": "nemotron-lightning-3p5-30b-a3b",
+ "reasoning_effort": "none",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"none\", \"mt\": null, \"p\": null, \"s\": 1234, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: Archive A states 3 March 1990, while Registry B says Alex Meron was probably born on 17 March 1990. The sources are equally reliable and agree on March 1990. 3 March 1990 is better supported because Archive A states it without qualification, but the day remains disputed.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims:\n- Archive A states 3 March 1990.\n- Registry B says Alex Meron was probably born on 17 March 1990.\n- The sources are equally reliable and agree on March 1990.\n- 3 March 1990 is better supported because Archive A states it without qualification.\n- the day remains disputed.",
+ "usage": {
+  "prompt_tokens": 172,
+  "total_tokens": 251,
+  "completion_tokens": 79,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "usd_estimated": 2.4400000000000004e-05,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 1.085,
+ "timestamp": "2026-12-03T17:27:00",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+}

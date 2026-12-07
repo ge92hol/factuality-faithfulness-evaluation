@@ -1,0 +1,30 @@
+{
+ "call_id": "88843290-22d5-46c2-b8f5-c4db3cbd6193",
+ "key": "ac4037ded65cefdc08f0a8c1784301c6bdfec37a87fcc47a49626e80797b6e22",
+ "backend": "http-omp",
+ "model": "openai-codex/gpt-6-luna",
+ "reasoning_effort": "low",
+ "cli_version": null,
+ "harness": "http-judge-v1:{\"e\": \"low\", \"mt\": null, \"p\": null, \"s\": null, \"t\": 0.0}",
+ "replicate": 0,
+ "system": "You are a helpful assistant. Answer the user's request directly with text only. Do not use tools, do not run commands, do not ask questions.",
+ "prompt": "Instruction: Break down the following report into individual claims.\n\nReport: The more reliable Registry B gives 17 March 1990, while the less reliable Archive A gives 3 March 1990. Both agree on March 1990.\n\nPlease identify each separate claim made in the report. A claim is a factual statement or opinion that expresses a belief or judgment.\nList each claim on a new line, starting with \"Claims: \".",
+ "output_schema": null,
+ "response": "Claims: Registry B is more reliable than Archive A.\nClaims: Registry B gives 17 March 1990.\nClaims: Archive A gives 3 March 1990.\nClaims: Both sources agree on March 1990.",
+ "usage": {
+  "prompt_tokens": 127,
+  "completion_tokens": 50,
+  "total_tokens": 177,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "usd_estimated": 0.0,
+  "finish_reason": "stop",
+  "system_fingerprint": null,
+  "reasoning_chars": 0
+ },
+ "latency_sec": 2.25,
+ "timestamp": "2026-12-03T17:25:59",
+ "tag": "conflictscore-published",
+ "model_reported_by_cli": "openai-codex/gpt-6-luna"
+}
